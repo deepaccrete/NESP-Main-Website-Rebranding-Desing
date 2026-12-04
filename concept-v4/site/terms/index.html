@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terms of service | Nigeria Electrification Atlas</title>
+    <meta name="description" content="Terms of service of the Nigeria Electrification Atlas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="../assets/img/nea-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/v9.css?v=ec25deb0">
+    <style>
+
+        .hero-c .wrap { grid-template-columns: minmax(380px, 540px) 1fr; gap: 56px; min-height: 560px }
+        .hero-c .hero-copy { padding: 40px 0 130px }
+        .collage { position: relative; padding: 46px 0 104px; margin-bottom: 40px; opacity: 0; animation: fade 1s .4s forwards }
+        .vid { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 20px; overflow: hidden;
+               background: url(https://i.ytimg.com/vi/uDzljpYAuu4/maxresdefault.jpg) center/cover, url(https://i.ytimg.com/vi/uDzljpYAuu4/hqdefault.jpg) center/cover, #032A20 url(assets/img/blog-mobile-mapping.jpg) center/cover; box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.1) }
+        .vid iframe { position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; transform: translate(-50%, -50%) scale(1.02); border: 0; pointer-events: none }
+        .vid-sound { position: absolute; left: 16px; top: 16px; z-index: 2; display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: 999px;
+                     background: rgba(4,61,46,.78); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.25); color: #fff; font-size: 13px; font-weight: 600; transition: background .2s }
+        .vid-sound:hover { background: var(--green) }
+        .ph { position: absolute; margin: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.4); z-index: 3 }
+        .ph img { width: 100%; height: 100%; object-fit: cover; display: block }
+        /* photos hang off the video's bottom edge: left overlaps more, right overlaps less */
+        .ph2 { right: -18px; bottom: 30px; width: 36%; height: 150px; border: 5px solid #053E2E }
+        .ph2 img { object-position: 40% 30% }
+        .fc { z-index: 4; position: absolute; background: #fff; color: var(--ink); border-radius: 14px; box-shadow: 0 18px 44px rgba(0,0,0,.3) }
+        .fc1 { left: -28px; bottom: 22px; padding: 16px 20px; max-width: 220px }
+        .fc1 b { display: block; font-size: 30px; line-height: 1.05; color: var(--green); letter-spacing: -.02em }
+        .fc1 span { font-size: 13px; color: var(--ink-2); line-height: 1.35; display: block; margin-top: 4px }
+        .fc2 { right: -10px; top: 0; display: flex; gap: 10px; align-items: center; padding: 12px 14px; font-size: 13px; transition: transform .2s }
+        .fc2:hover { transform: translateY(-3px) }
+        .fc2 i { width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 0 4px rgba(163,211,118,.35); animation: pulse 2s infinite }
+        .fc2 b { display: block; font-size: 14px } .fc2 small { color: var(--ink-2) } .fc2 svg { color: var(--green) }
+        @media (max-width:1100px) { .hero-c .wrap { grid-template-columns: 1fr } .hero-c .hero-copy { padding-bottom: 10px } .collage { margin-bottom: 110px } .ph2 { right: 0 } .fc2 { right: 0 } }
+        @media (max-width:640px) { .collage { padding: 0; margin-bottom: 100px } .ph2, .fc2 { display: none } .fc1 { position: relative; left: 0; bottom: 0; margin: -28px 0 0 14px; display: inline-block; padding: 12px 16px } .fc1 b { font-size: 24px } .vid-sound { left: 10px; top: 10px; font-size: 12px; padding: 6px 11px } }
+        /* video: only embed when served over http(s) — YouTube blocks embeds on file:// pages (Error 153) */
+        .vid iframe { opacity: 0; transition: opacity .6s }
+        .vid.playing iframe { opacity: 1 }
+        .vid-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; width: 76px; height: 76px; border-radius: 50%;
+                    display: grid; place-items: center; background: var(--leaf); color: var(--night); box-shadow: 0 12px 34px rgba(0,0,0,.4), 0 0 0 10px rgba(163,211,118,.25); transition: transform .2s }
+        .vid-play:hover { transform: translate(-50%, -50%) scale(1.06) }
+        .vid-play svg { margin-left: 4px }
+        .vid.playing .vid-play { display: none }
+        .vid:not(.playing) .vid-sound { display: none }
+        .ph3 { left: -28px; bottom: 74px; width: 34%; height: 150px; border: 5px solid #053E2E }
+        @media (max-width:1100px) { .ph3 { left: 0 } }
+        @media (max-width:640px) { .ph3 { display: none } }
+    </style>
+</head>
+<body class="page-legal">
+<header class="hdr" id="hdr">
+        <div class="wrap">
+            <a class="brand" href="../index.html" aria-label="Nigeria Electrification Atlas home">
+                <div class="mark mark-nea"><img src="../assets/img/nea-mark.png" width="71" height="48" alt="REA-NEA, Nigeria Electrification Atlas"></div>
+                <div class="div"></div>
+                <div>
+                    <div class="brand-name">Nigeria Electrification Atlas</div>
+                    <div class="brand-sub">Rural Electrification Agency</div>
+                </div>
+            </a>
+            <nav class="main" aria-label="Main"><a href="../states/index.html">State profiles</a><a href="../data/index.html">Data</a><a href="../blog/index.html">Blog</a><a href="../about/index.html">About</a><a href="../contact/index.html">Contact us</a></nav>
+            <div class="hdr-right">
+                <a class="partner" href="https://power.gov.ng" target="_blank" rel="noopener" aria-label="Federal Ministry of Power">
+                    <span class="pmark"><img src="../assets/img/fmp-mark.png" alt="" width="36" height="36"></span>
+                    <span class="ptxt"><b>Federal Ministry</b><small>of Power</small></span>
+                </a>
+                <a class="btn btn-primary a-dd2-btn" href="../for/developers/index.html">Electrification Explorer</a>
+                <button class="icon-btn burger" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 7h16M4 12h16M4 17h16" />
+                    </svg></button>
+            </div>
+        </div>
+    </header>
+    <div class="mnav" id="mnav" hidden><a href="../states/index.html">State profiles</a><a href="../data/index.html">Data</a><a href="../blog/index.html">Blog</a><a href="../about/index.html">About</a><a href="../contact/index.html">Contact us</a> <a class="btn btn-primary" href="../for/developers/index.html" style="margin-top:12px;justify-content:center">Electrification Explorer</a>
+    </div>
+<main id="main">
+<section class="phero simple compact"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span>/</span> <span>Terms of service</span></nav><div class="eyebrow">Legal</div><h1>Terms of service</h1></div></section><section class="sec"><div class="wrap"><article class="bp-body legal"><p>Last Modification: 25th June 2020</p><p>We welcome all Users to our website. Please read the following Terms of Service (`Terms`) carefully before using this Website. Your access to and use of the website are subject to your acceptance of and compliance with these Terms.</p><ol><li> Users shall be granted a non-exclusive, non-transferable, non-sublicensable perpetual licence to use the content of the website (“Content”) for your own personal and/or business purposes,  and to copy, modify, adapt, merge, translate, disassemble, or create derivative works based upon the whole or any part of the Content. We reserve all rights not expressly granted to you by these Terms. </li><li> All Content on the Website and all applicable Intellectual Property Rights subsisting in the Content unless otherwise stated, belong to us, or have been licensed to us under our Third Party Licence Terms. . Our status as the owners of the Content on our website (or that of identified licensors where indicated) are always to be acknowledged. </li><li> We may collect your personal data in your use of the Website. Where we do so, such information shall be collected, held and processed in accordance with your rights and our obligations under the Nigeria Data Protection Regulations 2019 (NDPR)  and we will take appropriate steps to ensure that your information is protected consistent with the principles set out in the NDPR, these Terms of Services, and our  Privacy Policy , whether that is held by us or shared by us with third parties. </li></ol><p> For full details of our collection, use and holding of personal data, information about your legal rights as a data subject and how to exercise them, please refer to our Privacy Policy</p></article></div></section>
+</main>
+<footer>
+        
+        <svg class="ghost-arms" viewBox="0 0 200 220" aria-hidden="true" fill="none" stroke="#D3DED6" stroke-width="2.5"
+            stroke-linejoin="round">
+            <path d="M100 40c-18 0-32 10-40 26l-6 42c-2 26 18 48 46 60 28-12 48-34 46-60l-6-42c-8-16-22-26-40-26z" />
+            <path d="M100 48l-22 40 22 22 22-22z" stroke-width="2" />
+            <path d="M100 110v48" stroke-width="2" />
+            <path d="M100 8c-10 6-16 14-14 24 6-2 10-6 14-12 4 6 8 10 14 12 2-10-4-18-14-24z" />
+            <path d="M52 100c-14-2-24 6-30 20 8-4 14-2 20 2-6 8-6 18 0 26 8-6 10-16 8-26 6 0 10-6 2-22z" />
+            <path d="M148 100c14-2 24 6 30 20-8-4-14-2-20 2 6 8 6 18 0 26-8-6-10-16-8-26-6 0-10-6-2-22z" />
+            <path d="M30 188c20-8 40 4 70 4s50-12 70-4" stroke-width="2" />
+        </svg>
+        <div class="wrap">
+            <div class="ftop">
+                <div class="fcontact">
+                    <img class="flogo flogo-nea" src="../assets/img/nea-logo.png" width="900" height="572" alt="REA-NEA, Nigeria Electrification Atlas">
+                    <p>Rural Electrification Agency<br>Abuja, Nigeria<br><a href="mailto:info@rea.gov.ng">info@rea.gov.ng</a></p>
+                    <div class="sm"><a href="https://rea.gov.ng/" style="color:var(--green);font-weight:600">rea.gov.ng</a> &nbsp;·&nbsp;
+                        <a href="https://www.power.gov.ng/" style="color:var(--green);font-weight:600">power.gov.ng</a>
+                    </div>
+                </div>
+                <div class="fcol"><h4>Platform</h4><a href="../for/developers/index.html">Electrification Explorer</a><a href="../states/index.html">State profiles</a><a href="../data/index.html">Data downloads</a></div><div class="fcol"><h4>Resources</h4><a href="../blog/index.html">Blog</a><a href="../data/index.html#formats">Using the data files</a></div><div class="fcol"><h4>About</h4><a href="../about/index.html">About the platform</a><a href="https://rea.gov.ng/">Rural Electrification Agency</a><a href="https://www.power.gov.ng/">Federal Ministry of Power</a><a href="../contact/index.html">Contact</a></div>
+            </div>
+            <div class="fbot">
+                <span>© <span id="yr"></span> Rural Electrification Agency. All rights reserved.</span>
+                <span><a href="../terms/index.html">Terms of service</a><a href="../privacy/index.html">Privacy</a></span></div>
+        </div>
+    </footer>
+<script>window.PAGE={"root": "../", "kind": "legal"};</script>
+<script src="../assets/js/v9.js?v=ec25deb0"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GIS For The Rest Of Us | Nigeria Electrification Atlas</title>
+    <meta name="description" content="This article is designed to get new users, no matter your background, up and running quickly. It takes you step-by-step, helping you access the fundamentals that you need, to get started with GIS.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="../../assets/img/nea-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/v9.css?v=ec25deb0">
+    <style>
+
+        .hero-c .wrap { grid-template-columns: minmax(380px, 540px) 1fr; gap: 56px; min-height: 560px }
+        .hero-c .hero-copy { padding: 40px 0 130px }
+        .collage { position: relative; padding: 46px 0 104px; margin-bottom: 40px; opacity: 0; animation: fade 1s .4s forwards }
+        .vid { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 20px; overflow: hidden;
+               background: url(https://i.ytimg.com/vi/uDzljpYAuu4/maxresdefault.jpg) center/cover, url(https://i.ytimg.com/vi/uDzljpYAuu4/hqdefault.jpg) center/cover, #032A20 url(assets/img/blog-mobile-mapping.jpg) center/cover; box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.1) }
+        .vid iframe { position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; transform: translate(-50%, -50%) scale(1.02); border: 0; pointer-events: none }
+        .vid-sound { position: absolute; left: 16px; top: 16px; z-index: 2; display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: 999px;
+                     background: rgba(4,61,46,.78); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.25); color: #fff; font-size: 13px; font-weight: 600; transition: background .2s }
+        .vid-sound:hover { background: var(--green) }
+        .ph { position: absolute; margin: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.4); z-index: 3 }
+        .ph img { width: 100%; height: 100%; object-fit: cover; display: block }
+        /* photos hang off the video's bottom edge: left overlaps more, right overlaps less */
+        .ph2 { right: -18px; bottom: 30px; width: 36%; height: 150px; border: 5px solid #053E2E }
+        .ph2 img { object-position: 40% 30% }
+        .fc { z-index: 4; position: absolute; background: #fff; color: var(--ink); border-radius: 14px; box-shadow: 0 18px 44px rgba(0,0,0,.3) }
+        .fc1 { left: -28px; bottom: 22px; padding: 16px 20px; max-width: 220px }
+        .fc1 b { display: block; font-size: 30px; line-height: 1.05; color: var(--green); letter-spacing: -.02em }
+        .fc1 span { font-size: 13px; color: var(--ink-2); line-height: 1.35; display: block; margin-top: 4px }
+        .fc2 { right: -10px; top: 0; display: flex; gap: 10px; align-items: center; padding: 12px 14px; font-size: 13px; transition: transform .2s }
+        .fc2:hover { transform: translateY(-3px) }
+        .fc2 i { width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 0 4px rgba(163,211,118,.35); animation: pulse 2s infinite }
+        .fc2 b { display: block; font-size: 14px } .fc2 small { color: var(--ink-2) } .fc2 svg { color: var(--green) }
+        @media (max-width:1100px) { .hero-c .wrap { grid-template-columns: 1fr } .hero-c .hero-copy { padding-bottom: 10px } .collage { margin-bottom: 110px } .ph2 { right: 0 } .fc2 { right: 0 } }
+        @media (max-width:640px) { .collage { padding: 0; margin-bottom: 100px } .ph2, .fc2 { display: none } .fc1 { position: relative; left: 0; bottom: 0; margin: -28px 0 0 14px; display: inline-block; padding: 12px 16px } .fc1 b { font-size: 24px } .vid-sound { left: 10px; top: 10px; font-size: 12px; padding: 6px 11px } }
+        /* video: only embed when served over http(s) — YouTube blocks embeds on file:// pages (Error 153) */
+        .vid iframe { opacity: 0; transition: opacity .6s }
+        .vid.playing iframe { opacity: 1 }
+        .vid-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; width: 76px; height: 76px; border-radius: 50%;
+                    display: grid; place-items: center; background: var(--leaf); color: var(--night); box-shadow: 0 12px 34px rgba(0,0,0,.4), 0 0 0 10px rgba(163,211,118,.25); transition: transform .2s }
+        .vid-play:hover { transform: translate(-50%, -50%) scale(1.06) }
+        .vid-play svg { margin-left: 4px }
+        .vid.playing .vid-play { display: none }
+        .vid:not(.playing) .vid-sound { display: none }
+        .ph3 { left: -28px; bottom: 74px; width: 34%; height: 150px; border: 5px solid #053E2E }
+        @media (max-width:1100px) { .ph3 { left: 0 } }
+        @media (max-width:640px) { .ph3 { display: none } }
+    </style>
+</head>
+<body class="page-blog-post">
+<header class="hdr" id="hdr">
+        <div class="wrap">
+            <a class="brand" href="../../index.html" aria-label="Nigeria Electrification Atlas home">
+                <div class="mark mark-nea"><img src="../../assets/img/nea-mark.png" width="71" height="48" alt="REA-NEA, Nigeria Electrification Atlas"></div>
+                <div class="div"></div>
+                <div>
+                    <div class="brand-name">Nigeria Electrification Atlas</div>
+                    <div class="brand-sub">Rural Electrification Agency</div>
+                </div>
+            </a>
+            <nav class="main" aria-label="Main"><a href="../../states/index.html">State profiles</a><a href="../../data/index.html">Data</a><a href="../../blog/index.html">Blog</a><a href="../../about/index.html">About</a><a href="../../contact/index.html">Contact us</a></nav>
+            <div class="hdr-right">
+                <a class="partner" href="https://power.gov.ng" target="_blank" rel="noopener" aria-label="Federal Ministry of Power">
+                    <span class="pmark"><img src="../../assets/img/fmp-mark.png" alt="" width="36" height="36"></span>
+                    <span class="ptxt"><b>Federal Ministry</b><small>of Power</small></span>
+                </a>
+                <a class="btn btn-primary a-dd2-btn" href="../../for/developers/index.html">Electrification Explorer</a>
+                <button class="icon-btn burger" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 7h16M4 12h16M4 17h16" />
+                    </svg></button>
+            </div>
+        </div>
+    </header>
+    <div class="mnav" id="mnav" hidden><a href="../../states/index.html">State profiles</a><a href="../../data/index.html">Data</a><a href="../../blog/index.html">Blog</a><a href="../../about/index.html">About</a><a href="../../contact/index.html">Contact us</a> <a class="btn btn-primary" href="../../for/developers/index.html" style="margin-top:12px;justify-content:center">Electrification Explorer</a>
+    </div>
+<main id="main">
+<section class="phero bp-hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> <span>/</span> <a href="../index.html">Blog</a> <span>/</span> <span>Article</span></nav>
+<div class="bp-tags"><span class="chip sm shs"><i></i>Solar home systems</span><span class="chip sm "><i></i>Mini-grids</span><span class="chip sm ps"><i></i>Power sector</span></div><h1>GIS For The Rest Of Us</h1>
+<p class="lead">This article is designed to get new users, no matter your background, up and running quickly. It takes you step-by-step, helping you access the fundamentals that you need, to get started with GIS.</p>
+<p class="bp-by"><b>Emmanuel Jolaiya</b> · <time datetime="2022-06-27">27 June 2022</time></p></div></section>
+<section class="sec bp-sec"><div class="wrap">
+<article class="bp-body"><figure class="bp-cover"><img src="../../assets/img/blog/gis_blog_1_820a67da93.png" alt=""></figure>
+<p><a href="https://www.gis4c.com/" target="_blank" rel="noopener">Source</a></p>
+<h2>Introduction</h2>
+<p>The major barrier in the entry that many new GIS users face is figuring out the right resource and approach to getting started. They become overwhelmed with the numerous resources available online for learning GIS. How do you know which approach to learning GIS is the best? What software do you need to install? What are the fundamental concepts of GIS you need to know?</p>
+<p>This article is designed to get new users, no matter your background, up and running quickly. It takes you step-by-step, helping you access the fundamentals that you need, to get started with GIS.</p>
+<h2>Contents</h2>
+<ol>
+<li>Background</li>
+<li>Brief History of GIS</li>
+<li>So What is GIS Exactly</li>
+<li>Components of GIS</li>
+<li>Applications of GIS</li>
+<li>Inserts Remote Sensing </li>
+<li>Some Important Terms</li>
+<li>Where to Learn More</li>
+</ol>
+<h2>Background</h2>
+<p>Everything happens somewhere. Knowing where it happens can help us understand why it
+happened, what happened, when it happened, how it happened, and sometimes, while it is
+happening in real-time. Whether it’s a flooding occurrence in a neighborhood, an epidemic in a
+city, construction of bridges, or the development of a mini-grid in a remote settlement, knowing the location of these events is important to understand our world.</p>
+<p>Understanding the location of an event can help avert the unfavorable from happening. Flooding for instance, is a great threat to the environment and life of man. The cause of this environmental hazard may be the following: proximity of the area to a water body, soil texture of the area, poor drainage network and even the effect of climate change on the area. The knowledge about the geography of the location is essential in finding solutions to the environmental menace.</p>
+<p>Maps are everywhere--in your cars, on your mobile phones, and even on the internet. We use them daily. For example, the majority of us rely on Google Maps for navigation, locating hotels near us. These software use a GIS component under the hood however they are abstracted to give us a great user experience.</p>
+<p>Maps have also been very helpful in managing and tracking the spread of coronavirus across the world, as there are different contributions from both organizations and individuals, with an attempt to show how much the virus has spread in different locations and possible means to contain them.  For instance, the Johns Hopkins Coronavirus Resource Center (CRC) collects and analyzes the best data available on cases, deaths, tests, hospitalizations, and vaccines to help the public, policymakers, and healthcare professionals worldwide respond to the pandemic using maps. A picture tells a thousand words they say,but I daresay a map tells a thousand pictures, because at the glance of the map, we could derive quick and actionable insights into the spread of the novel coronavirus.</p>
+<h2>Brief History of GIS</h2>
+<p>Over the years, man’s thirst to solve problems has led to one invention or the other. This quest led to the invention of GIS. In 1854, John Snow depicted a cholera outbreak in London using points to represent the locations of some individual cases. His study of the distribution of cholera led to the source of the disease which is a contaminated water dump in the heart of the cholera outbreak.   While the basic elements of topology existed previously in cartography, the John Snow map was unique, using cartographic methods, not only to depict but also to analyze clusters of geographically dependent phenomena for the first time. </p>
+<p><img loading="lazy" alt="cholera-map.jpg" src="https://cdn.shortpixel.ai/spai/w_675+q_glossy+ret_img+to_webp/https://gislounge.com/wp-content/uploads/2013/03/Snow-cholera-map.png" /></p>
+<p><a href="https://cdn.shortpixel.ai/spai/w_675+q_glossy+ret_img+to_webp/https://gislounge.com/wp-content/uploads/2013/03/Snow-cholera-map.png" target="_blank" rel="noopener">Source</a>: John Snow’s 1854 Cholera map</p>
+<p>In addition, Dr. Roger Tomlinson in 1962 developed the world's first true operational  GIS for the Federal Department of Forestry and Rural Development in Ottawa, Canada. It was called the "Canada Geographic Information System" (CGIS). Dr. Tomlinson is known as the  "father of  GIS,“. Furthermore, Howard  T  Fisher in 1964, formed the  Laboratory for  Computer  Graphics and Spatial Analysis at the Harvard Graduate School of Design, where several important theoretical concepts in spatial data handling were developed. </p>
+<p>So What is GIS Exactly?</p>
+<p>This is a question GIS practitioners get asked a lot. The acronym always sounds new to a greenhorn in GIS. The meaning of the GIS acronym is described below: 
+- <strong>G</strong>  Geographic 
+- <strong>I</strong> Information 
+- <strong>S</strong> System / Science<br />
+- <strong>Geographic:</strong> This describes the earth and its features. The components of the earth include the atmosphere, lithosphere, biosphere, and hydrosphere. 
+- <strong>Information:</strong> This includes news or description of a feature attribute or an event. In the case of GIS, the event could be a past, present, or future event. 
+- <strong>System:</strong> This is the tool used in carrying out the GIS analysis, it captures, stores, processes, queries and analyzes spatial or geographic data and presents it as information to the users. 
+- <strong>Science:</strong> This is the study of the know-how, functions, and applicability of the techniques. 
+<br>
+<br>
+<strong>A geographic Information System (GIS) is a computer system designed to capture, store, manipulate, analyze, manage and display all kinds of spatial or geographical data.</strong>
+The output of these procedures can be a static or interactive map,chart or a report that gives information about the feature or event analyzed.</p>
+<h2>Components of GIS</h2>
+<p>GIS is an organized collection of computer hardware, software, geographic data, procedures, and personnel designed to handle all phases of geographic data capture, storage, analysis, query, display, and output. 
+In other words, the components refer to what sums up the workability of GIS. They are discussed below:
+- <strong>Hardware:</strong> This is the physical component of GIS, basically the computer. Hardware may be a hard disk, processor, motherboard, monitor, laptop and so on. All these work together to function as a computer. GIS software runs on the hardware. Computers can be standalone called desktop or server-based. GIS can run on both of them.
+- <strong>Software:</strong> GIS Software provides tools and functions to input and stores spatial or location based data. It provides tools to perform geospatial analysis, runs analysis models, and displays the data in map form. 
+- <strong>Data:</strong> Data is like the raw material refined by GIS and the most important and expensive component. Geographic data is the combination of physical features (spatial data) and its information (attribute data) which is stored in the tables. 
+- <strong>Method:</strong> This is the know-how of the above components. It is important to know the operability and approaches to the above components to avoid both redeemable and irredeemable mistakes.
+- <strong>People:</strong> These are the users of the GIS system. These are trained personnel that carry out GIS implementations. These use all of the above components to run a GIS system.</p>
+<p><img loading="lazy" alt="composents-gis.png" src="https://www.arcweb.com/sites/default/files/Images/blog-images-2/Geographic%20Information%20Systems%20(GIS)%20Components.PNG" />
+<br>
+<a href="https://www.arcweb.com/sites/default/files/Images/blog-images-2/GeographicInformationSystemsGISComponents.PNG" target="_blank" rel="noopener">Components of GIS</a> </p>
+<h2>Applications of GIS</h2>
+<p>GIS has proven to be a universal tool, as it has vast applications across varying fields and sectors. Some of the applications of GIS are discussed below </p>
+<ol>
+<li>
+<p>Mapping: GIS can be used to provide a visual interpretation of data. Google Maps is an excellent example of a web-based GIS mapping solution that people use for everyday navigation purposes.  </p>
+</li>
+<li>
+<p>Telecom and Network Services: Organizations can incorporate geographic data into their complex network design, optimization, planning, and maintenance activities. This data enhances telecom processes through better customer relationship management and location services. </p>
+</li>
+<li>
+<p>Urban planning: GIS data analyzes urban growth and the direction of expansion. When appropriately applied, it can discover new sites for further development, considering various factors that are necessary for successful building. </p>
+</li>
+<li>
+<p>Transportation Planning: GIS data is commonly used for managing transportation issues. With the addition of environmental and topical data in a GIS platform, companies can plan for a new road or rail route. </p>
+</li>
+<li>
+<p>Environmental Impact Analysis: Data gathered via GIS applications is vital for conserving natural resources and protecting the environment. Impact statements assess the magnitude of, which GIS integration helps indicate. </p>
+</li>
+<li>
+<p>Agricultural Applications: GIS data helps create more efficient farming techniques, alongside analyzing soil data in an advanced fashion. This can increase food production in different parts of the world. </p>
+</li>
+<li>
+<p>Disaster Management and Mitigation: Efficient GIS systems protect the environment and are developed to assist risk and disaster management. </p>
+</li>
+<li>
+<p>Navigation: Web-based navigation maps use GIS data to provide the public with useful information. Web maps are regularly updated per GIS information and are used consistently in everyday life. </p>
+</li>
+<li>
+<p>Flood Damage Estimation: Governments use GIS data to map flood risk areas and can use the information to coordinate relief efforts. </p>
+</li>
+<li>
+<p>Taxation: GIS data helps solve taxation problems and. It is used for building permits and engineering and offers a system for managing property tax on a geographic basis. </p>
+</li>
+<li>
+<p>Surveying: Surveying involves measuring the location of objects on earth, and more organizations are using Global Navigation Satellite Systems (GNSS) for this function. This data incorporated into a GIS system can estimate areas and prepare digital maps. </p>
+</li>
+<li>
+<p>Geology: Geologists use GIS data, assess seismic information, and create 3D displays of geographic features. It can also be used to analyze rock characteristics, and identify the best location for different functions. </p>
+</li>
+<li>
+<p>Mini Grid Development: Governments and Developers utilize GIS during mini-grid project development. GIS sits at the core of the value chain, from locating remote settlements without access to electricity to mapping, energy demand modelling, grid planning and construction of mini-grids.  </p>
+</li>
+</ol>
+<p>GIS applications are not restricted to the above-mentioned, but different applications could require a different approach to analyzing them and also an upgrade in the analyst’s skill. </p>
+<h2>Inserts Remote Sensing</h2>
+<p>GIS is data driven,and one of the important sources of GIS data is Remote sensing.</p>
+<p>Remote sensing is the acquisition of information about an object, place, or phenomenon subjected to investigation without having physical contact.</p>
+<p>Technically, Remote sensing is the process of detecting, capturing, and monitoring the physical features or events of an area by measuring its reflected and emitted radiation at a distance (typically from satellite or aircraft).</p>
+<p>Remote sensing presents its data in the form of raw unprocessed imagery, with differing resolutions, depending on the remote sensing platforms and sensors utilized. The raw unprocessed data is being inputted into GIS and other remote sensing software for the necessary analysis to make it interpretable and ready for use by the end-users.   </p>
+<p>There are two types of remote sensing which are satellite and airborne remote sensing.   </p>
+<ul>
+<li>
+<p><strong>Satellite/Space Remote Sensing:</strong> The sensor is being launched into space using a space shuttle. This type of remote sensing mostly produces higher spatial resolution imagery, though this varies with the orbit of the satellite and features of the sensor.  </p>
+</li>
+<li>
+<p><strong>Airborne/Aerial Remote Sensing:</strong>  The sensor is being attached to a flying airplane or helicopter, while it captures the designated object or location.  </p>
+</li>
+</ul>
+<p>The remote sensing sensors mentioned above are also of two types, which are the active and <strong>passive sensors</strong>. 
+Remote sensing systems which measure naturally available energy are called passive sensors. Passive sensors can only be used to detect energy when the naturally occurring energy is available(solar radiation) </p>
+<p><strong>Active sensors</strong>, on the other hand, provide their energy source for illumination. The sensor emits radiation which is directed toward the target to be investigated. The radiation reflected from that target is detected and measured by the sensor. </p>
+<p><img loading="lazy" alt="gis_active_passiv.jpg" src="https://grindgis.com/wp-content/uploads/2017/05/image-16.png" />
+<br>
+<a href="https://grindgis.com/wp-content/uploads/2017/05/image-16.png" target="_blank" rel="noopener">Source</a></p>
+<h2>Some Important Terms</h2>
+<p>There are some GIS terms and basics that would enable easy utilization of GIS data and navigation of GIS tools and even communicating with fellow GIS practitioners. Some of these terms are highlighted below. </p>
+<p><strong>GIS Data Types:</strong> The data types recognized by GIS are the vector and raster data. The vector data are represented as collections of points, lines, and polygons to illustrate location or place, road networks, and buildings or boundaries respectively. Raster data is composed of pixels(cell matrices) with a unique numeric value known as the digital number, representing the resolution. In a simpler term, the raster data is in the form of imagery or photographs.  </p>
+<p><strong>Coordinate Reference System:</strong> A coordinate system uses numbers or coordinates to determine the position of a point or geometric element within a geographic framework. A coordinate system is also used as a reference system to represent locations of geographic features, observation points, GPS (Global Positioning System) points, and imagery within this framework. The GIS coordinate systems are Geographic coordinate systems and Projected coordinate systems.  </p>
+<ul>
+<li>
+<p><strong>Geographic Coordinate System (GCS):</strong> Defines locations on the earth using a three-dimensional spherical surface; it is a reference system that uses latitude and longitude to identify locations on a spheroid or sphere. Coordinates can be described using different frames of reference, or datums that are designed to be more accurate for different areas of the earth. The most common datum encountered is the World Geodetic System 1984, and is used in GPS applications.  </p>
+</li>
+<li>
+<p><strong>Projected Coordinate Systems (PCS):</strong>  Unlike the GCS that uses degrees to represent points on a spheroid, some coordinate systems are placed on 2-dimensional projections and function much like the previously mentioned Cartesian System. These coordinate systems often use measurements in feet or meters to express x(longitude) and y(latitude) coordinates for specific points.  </p>
+</li>
+</ul>
+<h2>Where to learn more</h2>
+<p><a href="https://www.gislounge.com/john-snows-cholera-map-gis-data/" target="_blank" rel="noopener">John Snow Cholera Map</a> </p>
+<p><a href="https://www.arcgis.com/apps/PublicInformation/index.html?appid=d7deb67f810d46dfacb80ff80ac224e9" target="_blank" rel="noopener">An Interactive Map of John Snows Cholera Map</a></p>
+<p><a href="https://grindgis.com/what-is-gis/what-is-gis-definition" target="_blank" rel="noopener">What is GIS</a></p>
+<p><a href="https://libguides.lib.miamioh.edu/GIS/concepts" target="_blank" rel="noopener">GIS Concepts</a> </p>
+<p><a href="https://www.arcweb.com/blog/geographic-information-systems-gis-defined" target="_blank" rel="noopener">GIS Defined</a></p>
+<p><a href="https://grindgis.com/remote-sensing/active-and-passive-remote-sensing" target="_blank" rel="noopener">Active and Passive Remote Sensing</a></p>
+<p><a href="https://coronavirus.jhu.edu/about" target="_blank" rel="noopener">JHU-About Coronavirus</a> </p>
+<p><a href="https://www.nrcan.gc.ca/maps-tools-publications/satellite-imagery-air-photos/remote-sensing-tutorials/introduction/passive-vs-active-sensing/14639" target="_blank" rel="noopener">Active and Passive Remote Sensing</a> </p>
+<p><a href="https://nobelsystemsblog.com/gis-data-business/#Here_are_20_ways_GIS_Data_is_used_in_Business_and_Everyday_Life" target="_blank" rel="noopener">GIS Applications</a> </p>
+<p><a href="https://www.gislounge.com/open-source-web-gis-development-roadmap/" target="_blank" rel="noopener">GIS Development</a> </p>
+</article>
+<div class="bp-back"><a class="btn btn-outline" href="../index.html">← All posts</a></div>
+</div></section>
+<section class="sec field"><div class="wrap"><div class="sec-head"><div><h2>More from the blog</h2></div><a class="link" href="../index.html">All posts <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="posts three"><a class="post" href="../../blog/the-nigeria-se4all-off-grid-settlements-survey/index.html"><div class="img"><img src="../../assets/img/blog/Offgrid_settlement_survey_map_new_8c945e48f0.png" alt="" loading="lazy"></div><div class="b"><div class="tags"><span class="chip sm shs"><i></i>Solar home systems</span><span class="chip sm "><i></i>Mini-grids</span><span class="chip sm ps"><i></i>Power sector</span></div><h3>The Nigeria SE4ALL Off-Grid Settlements Survey</h3><span class="by"><span>Emmanuel Jolaiya</span><time datetime="2022-10-26">26 Oct 2022</time></span></div></a><a class="post" href="../../blog/innovative-geospatial-data-collection-on-electrical/index.html"><div class="img"><img src="../../assets/img/blog/MM_Picture_1_a90ca4d78d.jpg" alt="" loading="lazy"></div><div class="b"><div class="tags"><span class="chip sm ps"><i></i>Power sector</span></div><h3>Innovative Geospatial Data Collection on Electrical Infrastructure with Mobile Mapping Technology</h3><span class="by"><span>Philip Ifeanyi Egboka</span><time datetime="2022-08-18">18 Aug 2022</time></span></div></a><a class="post" href="../../blog/power-sector-analytics-explorer/index.html"><div class="img"><img src="../../assets/img/blog/Webmap_Intro_power_sector_6421b61b13.png" alt="" loading="lazy"></div><div class="b"><div class="tags"><span class="chip sm ps"><i></i>Power sector</span></div><h3>Power Sector Analytics Explorer</h3><span class="by"><span>Emmanuel Jolaiya</span><time datetime="2022-08-16">16 Aug 2022</time></span></div></a></div></div></section>
+</main>
+<footer>
+        
+        <svg class="ghost-arms" viewBox="0 0 200 220" aria-hidden="true" fill="none" stroke="#D3DED6" stroke-width="2.5"
+            stroke-linejoin="round">
+            <path d="M100 40c-18 0-32 10-40 26l-6 42c-2 26 18 48 46 60 28-12 48-34 46-60l-6-42c-8-16-22-26-40-26z" />
+            <path d="M100 48l-22 40 22 22 22-22z" stroke-width="2" />
+            <path d="M100 110v48" stroke-width="2" />
+            <path d="M100 8c-10 6-16 14-14 24 6-2 10-6 14-12 4 6 8 10 14 12 2-10-4-18-14-24z" />
+            <path d="M52 100c-14-2-24 6-30 20 8-4 14-2 20 2-6 8-6 18 0 26 8-6 10-16 8-26 6 0 10-6 2-22z" />
+            <path d="M148 100c14-2 24 6 30 20-8-4-14-2-20 2 6 8 6 18 0 26-8-6-10-16-8-26-6 0-10-6-2-22z" />
+            <path d="M30 188c20-8 40 4 70 4s50-12 70-4" stroke-width="2" />
+        </svg>
+        <div class="wrap">
+            <div class="ftop">
+                <div class="fcontact">
+                    <img class="flogo flogo-nea" src="../../assets/img/nea-logo.png" width="900" height="572" alt="REA-NEA, Nigeria Electrification Atlas">
+                    <p>Rural Electrification Agency<br>Abuja, Nigeria<br><a href="mailto:info@rea.gov.ng">info@rea.gov.ng</a></p>
+                    <div class="sm"><a href="https://rea.gov.ng/" style="color:var(--green);font-weight:600">rea.gov.ng</a> &nbsp;·&nbsp;
+                        <a href="https://www.power.gov.ng/" style="color:var(--green);font-weight:600">power.gov.ng</a>
+                    </div>
+                </div>
+                <div class="fcol"><h4>Platform</h4><a href="../../for/developers/index.html">Electrification Explorer</a><a href="../../states/index.html">State profiles</a><a href="../../data/index.html">Data downloads</a></div><div class="fcol"><h4>Resources</h4><a href="../../blog/index.html">Blog</a><a href="../../data/index.html#formats">Using the data files</a></div><div class="fcol"><h4>About</h4><a href="../../about/index.html">About the platform</a><a href="https://rea.gov.ng/">Rural Electrification Agency</a><a href="https://www.power.gov.ng/">Federal Ministry of Power</a><a href="../../contact/index.html">Contact</a></div>
+            </div>
+            <div class="fbot">
+                <span>© <span id="yr"></span> Rural Electrification Agency. All rights reserved.</span>
+                <span><a href="../../terms/index.html">Terms of service</a><a href="../../privacy/index.html">Privacy</a></span></div>
+        </div>
+    </footer>
+<script>window.PAGE={"root": "../../", "kind": "blog-post"};</script>
+<script src="../../assets/js/v9.js?v=ec25deb0"></script>
+</body>
+</html>

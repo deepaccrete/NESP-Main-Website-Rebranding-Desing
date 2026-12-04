@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Anambra state profile | Nigeria Electrification Atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="../../assets/img/nea-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/v9.css?v=ec25deb0">
+<link rel="stylesheet" href="../../assets/css/state.css?v=fc4c6d065">
+    <style>
+
+        .hero-c .wrap { grid-template-columns: minmax(380px, 540px) 1fr; gap: 56px; min-height: 560px }
+        .hero-c .hero-copy { padding: 40px 0 130px }
+        .collage { position: relative; padding: 46px 0 104px; margin-bottom: 40px; opacity: 0; animation: fade 1s .4s forwards }
+        .vid { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 20px; overflow: hidden;
+               background: url(https://i.ytimg.com/vi/uDzljpYAuu4/maxresdefault.jpg) center/cover, url(https://i.ytimg.com/vi/uDzljpYAuu4/hqdefault.jpg) center/cover, #032A20 url(assets/img/blog-mobile-mapping.jpg) center/cover; box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.1) }
+        .vid iframe { position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; transform: translate(-50%, -50%) scale(1.02); border: 0; pointer-events: none }
+        .vid-sound { position: absolute; left: 16px; top: 16px; z-index: 2; display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: 999px;
+                     background: rgba(4,61,46,.78); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.25); color: #fff; font-size: 13px; font-weight: 600; transition: background .2s }
+        .vid-sound:hover { background: var(--green) }
+        .ph { position: absolute; margin: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.4); z-index: 3 }
+        .ph img { width: 100%; height: 100%; object-fit: cover; display: block }
+        /* photos hang off the video's bottom edge: left overlaps more, right overlaps less */
+        .ph2 { right: -18px; bottom: 30px; width: 36%; height: 150px; border: 5px solid #053E2E }
+        .ph2 img { object-position: 40% 30% }
+        .fc { z-index: 4; position: absolute; background: #fff; color: var(--ink); border-radius: 14px; box-shadow: 0 18px 44px rgba(0,0,0,.3) }
+        .fc1 { left: -28px; bottom: 22px; padding: 16px 20px; max-width: 220px }
+        .fc1 b { display: block; font-size: 30px; line-height: 1.05; color: var(--green); letter-spacing: -.02em }
+        .fc1 span { font-size: 13px; color: var(--ink-2); line-height: 1.35; display: block; margin-top: 4px }
+        .fc2 { right: -10px; top: 0; display: flex; gap: 10px; align-items: center; padding: 12px 14px; font-size: 13px; transition: transform .2s }
+        .fc2:hover { transform: translateY(-3px) }
+        .fc2 i { width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 0 4px rgba(163,211,118,.35); animation: pulse 2s infinite }
+        .fc2 b { display: block; font-size: 14px } .fc2 small { color: var(--ink-2) } .fc2 svg { color: var(--green) }
+        @media (max-width:1100px) { .hero-c .wrap { grid-template-columns: 1fr } .hero-c .hero-copy { padding-bottom: 10px } .collage { margin-bottom: 110px } .ph2 { right: 0 } .fc2 { right: 0 } }
+        @media (max-width:640px) { .collage { padding: 0; margin-bottom: 100px } .ph2, .fc2 { display: none } .fc1 { position: relative; left: 0; bottom: 0; margin: -28px 0 0 14px; display: inline-block; padding: 12px 16px } .fc1 b { font-size: 24px } .vid-sound { left: 10px; top: 10px; font-size: 12px; padding: 6px 11px } }
+        /* video: only embed when served over http(s) — YouTube blocks embeds on file:// pages (Error 153) */
+        .vid iframe { opacity: 0; transition: opacity .6s }
+        .vid.playing iframe { opacity: 1 }
+        .vid-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; width: 76px; height: 76px; border-radius: 50%;
+                    display: grid; place-items: center; background: var(--leaf); color: var(--night); box-shadow: 0 12px 34px rgba(0,0,0,.4), 0 0 0 10px rgba(163,211,118,.25); transition: transform .2s }
+        .vid-play:hover { transform: translate(-50%, -50%) scale(1.06) }
+        .vid-play svg { margin-left: 4px }
+        .vid.playing .vid-play { display: none }
+        .vid:not(.playing) .vid-sound { display: none }
+        .ph3 { left: -28px; bottom: 74px; width: 34%; height: 150px; border: 5px solid #053E2E }
+        @media (max-width:1100px) { .ph3 { left: 0 } }
+        @media (max-width:640px) { .ph3 { display: none } }
+    </style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+        <div class="wrap">
+            <a class="brand" href="../../index.html" aria-label="Nigeria Electrification Atlas home">
+                <div class="mark mark-nea"><img src="../../assets/img/nea-mark.png" width="71" height="48" alt="REA-NEA, Nigeria Electrification Atlas"></div>
+                <div class="div"></div>
+                <div>
+                    <div class="brand-name">Nigeria Electrification Atlas</div>
+                    <div class="brand-sub">Rural Electrification Agency</div>
+                </div>
+            </a>
+            <nav class="main" aria-label="Main"><a href="../../states/index.html">State profiles</a><a href="../../data/index.html">Data</a><a href="../../blog/index.html">Blog</a><a href="../../about/index.html">About</a><a href="../../contact/index.html">Contact us</a></nav>
+            <div class="hdr-right">
+                <a class="partner" href="https://power.gov.ng" target="_blank" rel="noopener" aria-label="Federal Ministry of Power">
+                    <span class="pmark"><img src="../../assets/img/fmp-mark.png" alt="" width="36" height="36"></span>
+                    <span class="ptxt"><b>Federal Ministry</b><small>of Power</small></span>
+                </a>
+                <a class="btn btn-primary a-dd2-btn" href="../../for/developers/index.html">Electrification Explorer</a>
+                <button class="icon-btn burger" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 7h16M4 12h16M4 17h16" />
+                    </svg></button>
+            </div>
+        </div>
+    </header>
+    <div class="mnav" id="mnav" hidden><a href="../../states/index.html">State profiles</a><a href="../../data/index.html">Data</a><a href="../../blog/index.html">Blog</a><a href="../../about/index.html">About</a><a href="../../contact/index.html">Contact us</a> <a class="btn btn-primary" href="../../for/developers/index.html" style="margin-top:12px;justify-content:center">Electrification Explorer</a>
+    </div>
+<main id="main"><section class="phero sp-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> <span>/</span> <a href="../index.html">State governments</a> <span>/</span> <span>Anambra</span></nav>
+<div class="sp-top"><div><div class="eyebrow">State profile</div><h1>Anambra</h1><p class="lead">Enugu Electricity Distribution Company (EEDC). #36 of 37 states for off-grid demand.</p></div>
+<form class="a-pickhero" data-state-go><label for="sp-state">Switch state</label><select id="sp-state"><option value="Abia">Abia</option><option value="Adamawa">Adamawa</option><option value="Akwa Ibom">Akwa Ibom</option><option value="Anambra" selected>Anambra</option><option value="Bauchi">Bauchi</option><option value="Bayelsa">Bayelsa</option><option value="Benue">Benue</option><option value="Borno">Borno</option><option value="Cross River">Cross River</option><option value="Delta">Delta</option><option value="Ebonyi">Ebonyi</option><option value="Edo">Edo</option><option value="Ekiti">Ekiti</option><option value="Enugu">Enugu</option><option value="Federal Capital Territory">Federal Capital Territory</option><option value="Gombe">Gombe</option><option value="Imo">Imo</option><option value="Jigawa">Jigawa</option><option value="Kaduna">Kaduna</option><option value="Kano">Kano</option><option value="Katsina">Katsina</option><option value="Kebbi">Kebbi</option><option value="Kogi">Kogi</option><option value="Kwara">Kwara</option><option value="Lagos">Lagos</option><option value="Nasarawa">Nasarawa</option><option value="Niger">Niger</option><option value="Ogun">Ogun</option><option value="Ondo">Ondo</option><option value="Osun">Osun</option><option value="Oyo">Oyo</option><option value="Plateau">Plateau</option><option value="Rivers">Rivers</option><option value="Sokoto">Sokoto</option><option value="Taraba">Taraba</option><option value="Yobe">Yobe</option><option value="Zamfara">Zamfara</option></select><button class="btn btn-primary" type="submit">Go</button></form></div>
+<div class="sp-kpis">
+<div class="sp-kpi"><div class="k">Off-grid demand</div><b>3,488</b><span>buildings in off-grid settlements</span></div>
+<div class="sp-kpi"><div class="k">Far from the grid</div><b>67</b><span>buildings more than 5 km away (0% of the state)</span></div>
+<div class="sp-kpi"><div class="k">Surveyed, no working grid</div><b>—</b><span>no field survey yet in this state</span></div>
+<div class="sp-kpi"><div class="k">Mini-grids recorded</div><b>5</b><span>346 kW · 3 platform, 2 NEP</span></div>
+</div><p class="a-stamp">Calculated from the platform's public data on 23 November 2026. <a href="#about">About these figures</a></p></div></section><section class="sp-mapsec" id="map"><div class="sp-mapwrap">
+<div class="sp-mapbox"><div class="sp-map" id="sp-map" role="region" aria-label="Map of Anambra"></div>
+<div class="sp-ctl tl"><div class="sp-seg" role="group" aria-label="Basemap"><button type="button" data-base="streets">Streets</button><button type="button" data-base="satellite">Satellite</button><button type="button" data-base="plain">Plain</button></div><button class="sp-btn" type="button" id="sp-home">Reset view</button><button class="sp-btn" type="button" id="sp-fs">Full screen</button></div>
+<div class="sp-ctl bl"><span class="sp-hint">Click a settlement, community or asset for details</span></div><div class="sp-busy" id="sp-busy">Looking up the settlement…</div></div>
+<aside class="sp-side" aria-label="Map panel"><div class="sp-tabs" role="tablist"><button type="button" role="tab" data-tab="list" aria-selected="true">Communities</button><button type="button" role="tab" data-tab="layers" aria-selected="false">Layers</button><button type="button" role="tab" data-tab="det" aria-selected="false">Details</button></div>
+<div class="sp-pane" id="sp-p-list"><p class="sp-empty"><b>No field survey yet in Anambra.</b><br>You can still click any settlement on the map to see its size, distance to the grid and the nearest substation and mini-grid.</p></div><div class="sp-pane" id="sp-p-layers" hidden><div class="sp-lg"><h4>Demand</h4>
+<label><input type="checkbox" data-lay="offgrid"><span class="sp-sw"><svg viewBox="0 0 24 24"><path d="M4 7l7-4 9 5-2 11-10 2z" fill="#AAAAAA" stroke="#000" stroke-width="1"/></svg></span>Off-grid settlements<small>off-grid list</small></label>
+<label><input type="checkbox" data-lay="settle"><span class="sp-sw"><svg viewBox="0 0 24 24"><path d="M4 7l7-4 9 5-2 11-10 2z" fill="#AAAAAA" fill-opacity=".6" stroke="#000" stroke-opacity=".6" stroke-width="1"/></svg></span>All settlement clusters<small>heavy</small></label>
+<h4>Grid</h4>
+<label><input type="checkbox" data-lay="mv"><span class="sp-sw"><svg viewBox="0 0 24 24"><path d="M2 18C8 6 14 18 22 6" fill="none" stroke="#2B3FD9" stroke-width="2"/></svg></span>MV grid, field-mapped</label>
+<label><input type="checkbox" data-lay="hv"><span class="sp-sw"><svg viewBox="0 0 24 24"><path d="M2 18C8 6 14 18 22 6" fill="none" stroke="#6D28D9" stroke-width="3"/><path d="M2 21C8 9 14 21 22 9" fill="none" stroke="#E11D48" stroke-width="2"/></svg></span>HV lines, 132 and 330 kV</label>
+<label><input type="checkbox" data-lay="subs"><span class="sp-sw" data-sw="subs"></span>Substations, installed<small>4</small></label>
+<label><input type="checkbox" data-lay="planned"><span class="sp-sw" data-sw="planned"></span>Substations, planned<small>4</small></label>
+<label><input type="checkbox" data-lay="plants"><span class="sp-sw" data-sw="plants"></span>Power plants<small>0</small></label>
+<h4>Supply already in place</h4>
+<label><input type="checkbox" data-lay="mg"><span class="sp-sw" data-sw="mg"></span>Mini-grids<small>3</small></label>
+<div class="sp-key"><span><i style="background:#043D2E;box-shadow:inset 0 0 0 2px #A3D376"></i>Operating</span><span><i style="background:#9F2A2A;box-shadow:inset 0 0 0 2px #A3D376"></i>Not operating</span><span><i style="background:#B7791F;box-shadow:inset 0 0 0 2px #A3D376"></i>Under construction</span></div>
+<h4>Nigeria Electrification Project (REA)</h4>
+<label><input type="checkbox" data-lay="nepmg"><span class="sp-sw" data-sw="nepmg"></span>NEP mini-grids<small>2</small></label>
+<label><input type="checkbox" data-lay="nephc"><span class="sp-sw" data-sw="nephc"></span>Health facilities given solar<small>2</small></label>
+<label><input type="checkbox" data-lay="nepedu"><span class="sp-sw" data-sw="nepedu"></span>Universities given solar<small>1</small></label>
+<h4>Field survey</h4>
+<label><input type="checkbox" data-lay="survey"><span class="sp-sw"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#fff" stroke="#065F46" stroke-width="2.4"/></svg></span>Surveyed communities<small>0</small></label>
+<div class="sp-key"><span><i style="background:#fff;box-shadow:inset 0 0 0 2px #065F46"></i>No grid</span><span><i style="background:#1E4E79;box-shadow:inset 0 0 0 2px #065F46"></i>Grid working</span><span><i style="background:#9F2A2A;box-shadow:inset 0 0 0 2px #065F46"></i>Grid never worked</span><span><i style="background:#E8A317;box-shadow:inset 0 0 0 2px #065F46"></i>Grid nearby, not connected</span></div>
+<p class="sp-empty" style="font-size:12.5px;margin-top:12px">Lines and settlements are drawn live from the platform's GeoServer. Circle size shows community size.</p></div></div>
+<div class="sp-pane" id="sp-p-det" hidden><p class="sp-empty">Click anything on the map: a settlement, a surveyed community, a substation or a mini-grid.</p></div></aside>
+</div></section><section class="sec" style="padding-top:64px"><div class="wrap"><div class="sec-head"><div><span class="a-kick">Where to act</span><h2>Electrification priorities for Anambra</h2></div></div>
+<div class="sp-act"><div class="sp-card"><span class="k">Off-grid mini-grids and solar</span><b class="big">67<small>buildings</small></b>
+<p>are in 8 settlements more than 5 km from the mapped MV grid. These are the first places to look for off-grid mini-grids or solar home systems.</p>
+<div class="go"><a href="../../for/developers/index.html#state=Anambra">Shortlist sites in the Electrification Explorer →</a></div></div><div class="sp-card"><span class="k">Grid in place, no supply</span><b class="big">—</b><p>No field survey yet in Anambra, so grid condition and facilities are not known community by community.</p><div class="go"><a href="mailto:info@rea.gov.ng?subject=Field%20survey%20for%20Anambra">Request a survey</a></div></div><div class="sp-card"><span class="k">Clinics and schools without power</span><b class="big">—</b><p>No field survey yet in Anambra, so grid condition and facilities are not known community by community.</p><div class="go"><a href="mailto:info@rea.gov.ng?subject=Field%20survey%20for%20Anambra">Request a survey</a></div></div></div>
+<div class="sp-dist"><h3>How far buildings are from the grid</h3><p>99% of the 536,544 buildings in Anambra are within 1 km of the mapped MV grid, and 0% are more than 5 km away (Nigeria as a whole: 14%).</p>
+<div class="sp-stack" role="img" aria-label="Share of buildings by distance to the grid"><i style="width:98.53%;background:#065F46" title="0–1 km: 98.5%"></i><i style="width:1.45%;background:#A3D376" title="1–5 km: 1.5%"></i><i style="width:0.01%;background:#E8A317" title="5–10 km: 0.0%"></i><i style="width:0.00%;background:#D97706" title="10–20 km: 0.0%"></i><i style="width:0.00%;background:#9A3412" title="20+ km: 0.0%"></i></div><div class="sp-stack-l"><span><i style="background:#065F46"></i>0–1 km<b>98.5%</b>528,673 bldgs</span><span><i style="background:#A3D376"></i>1–5 km<b>1.5%</b>7,804 bldgs</span><span><i style="background:#E8A317"></i>5–10 km<b>0.0%</b>62 bldgs</span><span><i style="background:#D97706"></i>10–20 km<b>0.0%</b>5 bldgs</span><span><i style="background:#9A3412"></i>20+ km<b>0.0%</b>0 bldgs</span></div></div></div></section><section class="sec"><div class="wrap"><div class="sec-head"><div><span class="a-kick">Already in place</span><h2>Supply and grid in Anambra</h2></div></div><div class="sp-two">
+<div class="sp-box"><h3>Off-grid supply</h3><div class="sp-mini"><div><b>5</b><span>mini-grids (346 kW)</span></div><div><b>1,685</b><span>solar home systems (NEP)</span></div><div><b>3</b><span>NEP health and education sites</span></div></div><ul class="sp-rows"><li><span>Onono-Anam Phase 2</span><span>80 kW · Existing · Operational</span></li><li><span>Onono-Anam</span><span>40 kW · Existing · Operational</span></li><li><span>Okpechalla/Atachile</span><span>27 kW · Existing · Operational</span></li><li><span>Darway-Ogwuaniocha-Nep</span><span>100 kW · 2,498 customers · NEP</span></li><li><span>Darway-Umuenwelum-Nep</span><span>100 kW · 2,028 customers · NEP</span></li></ul>
+<p style="margin-top:14px"></p></div>
+<div class="sp-box"><h3>Grid backbone</h3><div class="sp-mini"><div><b>2,927</b><span>km of MV grid mapped</span></div><div><b>186</b><span>km of HV lines</span></div><div><b>4</b><span>substations (4 planned)</span></div></div>
+<div class="sp-pills"><span>Onitsha AIS 330kV</span><span>Agu Awka AIS 132kV</span><span>Awka 1 AIS 132kV</span><span>GCM AIS 132kV</span><span class="p">NNewi AIS 132kV · planned</span><span class="p">Oba AIS 132kV · planned</span><span class="p">Ihiala AIS 132kV · planned</span><span class="p">Ifitedunu AIS 132kV · planned</span></div>
+<p style="margin-top:14px">Distribution company: Enugu Electricity Distribution Company (EEDC). <a class="a-go" href="../../for/developers/index.html">See the grid in the Electrification Explorer</a></p></div>
+</div></div></section><section class="sec" id="about" style="padding-top:0"><div class="wrap"><details class="sp-about"><summary>About these figures and the data behind them</summary><div class="in"><ul class="a-notes">
+<li>Calculated on 23 November 2026 from the platform's open data (<a class="a-go" href="../../data/index.html">Data downloads</a>), run by the Rural Electrification Agency. The map's lines and settlements, and the click-for-details lookup, are read live from that portal's GeoServer.</li>
+<li>Distance to grid is recalculated for every settlement against the current field-mapped MV layer (about 50 m accuracy). Line lengths are clipped to the state boundary.</li>
+<li>There is no field survey for Anambra yet, so survey-based figures show a dash.</li>
+<li>Mini-grids: the platform layer plus NEP mini-grids (REA project map, list labelled April 2021) that are not already in it. Substations and plants are de-duplicated by name.</li>
+<li>Layers: <code>cluster_all_simple_new</code>, <code>cluster_offgrid_simple</code>, <code>cluster_offgrid_survey</code>, <code>distribution_line_mv</code>, <code>existing_lines_high_voltage</code>, <code>substations_currently_installed</code>, <code>minigrids</code>, <code>disco_coverage</code>. Dataset licences are not yet specified on the portal.</li>
+</ul><p style="margin-top:10px"><a class="a-go" href="../../data/index.html#state=Anambra">Download this data for Anambra</a></p></div></details></div></section></main>
+<footer>
+        
+        <svg class="ghost-arms" viewBox="0 0 200 220" aria-hidden="true" fill="none" stroke="#D3DED6" stroke-width="2.5"
+            stroke-linejoin="round">
+            <path d="M100 40c-18 0-32 10-40 26l-6 42c-2 26 18 48 46 60 28-12 48-34 46-60l-6-42c-8-16-22-26-40-26z" />
+            <path d="M100 48l-22 40 22 22 22-22z" stroke-width="2" />
+            <path d="M100 110v48" stroke-width="2" />
+            <path d="M100 8c-10 6-16 14-14 24 6-2 10-6 14-12 4 6 8 10 14 12 2-10-4-18-14-24z" />
+            <path d="M52 100c-14-2-24 6-30 20 8-4 14-2 20 2-6 8-6 18 0 26 8-6 10-16 8-26 6 0 10-6 2-22z" />
+            <path d="M148 100c14-2 24 6 30 20-8-4-14-2-20 2 6 8 6 18 0 26-8-6-10-16-8-26-6 0-10-6-2-22z" />
+            <path d="M30 188c20-8 40 4 70 4s50-12 70-4" stroke-width="2" />
+        </svg>
+        <div class="wrap">
+            <div class="ftop">
+                <div class="fcontact">
+                    <img class="flogo flogo-nea" src="../../assets/img/nea-logo.png" width="900" height="572" alt="REA-NEA, Nigeria Electrification Atlas">
+                    <p>Rural Electrification Agency<br>Abuja, Nigeria<br><a href="mailto:info@rea.gov.ng">info@rea.gov.ng</a></p>
+                    <div class="sm"><a href="https://rea.gov.ng/" style="color:var(--green);font-weight:600">rea.gov.ng</a> &nbsp;·&nbsp;
+                        <a href="https://www.power.gov.ng/" style="color:var(--green);font-weight:600">power.gov.ng</a>
+                    </div>
+                </div>
+                <div class="fcol"><h4>Platform</h4><a href="../../for/developers/index.html">Electrification Explorer</a><a href="../../states/index.html">State profiles</a><a href="../../data/index.html">Data downloads</a></div><div class="fcol"><h4>Resources</h4><a href="../../blog/index.html">Blog</a><a href="../../data/index.html#formats">Using the data files</a></div><div class="fcol"><h4>About</h4><a href="../../about/index.html">About the platform</a><a href="https://rea.gov.ng/">Rural Electrification Agency</a><a href="https://www.power.gov.ng/">Federal Ministry of Power</a><a href="../../contact/index.html">Contact</a></div>
+            </div>
+            <div class="fbot">
+                <span>© <span id="yr"></span> Rural Electrification Agency. All rights reserved.</span>
+                <span><a href="../../terms/index.html">Terms of service</a><a href="../../privacy/index.html">Privacy</a></span></div>
+        </div>
+    </footer>
+<script>window.PAGE={"root": "../../", "kind": "stateprofile", "state": "Anambra", "infra": {"substations": [{"name": "Agu Awka AIS 132kV", "kv": 132, "lat": 6.22546, "lon": 7.1065}, {"name": "Onitsha AIS 330kV", "kv": 330, "lat": 6.11648, "lon": 6.80252}, {"name": "GCM AIS 132kV", "kv": 132, "lat": 6.12529, "lon": 6.7621}, {"name": "Awka 1 AIS 132kV", "kv": 132, "lat": 6.18826, "lon": 7.06404}], "substations_by_kv": {"330": 1, "132": 3}, "planned_substations": [{"name": "NNewi AIS 132kV", "kv": 132, "lat": 5.98311, "lon": 6.95757}, {"name": "Oba AIS 132kV", "kv": 132, "lat": 6.05161, "lon": 6.83586}, {"name": "Ihiala AIS 132kV", "kv": 132, "lat": 5.84232, "lon": 6.88554}, {"name": "Ifitedunu AIS 132kV", "kv": 132, "lat": 6.18661, "lon": 6.95042}], "plants": [], "hv_lines": [{"name": "330 New Haven - Onitsha", "volt": "330 kV", "km": 41.7}, {"name": "330 Alaoji - Onitsha", "volt": "330 kV", "km": 33.1}, {"name": "132 Awka 1 - Onitsha", "volt": "132 kV", "km": 30.0}, {"name": "330 Okpai - Onitsha_C2", "volt": "330 kV", "km": 20.2}, {"name": "330 Okpai - Onitsha_C1", "volt": "330 kV", "km": 20.2}, {"name": "132 Agu Awka - Awka 1", "volt": "132 kV", "km": 6.2}, {"name": "330 Asaba - Onitsha", "volt": "330 kV", "km": 5.2}, {"name": "330 Benin - Onitsha_C2", "volt": "330 kV", "km": 5.2}, {"name": "330 Benin - Onitsha_C1", "volt": "330 kV", "km": 5.2}, {"name": "330 JN2 Benin - Onitsha", "volt": "330 kV", "km": 5.2}, {"name": "132 Agu Awka - Oji River", "volt": "132 kV", "km": 5.0}, {"name": "132 GCM - Onitsha_C2", "volt": "132 kV", "km": 4.6}, {"name": "132 GCM - Onitsha_C1", "volt": "132 kV", "km": 4.6}]}};</script><script src="../../data/atlas-data.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="../../assets/js/v9.js?v=ec25deb0"></script><script src="../../assets/js/state.js?v=83f5a1065"></script>
+</body></html>
