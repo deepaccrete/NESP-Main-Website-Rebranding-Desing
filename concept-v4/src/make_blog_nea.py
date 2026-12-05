@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The three Nigeria Electrification Atlas articles (Articles 01-03, from the NESP 'Expanded' Word files) as blog
-pages, plus their place on the blog index. Article words are used exactly as written (src/blog_nea.json, converted from
+pages, plus their place on the blog index and on the homepage ('From the blog'). Article words are used exactly as written (src/blog_nea.json, converted from
 the Word files); only link addresses are pointed at pages on this site. Run after make_blog.py / make_blog_posts.py:
     python3 concept-v4/src/make_blog_nea.py"""
 import os, re, sys, json, html, datetime
@@ -20,7 +20,7 @@ SHOTS = {
  '03': [('Among communities recorded', 'nea-03-survey.jpg', 'Nigeria Electrification Atlas: national off-grid settlements survey'),
         ('Through the Field Survey explorer', 'nea-03-atlas.jpg', 'Nigeria Electrification Atlas: surveyed settlements on the map')],
 }
-COVER = {'01': 'nea-01-atlas.jpg', '02': 'nea-02-grid.jpg', '03': 'nea-03-atlas.jpg'}
+COVER = {'01': 'nea-01-cover.jpg', '02': 'nea-02-cover.jpg', '03': 'nea-03-cover.jpg'}   # map-only views from the Atlas
 has = lambda f: os.path.exists(os.path.join(SITE, IMG, f))
 def cover(a): return COVER[a['n']] if has(COVER[a['n']]) else f"nea-article-{a['n']}-chart.png"
 
@@ -98,4 +98,17 @@ else:   # already placed: refresh the cover images only
     for a in A:
         s = re.sub(rf'(href="{a["slug"]}/index.html"[^>]*>\s*<div class="img"><img src=")[^"]+', rf'\g<1>../{IMG}{cover(a)}', s)
 open(p, 'w', encoding='utf-8').write(s)
+
+# homepage 'From the blog': the three articles first, then the first of the earlier posts (4 cards in all)
+p = os.path.join(SITE, 'index.html'); s = open(p, encoding='utf-8').read()
+i = s.index('<section class="sec field" id="blog">'); j = s.index('</section>', i); sec = s[i:j]
+k = sec.index('<div class="posts">') + len('<div class="posts">'); end = sec.rindex('</a>') + 4
+old = [c for c in re.findall(r'<a class="post".*?</a>', sec[k:end], re.S) if 'data-nea' not in c]
+CH = {'mg': ('Mini-grids', ''), 'ps': ('Power sector', 'ps'), 'shs': ('Solar home systems', 'shs')}
+def hcard(a):
+    c = CH[a['cats'].split()[0]]
+    return (f'\n                <a class="post" data-nea="1" href="blog/{a["slug"]}/index.html"><div class="img"><img src="{IMG}{cover(a)}" alt="{e(plain(a["title"]))}" loading="lazy"></div>'
+            f'<div class="b"><span class="chip {c[1]}"><i></i>{c[0]}</span><h3>{a["title"]}</h3><span class="by">{BY} · {D.strftime("%-d %b %Y")}</span></div></a>')
+sec = sec[:k] + ''.join(hcard(a) for a in A) + '\n                ' + old[0] + '\n            ' + sec[end:].lstrip(' \n')
+open(p, 'w', encoding='utf-8').write(s[:i] + sec + s[j:])
 print('wrote', len(A), 'articles; covers:', [cover(a) for a in A], '; shots present:', [f for v in SHOTS.values() for _, f, _ in v if has(f)])

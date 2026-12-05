@@ -804,3 +804,5 @@ footer .fright .ffund img{width:520px}
 .bp-body .bp-cta .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .bp-body .bp-sources{font-size:13.5px;line-height:1.7;color:var(--muted,#5B6B63);border-top:1px solid var(--line,#E2E8E4);padding-top:18px}
 .bp-hero .eyebrow{margin-bottom:10px}
+.bp-body .bp-cta a.btn.btn-primary,.bp-body .bp-cta a.btn.btn-primary:hover{color:#fff;text-decoration:none}
+.bp-body .bp-cta a.btn.btn-primary svg{stroke:#fff}
