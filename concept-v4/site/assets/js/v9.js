@@ -51,7 +51,7 @@
     if (!interactiveBase) L.geoJSON(A.geo, { interactive: false, style: { color: "#C9CFC9", weight: 1, fillColor: "#fff", fillOpacity: 1 } }).addTo(m);
     return m;
   }
-  function wms(layer, op) { return L.tileLayer.wms(WMS, { layers: layer, format: "image/png", transparent: true, version: "1.1.1", pane: "wms", opacity: op || .8 }); }
+  function wms(layer, op) { var l = L.tileLayer.wms(WMS, { layers: layer, format: "image/png", transparent: true, version: "1.1.1", pane: "wms", opacity: op || .8, className: /distribution_line_mv/.test(layer) ? "sp-mv" : "" }); if (/distribution_line_mv/.test(layer)) l.wmsParams.width = l.wmsParams.height = 512; return l; }
   function nepDot(p) { var c = { minigrid: "#065F46", health: "#9F2A2A", education: "#1E4E79" }[p.kind];
     var h = "<b>" + esc(p.name || "Project") + "</b><br>" + esc(p.short) + (p.lga ? " · " + esc(p.lga) : "") + (p.state ? ", " + esc(p.state) : "") +
       (p.developer ? "<br>" + esc(p.developer) : "") + (p.capacity_kw ? "<br>" + fmt(p.capacity_kw) + " kW" : "") + (p.customers ? " · " + fmt(p.customers) + " customers" : "") +
@@ -77,7 +77,7 @@
     map.fitBounds(gj.getBounds(), { padding: [10, 10] });
   }
 
-  // site-finder (exact lookup in a pre-computed table) -> deep link into the Site finder (Electrification Explorer) with the same filters
+  // site-finder (exact lookup in a pre-computed table) -> deep link into the Site finder (Electrification Atlas) with the same filters
   var ff = document.getElementById("a-finder");
   if (ff && A.finder) {
     var st = ff.querySelector("[name=state]"), dd2 = ff.querySelector("[name=dist]"), nn = ff.querySelector("[name=bldg]");

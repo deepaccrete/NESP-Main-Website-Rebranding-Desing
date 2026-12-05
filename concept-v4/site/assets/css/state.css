@@ -166,3 +166,9 @@
 .sp-legend .lg-ic svg{width:16px;height:16px}
 @media (max-width:640px){.sp-legend{max-width:200px}}
 .leaflet-bottom.leaflet-left .sp-legend{margin-bottom:46px}
+/* WP-1: three hero figures; four grid figures */
+.sp-kpis{grid-template-columns:repeat(3,1fr)}
+.sp-box .sp-mini{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.sp-kpis{grid-template-columns:1fr}.sp-box .sp-mini{grid-template-columns:1fr 1fr}}
+/* WP-1 row 25: MV lines red (the map server draws them blue) */
+.sp-mv{filter:hue-rotate(120deg) brightness(.73)}

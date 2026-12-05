@@ -4,13 +4,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Electrification Explorer | Nigeria Electrification Atlas</title>
+    <title>Electrification Atlas | Nigeria Electrification Atlas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="../../assets/img/nea-icon.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
-<link rel="stylesheet" href="../../assets/css/v9.css?v=ec25deb0">
+<link rel="stylesheet" href="../../assets/css/v9.css?v=9eea4d2e">
     <style>
 
         .hero-c .wrap { grid-template-columns: minmax(380px, 540px) 1fr; gap: 56px; min-height: 560px }
@@ -431,6 +431,390 @@ html{scroll-padding-top:72px}
 @media print{.hdr,.mnav,footer{display:none!important}#xp{margin-top:0;height:auto;border:0}}
 
 </style>
+
+    <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+#xp{
+  --green:#065F46;--green-hover:#064E3B;--night:#043D2E;--leaf:#A3D376;--leaf-soft:#CFE9B8;
+  --field:#F4F7F5;--ink:#0F172A;--ink-2:#475569;--ink-3:#64748B;--line:#E5E7EB;
+  --slate:#1E4E79;--amber:#E8A317;--amber-ink:#8A5A0C;--red:#9F2A2A;--violet:#6D28D9;
+  --off:#065F46;--inter:#1E4E79;--shs:#E8A317;
+  --hdr:64px;--panel:400px;--det:440px;
+}
+#xp *{box-sizing:border-box;margin:0;padding:0}
+html,#xp{height:100%}
+html{scroll-padding-top:72px}
+#xp{font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
+#xp button,#xp input,#xp select{font:inherit;color:inherit}
+#xp a{color:var(--green)}
+#xp :focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#xp [hidden]{display:none!important}
+#xp .num{font-variant-numeric:tabular-nums}
+#xp .hdr{position:fixed;inset:0 0 auto 0;height:var(--hdr);background:#fff;border-bottom:1px solid var(--line);z-index:30;display:flex;align-items:center;gap:18px;padding:0 20px}
+#xp .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--green);min-width:0}
+#xp .brand .mark{width:40px;height:40px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);flex:none}
+#xp .brand .mark img{width:100%;height:100%;object-fit:contain;display:block}
+#xp .brand .div{width:1px;height:30px;background:currentColor;opacity:.25}
+#xp .brand-name{font-weight:700;font-size:16px;line-height:1.1;white-space:nowrap}
+#xp .brand-sub{font-size:12px;color:var(--ink-2);line-height:1.2;white-space:nowrap}
+#xp .hdr nav{display:flex;gap:2px;margin-left:auto}
+#xp .hdr nav a{color:var(--green);text-decoration:none;font-weight:600;font-size:14px;padding:8px 11px;border-radius:8px;white-space:nowrap}
+#xp .hdr nav a:hover,#xp .hdr nav a[aria-current]{background:var(--field)}
+#xp .shortlist-btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--green);background:#fff;color:var(--green);font-weight:600;font-size:14px;border-radius:10px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+#xp .shortlist-btn:hover{background:var(--field)}
+#xp .shortlist-btn b{background:var(--green);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+#xp .fmp{display:flex;align-items:center;gap:8px;color:var(--green);font-size:12px;line-height:1.15;font-weight:600;white-space:nowrap}
+#xp .fmp img{width:34px;height:34px;border-radius:50%;background:#fff}
+#xp .fmp span{display:block;font-weight:400;color:var(--ink-2)}
+#xp{position:fixed;inset:var(--hdr) 0 0 0;display:grid;grid-template-columns:var(--panel) 1fr}
+#xp .panel{display:flex;flex-direction:column;border-right:1px solid var(--line);background:#fff;min-height:0}
+#xp .p-head{padding:16px 20px 0}
+#xp .p-head h1{font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+#xp .p-head p{color:var(--ink-2);font-size:13.5px;margin-top:4px}
+#xp .tabs{display:flex;gap:2px;padding:12px 14px 0;border-bottom:1px solid var(--line)}
+#xp .tab{border:0;background:none;padding:9px 8px 11px;white-space:nowrap;font-weight:600;font-size:14px;color:var(--ink-2);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:6px}
+#xp .tab[aria-selected=true]{color:var(--green);border-bottom-color:var(--green)}
+#xp .tab .ct{font-size:11.5px;background:var(--field);color:var(--ink-2);border-radius:999px;padding:1px 7px;font-weight:600}
+#xp .tab[aria-selected=true] .ct{background:rgba(6,95,70,.1);color:var(--green)}
+#xp .pane{overflow-y:auto;flex:1;min-height:0}
+#xp .blk{padding:16px 20px;border-bottom:1px solid var(--line)}
+#xp .st-lbl{pointer-events:none;font:600 11.5px/1.1 Inter,system-ui,sans-serif;color:#043D2E;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;white-space:nowrap;letter-spacing:.01em}
+#xp .blk.blk-match{border-bottom:0;padding-bottom:6px}
+#xp .blk.blk-join{padding-top:6px}
+#xp .blk:last-child{border-bottom:0}
+#xp .lbl{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+#xp .h3{font-size:14.5px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#xp .h3 small{font-weight:500;color:var(--ink-3);font-size:12.5px}
+#xp .note{font-size:12px;color:var(--ink-3);margin-top:8px;line-height:1.45}
+#xp .src{font-size:12px;color:var(--ink-3);line-height:1.5}
+#xp .src a{color:var(--ink-2)}
+#xp .empty{color:var(--ink-2);font-size:13.5px;background:var(--field);border-radius:12px;padding:12px 14px}
+#xp details.fg{border-bottom:1px solid var(--line)}
+#xp details.fg>summary{list-style:none;cursor:pointer;padding:14px 20px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px}
+#xp details.fg>summary::-webkit-details-marker{display:none}
+#xp details.fg>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg);margin-left:auto;transition:transform .15s}
+#xp details.fg[open]>summary::after{transform:rotate(-135deg)}
+#xp details.fg>summary .on{font-size:11.5px;font-weight:600;color:var(--green);background:rgba(6,95,70,.08);border-radius:999px;padding:1px 8px}
+#xp details.fg>summary .on:empty{display:none}
+#xp .fg-b{padding:0 20px 16px}
+#xp select.sel,#xp input.txt{width:100%;height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:#fff}
+#xp select.sel{cursor:pointer;-webkit-appearance:none;-moz-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/14px 14px;padding-right:36px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#xp select.sel::-ms-expand{display:none}
+#xp .sel-x{position:relative}
+#xp .sel-x.has select.sel{padding-right:60px}
+#xp .x-clear{position:absolute;right:32px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;border:0;background:var(--field);color:var(--ink-2);display:grid;place-items:center;cursor:pointer;padding:0}
+#xp .x-clear:hover{background:#e2e8e4;color:var(--ink)}
+#xp .x-clear[hidden]{display:none}
+#xp .li{display:inline-block;vertical-align:middle;flex:none}
+#xp select.sel:focus,#xp input.txt:focus{border-color:var(--green);outline:none}
+#xp select.sm{height:34px;font-size:13px;padding:0 28px 0 8px;border-radius:8px;width:auto;background-position:right 8px center}
+#xp .rng{margin-top:12px}
+#xp .rng:first-child{margin-top:0}
+#xp .rng-top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink-2);margin-bottom:2px;gap:8px}
+#xp .rng-top b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#xp input[type=range]{width:100%;accent-color:var(--green);height:26px;cursor:pointer}
+#xp .dual{position:relative;height:26px}
+#xp .dual input{position:absolute;inset:0;pointer-events:none;background:none;-webkit-appearance:none;appearance:none}
+#xp .dual input::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--green);border:2px solid #fff;box-shadow:0 0 0 1px var(--green);cursor:pointer;position:relative;z-index:2}
+#xp .dual input::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:var(--green);border:2px solid #fff;cursor:pointer}
+#xp .dual::before{content:"";position:absolute;left:0;right:0;top:11px;height:4px;border-radius:2px;background:#dfe5e2}
+#xp .dual .fill{position:absolute;top:11px;height:4px;background:var(--green);border-radius:2px}
+#xp .checks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#xp .ck{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff}
+#xp .ck:hover{border-color:#cfd6d2}
+#xp .ck input{accent-color:var(--green);width:15px;height:15px}
+#xp .ck:has(input:checked){border-color:rgba(6,95,70,.4);background:rgba(6,95,70,.05)}
+#xp .seg{display:flex;background:var(--field);border-radius:10px;padding:3px;gap:2px}
+#xp .seg button{flex:1;border:0;background:none;border-radius:8px;padding:6px 8px;font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+#xp .seg button[aria-pressed=true]{background:#fff;color:var(--green);box-shadow:0 1px 3px rgba(4,61,46,.12)}
+#xp .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#xp .ask-in{position:relative}
+#xp .ask-in input{width:100%;height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 46px 0 12px;background:var(--field);font-size:14px}
+#xp .ask-in input:focus{border-color:var(--green);background:#fff;outline:none}
+#xp .ask-in button{position:absolute;right:4px;top:4px;width:36px;height:36px;border:0;border-radius:8px;background:var(--green);color:#fff;display:grid;place-items:center;cursor:pointer}
+#xp .eg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#xp .ask-sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 36px rgba(15,23,42,.16);max-height:360px;overflow:auto;padding:6px}
+#xp .ask-sug[hidden]{display:none}
+#xp .ask-sug .sg-h{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);padding:10px 10px 4px}
+#xp .ask-in .ask-sug .sg-clear{position:static;width:auto;height:auto;background:none;border:0;padding:0;font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--green);cursor:pointer;text-transform:uppercase}
+#xp .ask-in .ask-sug .sg-clear:hover{text-decoration:underline}
+#xp .ask-in .ask-sug button.sg-q{align-items:flex-start;line-height:1.4}
+#xp .ask-sug .sg-q .ic{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--field);color:var(--green);margin-top:-3px}
+#xp .ask-sug .sg-q .t{padding-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#xp .ask-sug .sg-q .rm{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:var(--ink-2);font-size:16px;line-height:1;opacity:0}
+#xp .ask-sug .sg-q:hover .rm,#xp .ask-sug .sg-q.act .rm{opacity:1}
+#xp .ask-sug .sg-q .rm:hover{background:#fff;color:var(--ink)}
+#xp .ask-in .ask-sug button{position:static;display:flex;align-items:center;gap:10px;width:100%;height:auto;text-align:left;border:0;background:none;border-radius:8px;padding:8px 10px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;place-items:initial}
+#xp .ask-in .ask-sug button:hover,#xp .ask-in .ask-sug button.act{background:var(--field)}
+#xp .ask-sug button .t{flex:1;min-width:0}
+#xp .ask-sug button .t b{font-weight:600;color:var(--green)}
+#xp .ask-sug button .t s{text-decoration:none;color:var(--ink-2)}
+#xp .ask-sug button .k{flex:none;align-self:center;line-height:1.5;height:auto;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 7px;background:#F1F5F9;color:#475569}
+#xp .ask-sug button .k.add{background:#ECFDF5;color:#047857}
+#xp .ask-sug .sg-read{border-top:1px solid var(--line);margin-top:4px;padding:8px 10px 4px;font-size:12px;color:var(--ink-2);line-height:1.5}
+#xp .ask-sug .sg-read i{font-style:normal;display:inline-block;background:var(--field);border-radius:999px;padding:1px 8px;margin:2px 4px 0 0;color:var(--ink)}
+#xp .ask-sug .sg-keys{font-size:11px;color:var(--ink-2);padding:2px 10px 6px}
+#xp .eg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;color:var(--ink-2);cursor:pointer;text-align:left}
+#xp .eg button:hover{border-color:var(--green);color:var(--green)}
+#xp .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#xp .chip{display:inline-flex;align-items:center;gap:4px;background:rgba(6,95,70,.07);border:1px solid rgba(6,95,70,.18);color:var(--green);border-radius:999px;padding:2px 4px 2px 10px;font-size:12px;font-weight:600}
+#xp .chip button{border:0;background:none;cursor:pointer;color:inherit;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1}
+#xp .chip button:hover{background:rgba(6,95,70,.12)}
+#xp .aps{display:grid;gap:6px}
+#xp .ap{display:grid;grid-template-columns:18px 13px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:#fff;text-align:left;width:100%}
+#xp .ap[aria-pressed=false]{background:var(--field)}
+#xp .ap[aria-pressed=false] .dot,#xp .ap[aria-pressed=false] b,#xp .ap[aria-pressed=false] small,#xp .ap[aria-pressed=false] .n{opacity:.5}
+#xp .ap .cb{width:18px;height:18px;border-radius:5px;border:1.5px solid #94A3B8;background:#fff;display:grid;place-items:center}
+#xp .ap[aria-pressed=true] .cb{background:var(--green);border-color:var(--green)}
+#xp .ap[aria-pressed=true] .cb::after{content:'';width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+#xp .ap:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#xp .ap .dot{width:13px;height:13px;border-radius:50%}
+#xp .ap b{display:block;font-size:13.5px;font-weight:600;line-height:1.25}
+#xp .ap small{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.3}
+#xp .ap .n{text-align:right;font-variant-numeric:tabular-nums}
+#xp .ap .n b{font-size:14.5px}
+#xp .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#xp .sum div{background:var(--field);border-radius:10px;padding:10px}
+#xp .sum b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.15}
+#xp .sum span{font-size:11.5px;color:var(--ink-2);line-height:1.25;display:block;margin-top:2px}
+#xp .hist{display:grid;gap:4px;margin-top:12px}
+#xp .hist div{display:grid;grid-template-columns:62px 1fr 54px;gap:8px;align-items:center;font-size:12px;color:var(--ink-2)}
+#xp .hist i{display:flex;height:10px;border-radius:3px;overflow:hidden;background:var(--field)}
+#xp .hist i span{display:block;height:100%}
+#xp .hist b{text-align:right;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+#xp .tbl{width:100%;border-collapse:collapse;font-size:13px}
+#xp .tbl th{font-size:11.5px;font-weight:600;color:var(--ink-3);text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+#xp .tbl th[aria-sort]{color:var(--green)}
+#xp .tbl th[aria-sort=descending]::after{content:" ↓"}
+#xp .tbl th[aria-sort=ascending]::after{content:" ↑"}
+#xp .tbl td{padding:7px 6px;border-bottom:1px solid #f0f2f1;font-variant-numeric:tabular-nums;white-space:nowrap}
+#xp .tbl td.r,#xp .tbl th.r{text-align:right}
+#xp .tbl tbody tr{cursor:pointer}
+#xp .tbl tbody tr:hover{background:var(--field)}
+#xp .tbl tbody tr.sel{background:rgba(6,95,70,.07)}
+#xp .tbl .d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+#xp .more{display:block;width:100%;margin-top:8px}
+#xp .rank{list-style:none;display:grid;gap:3px}
+#xp .rank button{width:100%;display:grid;grid-template-columns:120px 1fr 56px;gap:8px;align-items:center;border:0;background:none;padding:5px 6px;border-radius:8px;cursor:pointer;font-size:13px;text-align:left}
+#xp .rank button:hover{background:var(--field)}
+#xp .rank i{display:block;height:8px;border-radius:4px;background:var(--green)}
+#xp .rank b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+#xp .rank span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#xp .lg{margin-bottom:14px}
+#xp .lg:last-child{margin-bottom:0}
+#xp .lg-t{font-size:12px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+#xp .lyr{display:grid;grid-template-columns:18px 24px 1fr auto;gap:8px;align-items:center;padding:6px 4px;cursor:pointer;font-size:13.5px;border-radius:8px}
+#xp .lyr:hover{background:var(--field)}
+#xp .lyr input{accent-color:var(--green);width:15px;height:15px}
+#xp .lyr .sw{height:12px;border-radius:3px;justify-self:center}
+#xp .lyr small{color:var(--ink-3);font-size:11.5px;font-variant-numeric:tabular-nums}
+#xp .lyr .ld{width:12px;height:12px;border-radius:50%;border:2px solid var(--leaf-soft);border-top-color:var(--green);animation:sp .8s linear infinite;display:none}
+#xp .lyr.loading .ld{display:block}
+#xp .lyr.loading small{display:none}
+#xp .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13.5px;border:1.5px solid transparent;cursor:pointer;min-height:40px;text-decoration:none;white-space:nowrap}
+#xp .btn-primary{background:var(--green);color:#fff}
+#xp .btn-primary:hover{background:var(--green-hover)}
+#xp .btn-outline{background:#fff;color:var(--green);border-color:var(--green)}
+#xp .btn-outline:hover{background:var(--field)}
+#xp .btn-ghost{background:var(--field);color:var(--ink)}
+#xp .btn-ghost:hover{background:#e7ece9}
+#xp .btn-sm{min-height:34px;padding:6px 11px;font-size:12.5px}
+#xp .row-btns{display:flex;gap:8px;flex-wrap:wrap}
+#xp .map-wrap{position:relative;min-width:0}
+#xp #map{position:absolute;inset:0;background:#EEF1EF}
+#xp .mtools{position:absolute;top:12px;left:56px;right:12px;display:flex;gap:8px;z-index:6;pointer-events:none;align-items:flex-start}
+#xp .mtools>*{pointer-events:auto}
+#xp .search{position:relative;width:min(420px,100%)}
+#xp .search input{width:100%;height:42px;border:1px solid var(--line);border-radius:12px;padding:0 12px 0 38px;background:#fff;box-shadow:0 6px 18px rgba(4,61,46,.10);font-size:14px}
+#xp .search input:focus{outline:none;border-color:var(--green)}
+#xp .search>svg{position:absolute;left:12px;top:13px;color:var(--ink-3)}
+#xp .sres{position:absolute;top:46px;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(4,61,46,.16);max-height:380px;overflow-y:auto;padding:6px}
+#xp .sres h4{font-size:11px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;padding:8px 8px 4px}
+#xp .sres button{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;background:none;text-align:left;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:13.5px}
+#xp .sres button:hover,#xp .sres button.act{background:var(--field)}
+#xp .sres small{color:var(--ink-3);font-size:12px;white-space:nowrap}
+#xp .mbtn{height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(4,61,46,.10);padding:0 12px;display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13px;cursor:pointer;color:var(--ink);white-space:nowrap}
+#xp .mbtn:hover{border-color:#cfd6d2}
+#xp .mbtn[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+#xp .mgrp{margin-left:auto;display:flex;gap:8px}
+#xp .pop{position:absolute;top:48px;right:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(4,61,46,.16);padding:12px;width:250px;z-index:7}
+#xp .pop .lbl{margin-top:10px}
+#xp .pop .lbl:first-child{margin-top:0}
+#xp .rel{position:relative}
+#xp .status{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;box-shadow:0 6px 18px rgba(4,61,46,.10);display:flex;align-items:center;gap:8px;z-index:5;white-space:nowrap}
+#xp .spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--leaf-soft);border-top-color:var(--green);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#xp .status.err{color:var(--red)}
+#xp .status.err .spin{display:none}
+#xp .legend{position:absolute;left:12px;bottom:30px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12px;z-index:4;box-shadow:0 6px 18px rgba(4,61,46,.08);max-width:230px}
+#xp .legend{pointer-events:auto}
+#xp .lg-tog{border:0;background:none;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-weight:600;font-size:12.5px;cursor:pointer;padding:0;color:var(--ink)}
+#xp .lg-tog[aria-expanded=true] svg{transform:rotate(180deg)}
+#xp .legend .lg-b{display:grid;gap:4px;max-height:46vh;overflow-y:auto;margin-top:4px}
+#xp .legend h5{margin-top:4px;font-size:11px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
+#xp .legend div{display:flex;align-items:center;gap:8px}
+#xp .legend i{width:11px;height:11px;border-radius:50%;flex:none}
+#xp .legend i.ln{height:3px;width:16px;border-radius:2px}
+#xp .legend i.sq{border-radius:2px}
+#xp .legend .ramp{height:8px;width:100%;border-radius:4px}
+#xp .legend .rl{display:flex;justify-content:space-between;color:var(--ink-3);font-size:11px}
+#xp .hint{position:absolute;right:12px;bottom:30px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--ink-2);max-width:260px;z-index:4;box-shadow:0 6px 18px rgba(4,61,46,.08)}
+#xp .hint b{color:var(--ink)}
+#xp .area-on #map{cursor:crosshair}
+@media (min-width:901px){#xp .det-open .mtools{right:calc(var(--det) + 12px)}
+#xp .det-open .hint{display:none}}
+@media (min-width:901px) and (max-width:1500px){#xp .det-open .mbtn span{display:none}}
+#xp .mtools{transition:right .25s ease}
+#xp .maplibregl-ctrl-group{border-radius:10px!important}
+#xp .maplibregl-popup-content{font-family:inherit;border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 8px 24px rgba(4,61,46,.15);line-height:1.4}
+#xp .maplibregl-popup-content b{font-weight:600}
+#xp .det{position:absolute;top:0;right:0;bottom:0;width:var(--det);max-width:100%;background:#fff;border-left:1px solid var(--line);box-shadow:-18px 0 40px rgba(4,61,46,.10);z-index:10;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease}
+#xp .det.open{transform:none}
+#xp .d-top{display:flex;align-items:flex-start;gap:10px;padding:16px 18px 12px}
+#xp .d-top .t{flex:1;min-width:0}
+#xp .d-kind{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
+#xp .d-kind i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#xp .d-top h2{font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.2;margin-top:3px;overflow-wrap:anywhere}
+#xp .d-top p{font-size:13px;color:var(--ink-2);margin-top:2px}
+#xp .icon-btn{border:0;background:var(--field);width:36px;height:36px;border-radius:10px;cursor:pointer;display:grid;place-items:center;flex:none;color:var(--ink)}
+#xp .icon-btn:hover{background:#e7ece9}
+#xp .icon-btn[aria-pressed=true]{background:var(--green);color:#fff}
+#xp .d-acts{display:flex;gap:6px}
+#xp .d-tabs{display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--line)}
+#xp .d-tabs .tab{font-size:13.5px;padding:8px 10px 10px}
+#xp .d-body{overflow-y:auto;padding:16px 18px 24px;display:grid;gap:18px;align-content:start;flex:1}
+#xp .verdict{border-radius:14px;padding:13px 15px;color:#fff}
+#xp .verdict small{display:block;font-size:12px;opacity:.85;font-weight:500}
+#xp .verdict b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em;margin:2px 0 3px}
+#xp .verdict p{font-size:13px;opacity:.92;line-height:1.45}
+#xp .verdict.off{background:var(--off)}
+#xp .verdict.inter{background:var(--inter)}
+#xp .verdict.night{background:var(--night)}
+#xp .verdict.shs,#xp .verdict.warn{background:#FBEFD5;color:var(--ink)}
+#xp .verdict.shs small,#xp .verdict.shs p,#xp .verdict.warn small,#xp .verdict.warn p{opacity:1;color:var(--amber-ink)}
+#xp .verdict.bad{background:#FBEAEA;color:var(--ink)}
+#xp .verdict.bad small,#xp .verdict.bad p{opacity:1;color:var(--red)}
+#xp .sec-t{font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#xp .kv{display:grid;grid-template-columns:auto 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#xp .kv>div{display:contents}
+#xp .kv dt,#xp .kv dd{padding:8px 12px;font-size:13px;border-bottom:1px solid var(--line)}
+#xp .kv>div:last-child dt,#xp .kv>div:last-child dd{border-bottom:0}
+#xp .kv dt{color:var(--ink-2)}
+#xp .kv dd{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#xp .kv dd.muted{color:var(--ink-3);font-weight:500}
+#xp .kv.raw dt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+#xp .kv.raw dd{font-weight:500;font-size:12.5px}
+#xp .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#xp .tiles div{background:var(--field);border-radius:10px;padding:10px}
+#xp .tiles b{display:block;font-size:17px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+#xp .tiles span{display:block;font-size:11.5px;color:var(--ink-2);line-height:1.25;margin-top:2px}
+#xp .near{display:grid;gap:6px}
+#xp .near-i{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:#fff;text-align:left;width:100%;font-size:13px}
+#xp button.near-i{cursor:pointer}
+#xp button.near-i:hover{border-color:var(--green)}
+#xp .near-i .ic{width:30px;height:30px;border-radius:8px;background:var(--field);display:grid;place-items:center}
+#xp .near-i b{display:block;font-weight:600;line-height:1.3}
+#xp .near-i small{display:block;color:var(--ink-3);font-size:11.5px;line-height:1.3}
+#xp .near-i .d{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#xp .tags{display:flex;flex-wrap:wrap;gap:6px}
+#xp .tag{background:var(--field);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--ink-2)}
+#xp .tag.on{background:rgba(6,95,70,.08);color:var(--green);font-weight:600}
+#xp .meter{display:grid;gap:7px}
+#xp .meter div{display:grid;grid-template-columns:1fr 100px 40px;gap:10px;align-items:center;font-size:12.5px}
+#xp .meter i{display:block;height:7px;border-radius:4px;background:var(--field);position:relative;overflow:hidden}
+#xp .meter i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c,var(--green));border-radius:4px}
+#xp .meter b{text-align:right;font-variant-numeric:tabular-nums}
+#xp .score{display:flex;align-items:center;gap:14px}
+#xp .ring{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) calc(var(--v)*1%),var(--field) 0);flex:none}
+#xp .ring b{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+#xp .score p{font-size:12.5px;color:var(--ink-2);line-height:1.45}
+#xp #ar,#xp #nb,#xp #bo,#xp #bs,#xp #bv{display:grid;gap:14px}
+#xp #nb{gap:6px}
+#xp .pill{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+#xp .pill.ok{background:rgba(6,95,70,.08);color:var(--green)}
+#xp .pill.warn{background:#FBEFD5;color:var(--amber-ink)}
+#xp .pill.bad{background:#FBEAEA;color:var(--red)}
+#xp .pill.info{background:var(--field);color:var(--ink-2)}
+#xp .cmpt{width:100%;border-collapse:collapse;font-size:12.5px}
+#xp .cmpt th,#xp .cmpt td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+#xp .cmpt th:first-child,#xp .cmpt td:first-child{text-align:left;color:var(--ink-2)}
+#xp .cmpt thead th{font-size:11.5px;color:var(--ink-3);font-weight:600}
+#xp .pf{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 11px;width:100%;background:#fff;text-align:left;cursor:pointer;font-size:13px;margin-bottom:6px}
+#xp .pf:hover{border-color:var(--green)}
+#xp .pf i{width:12px;height:12px;border-radius:3px}
+#xp .pf b{display:block;font-weight:600}
+#xp .pf small{display:block;color:var(--ink-3);font-size:11.5px}
+#xp .wrow{display:grid;grid-template-columns:1fr 46px 48px;gap:8px;align-items:center;font-size:13px}
+#xp .wrow b{text-align:right;font-variant-numeric:tabular-nums}
+#xp .wrow small{text-align:right;color:var(--ink-3);font-variant-numeric:tabular-nums}
+#xp .drawing #map{cursor:crosshair}
+#xp .sbar{width:90px;height:5px;border-radius:3px;background:var(--field);overflow:hidden;display:block}
+#xp .sbar i{display:block;height:100%;width:6%;background:var(--green);transition:width .3s}
+#xp .meas{position:absolute;left:50%;top:62px;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(4,61,46,.16);padding:12px 14px;z-index:7;width:min(380px,calc(100% - 24px));font-size:13px;display:grid;gap:8px}
+#xp .meas .tot{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#xp .meas .tot b{font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#xp .meas .seg-l{color:var(--ink-3);font-size:12px;font-variant-numeric:tabular-nums}
+#xp .measuring #map{cursor:crosshair}
+#xp .pot{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}
+#xp .pot .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#xp .pot .row div{background:var(--field);border-radius:10px;padding:9px 10px}
+#xp .pot .row b{display:block;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#xp .pot .row span{font-size:11.5px;color:var(--ink-2)}
+#xp .pot details{font-size:12px;color:var(--ink-2)}
+#xp .pot summary{cursor:pointer;color:var(--green);font-weight:600}
+#xp .pot ul{margin:6px 0 0 16px;display:grid;gap:3px}
+#xp .d-foot{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);background:#fff}
+#xp .skel{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--field),#e9eeeb,var(--field));background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+#xp .cmp{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+#xp .cmp table{border-collapse:collapse;font-size:12.5px;min-width:100%}
+#xp .cmp th,#xp .cmp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#xp .cmp th:first-child,#xp .cmp td:first-child{text-align:left;color:var(--ink-2);position:sticky;left:0;background:#fff}
+#xp .cmp thead th{font-weight:600;color:var(--ink)}
+#xp .cmp tr:last-child td{border-bottom:0}
+#xp .cmp .best{color:var(--green);font-weight:700}
+#xp .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--night);color:#fff;border-radius:10px;padding:10px 16px;font-size:13.5px;opacity:0;transition:.2s;z-index:60;pointer-events:none}
+#xp .toast.show{opacity:1;transform:translateX(-50%)}
+#xp .print-head{display:none;align-items:center;gap:10px;padding:0 18px 10px;font-size:12px;color:var(--ink-2)}
+#xp .print-head img{width:28px;height:28px}
+@media (max-width:1100px){#xp .fmp{display:none}
+#xp .hdr nav a:not([aria-current]){display:none}}
+@media (max-width:900px){#xp{--hdr:58px}
+#xp{overflow:auto}
+#xp .hdr{padding:0 12px;gap:10px}
+#xp .hdr nav,#xp .brand-sub,#xp .shortlist-btn span{display:none}
+#xp .shortlist-btn{margin-left:auto}
+#xp{grid-template-columns:1fr;grid-template-rows:56vh auto;position:absolute;bottom:auto}
+#xp .map-wrap{grid-row:1}
+#xp .panel{grid-row:2;border-right:0;border-top:1px solid var(--line)}
+#xp .pane{overflow:visible}
+#xp .det{position:fixed;top:auto;left:0;right:0;bottom:0;width:100%;height:74vh;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%);z-index:40}
+#xp .det.open{transform:none}
+#xp .hint,#xp .legend{display:none}
+#xp .mtools{left:52px;right:8px;top:8px;flex-wrap:wrap}
+#xp .search{width:100%}
+#xp .mgrp{margin-left:0}
+#xp .mbtn span{display:none}}
+@media (prefers-reduced-motion:reduce){#xp *{transition:none!important;animation:none!important}}
+@media print{#xp{overflow:visible}
+#xp .hdr,#xp .panel,#xp #map,#xp .mtools,#xp .legend,#xp .hint,#xp .status,#xp .d-foot,#xp .d-acts,#xp .d-tabs,#xp .toast{display:none!important}
+#xp{position:static;display:block}
+#xp .map-wrap{position:static}
+#xp .det{position:static;transform:none;width:auto;box-shadow:none;border:0}
+#xp .d-body{overflow:visible}
+#xp .print-head{display:flex!important}}
+/* the explorer sits in the page under concept-v4's fixed header, with the footer below it */
+#xp{--hdr:68px;position:relative;inset:auto;margin-top:var(--hdr);height:calc(100vh - var(--hdr));min-height:560px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;text-align:left}
+#xp h1,#xp h2,#xp h3{margin:0;font-family:inherit}
+#xp p{margin:0}
+#xp a{text-decoration:none}
+#xp .btn{text-transform:none;letter-spacing:0;box-shadow:none}
+#xp .sl-n{background:var(--green);color:#fff;border-radius:999px;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:11.5px;padding:0 6px}
+#xp .mbtn[id=slBtn]:hover .sl-n{background:var(--green-hover)}
+@media (max-width:900px){#xp{height:auto;min-height:0;display:grid;grid-template-rows:60vh auto;position:relative}}
+@media print{.hdr,.mnav,footer{display:none!important}#xp{margin-top:0;height:auto;border:0}}
+
+</style>
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -449,7 +833,7 @@ html{scroll-padding-top:72px}
                     <span class="pmark"><img src="../../assets/img/fmp-mark.png" alt="" width="36" height="36"></span>
                     <span class="ptxt"><b>Federal Ministry</b><small>of Power</small></span>
                 </a>
-                <a class="btn btn-primary a-dd2-btn" href="../../for/developers/index.html">Electrification Explorer</a>
+                <a class="btn btn-primary a-dd2-btn" href="../../for/developers/index.html">Electrification Atlas</a>
                 <button class="icon-btn burger" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M4 7h16M4 12h16M4 17h16" />
@@ -457,7 +841,7 @@ html{scroll-padding-top:72px}
             </div>
         </div>
     </header>
-    <div class="mnav" id="mnav" hidden><a href="../../states/index.html">State profiles</a><a href="../../data/index.html">Data</a><a href="../../blog/index.html">Blog</a><a href="../../about/index.html">About</a><a href="../../contact/index.html">Contact us</a> <a class="btn btn-primary" href="../../for/developers/index.html" style="margin-top:12px;justify-content:center">Electrification Explorer</a>
+    <div class="mnav" id="mnav" hidden><a href="../../states/index.html">State profiles</a><a href="../../data/index.html">Data</a><a href="../../blog/index.html">Blog</a><a href="../../about/index.html">About</a><a href="../../contact/index.html">Contact us</a> <a class="btn btn-primary" href="../../for/developers/index.html" style="margin-top:12px;justify-content:center">Electrification Atlas</a>
     </div>
 <main id="main">
 
@@ -466,7 +850,7 @@ html{scroll-padding-top:72px}
 <div class="app" id="xp">
   <aside class="panel" aria-label="Explorer controls">
     <div class="p-head">
-      <h1>Electrification Explorer</h1>
+      <h1>Electrification Atlas</h1>
       <p>Settlements, grid, generation and field survey data on one map.</p>
     </div>
     <div class="tabs" role="tablist">
@@ -516,33 +900,20 @@ html{scroll-padding-top:72px}
       <!-- state view -->
       <div id="stBlk" hidden>
         <div class="blk">
-          <div class="h3">Indicative approach <small id="scope"></small></div>
+          <div class="h3">Project category <small id="scope"></small></div>
           <div class="aps">
             <button class="ap" type="button" data-ap="off" aria-pressed="true"><span class="cb" aria-hidden="true"></span><span class="dot" style="background:var(--off)"></span><span><b>Off-grid mini-grid</b><small id="offDesc"></small></span><span class="n"><b data-n="off">–</b></span></button>
             <button class="ap" type="button" data-ap="inter" aria-pressed="true"><span class="cb" aria-hidden="true"></span><span class="dot" style="background:var(--inter)"></span><span><b>Interconnected mini-grid</b><small id="interDesc"></small></span><span class="n"><b data-n="inter">–</b></span></button>
             <button class="ap" type="button" data-ap="shs" aria-pressed="true"><span class="cb" aria-hidden="true"></span><span class="dot" style="background:var(--shs)"></span><span><b>Solar home systems</b><small id="shsDesc"></small></span><span class="n"><b data-n="shs">–</b></span></button>
           </div>
-          <div class="rng" style="margin-top:12px">
-            <div class="rng-top"><label for="near">Near-grid distance</label><b id="nearV"></b></div>
-            <input id="near" type="range" min="1" max="15" step="1" value="5">
-          </div>
-          <div class="rng">
-            <div class="rng-top"><label for="size">Smallest mini-grid site</label><b id="sizeV"></b></div>
-            <input id="size" type="range" min="50" max="500" step="10" value="100">
-          </div>
-        </div>
-
-        <details class="fg" open>
-          <summary>Size and distance <span class="on" id="onSize"></span></summary>
-          <div class="fg-b">
-            <div class="rng"><div class="rng-top"><span>Buildings</span><b id="bldV"></b></div>
+          <div hidden><input id="near" type="range" min="1" max="15" step="1" value="5"><b id="nearV"></b><input id="size" type="range" min="50" max="500" step="10" value="100"><b id="sizeV"></b><span id="onSize"></span></div>
+          <div class="rng" style="margin-top:12px"><div class="rng-top"><span>Number of buildings</span><b id="bldV"></b></div>
               <div class="dual" id="bldD"><span class="fill"></span><input type="range" min="0" max="100" step="1" value="0" aria-label="Minimum buildings"><input type="range" min="0" max="100" step="1" value="100" aria-label="Maximum buildings"></div></div>
-            <div class="rng"><div class="rng-top"><span>Distance to mapped MV grid</span><b id="distV"></b></div>
+            <div class="rng"><div class="rng-top"><span>Distance to grid</span><b id="distV"></b></div>
               <div class="dual" id="distD"><span class="fill"></span><input type="range" min="0" max="41" step="1" value="0" aria-label="Minimum distance"><input type="range" min="0" max="41" step="1" value="41" aria-label="Maximum distance"></div></div>
             <div class="rng"><div class="rng-top"><label for="dens">Building density at least</label><b id="densV"></b></div>
               <input id="dens" type="range" min="0" max="3000" step="50" value="0"></div>
-          </div>
-        </details>
+        </div>
 
         <details class="fg">
           <summary>Services in the settlement <span class="on" id="onSvc"></span></summary>
@@ -560,18 +931,18 @@ html{scroll-padding-top:72px}
         <details class="fg">
           <summary>Nearby infrastructure <span class="on" id="onNear"></span></summary>
           <div class="fg-b">
-            <div class="rng"><div class="rng-top"><label for="subMax">Substation within</label><b id="subMaxV"></b></div>
+            <div class="rng"><div class="rng-top"><label for="subMax">Distance to substation</label><b id="subMaxV"></b></div>
               <input id="subMax" type="range" min="1" max="101" step="1" value="101"></div>
-            <div class="rng"><div class="rng-top"><label for="mktMax">Market within</label><b id="mktMaxV"></b></div>
+            <div class="rng"><div class="rng-top"><label for="mktMax">Distance to market</label><b id="mktMaxV"></b></div>
               <input id="mktMax" type="range" min="1" max="51" step="1" value="51"></div>
-            <div class="rng"><div class="rng-top"><label for="mgMin">No mini-grid within</label><b id="mgMinV"></b></div>
+            <div class="rng"><div class="rng-top"><label for="mgMin">Distance to existing mini-grid</label><b id="mgMinV"></b></div>
               <input id="mgMin" type="range" min="0" max="30" step="1" value="0"></div>
             <p class="note">Distances are straight-line, worked out in your browser from the substation, market and mini-grid layers.</p>
           </div>
         </details>
 
         <details class="fg">
-          <summary>Readiness score <span class="on" id="onScore"></span></summary>
+          <summary>Site potential score <span class="on" id="onScore"></span></summary>
           <div class="fg-b">
             <div class="rng"><div class="rng-top"><label for="scoreMin">Score at least</label><b id="scoreMinV"></b></div>
               <input id="scoreMin" type="range" min="0" max="100" step="5" value="0"></div>
@@ -581,7 +952,7 @@ html{scroll-padding-top:72px}
           </div>
         </details>
 
-        <div class="blk">
+        <div class="blk blk-match">
           <div class="h3">Matching settlements <small id="mN"></small></div>
           <div class="sum">
             <div><b id="mSet">–</b><span>settlements</span></div>
@@ -590,14 +961,14 @@ html{scroll-padding-top:72px}
           </div>
           <div class="hist" id="hist" aria-label="Matching buildings by distance to grid"></div>
           <div class="row-btns" style="margin-top:12px">
-            <button class="btn btn-primary btn-sm" type="button" id="report">State report</button>
+            <button class="btn btn-primary btn-sm" type="button" id="report">Results report</button>
             <button class="btn btn-outline btn-sm" type="button" id="csv">Download CSV</button>
             <button class="btn btn-outline btn-sm" type="button" id="share">Copy link</button>
             <button class="btn btn-ghost btn-sm" type="button" id="reset">Reset filters</button>
           </div>
         </div>
 
-        <div class="blk">
+        <div class="blk blk-join">
           <div class="h3">Results <small>Click a row to open its brief</small></div>
           <table class="tbl" id="tbl">
             <thead><tr><th data-k="b" class="r">Buildings</th><th data-k="d" class="r">To grid</th><th data-k="sub" class="r">Substation</th><th data-k="s" class="r" aria-sort="descending">Score</th></tr></thead>
@@ -608,28 +979,28 @@ html{scroll-padding-top:72px}
       </div>
 
       <div class="blk src">
-        Live from the Atlas <a href="../../data/index.html">open data</a>. Approaches and scores are indicative screening, not a feasibility study.
+        Live from the Nigeria Electrification Atlas <a href="../../data/index.html">open data</a> (<a href="../../data/index.html#sources">data sources</a>). Project categories and scores are a first screening, not a feasibility study.
       </div>
     </div>
 
     <!-- ============ SURVEY ============ -->
     <div class="pane" id="pane-survey" role="tabpanel" hidden>
       <div class="blk">
-        <p class="src" style="color:var(--ink-2);font-size:13px">769 rural communities visited by NESP field teams, 2019–2026. Filter on what the teams recorded on site.</p>
+        <p class="src" style="color:var(--ink-2);font-size:13px">769 rural settlements visited by NESP field teams, 2019–2026. Filter on what the teams recorded on site.</p>
       </div>
       <details class="fg" open>
         <summary>Power today <span class="on" id="onPow"></span></summary>
         <div class="fg-b">
           <div class="checks" id="svGrid">
-            <label class="ck"><input type="checkbox" value="no">No grid</label>
-            <label class="ck"><input type="checkbox" value="ok">Grid working</label>
-            <label class="ck"><input type="checkbox" value="never">Grid never worked</label>
-            <label class="ck"><input type="checkbox" value="nc">Grid, not connected</label>
+            <label class="ck"><input type="checkbox" value="no">Open for new supply</label>
+            <label class="ck"><input type="checkbox" value="ok">Operational grid</label>
+            <label class="ck"><input type="checkbox" value="never">Grid not yet operational</label>
+            <label class="ck"><input type="checkbox" value="nc">Grid nearby, ready to connect</label>
           </div>
-          <label class="ck" style="margin-top:6px"><input type="checkbox" id="svMg">Mini-grid present or being commissioned</label>
-          <div class="rng" style="margin-top:12px"><div class="rng-top"><label for="svGenB">Businesses with a generator</label><b id="svGenBV"></b></div>
+          <label class="ck" style="margin-top:6px"><input type="checkbox" id="svMg">Mini-grid in place or being commissioned</label>
+          <div class="rng" style="margin-top:12px"><div class="rng-top"><label for="svGenB">Businesses using generators (share of businesses)</label><b id="svGenBV"></b></div>
             <input id="svGenB" type="range" min="0" max="4" step="1" value="0"></div>
-          <div class="rng"><div class="rng-top"><label for="svGenH">Households with a generator</label><b id="svGenHV"></b></div>
+          <div class="rng"><div class="rng-top"><label for="svGenH">Households using generators (share of households)</label><b id="svGenHV"></b></div>
             <input id="svGenH" type="range" min="0" max="4" step="1" value="0"></div>
         </div>
       </details>
@@ -641,7 +1012,7 @@ html{scroll-padding-top:72px}
           <div class="rng"><div class="rng-top"><label for="svBiz">Shops, crafts and services at least</label><b id="svBizV"></b></div><input id="svBiz" type="range" min="0" max="60" step="5" value="0"></div>
           <div class="rng"><div class="rng-top"><label for="svDiesel">Diesel price at least</label><b id="svDieselV"></b></div><input id="svDiesel" type="range" min="0" max="2000" step="50" value="0"></div>
           <label class="lbl" for="svCrop" style="margin-top:12px">Main crop</label>
-          <select class="sel" id="svCrop"><option value="">Any crop</option></select>
+          <select class="sel" id="svCrop"><option value="">All crops</option></select>
         </div>
       </details>
       <details class="fg">
@@ -656,7 +1027,7 @@ html{scroll-padding-top:72px}
             <label class="ck"><input type="checkbox" value="road">Car access all year</label>
           </div>
           <label class="lbl" style="margin-top:12px">Survey round</label>
-          <div class="seg" id="svYear"><button type="button" data-v="" aria-pressed="true">All</button><button type="button" data-v="old" aria-pressed="false">2019–2022</button><button type="button" data-v="2026" aria-pressed="false">2026</button></div>
+          <div class="seg" id="svYear"><button type="button" data-v="" aria-pressed="true">All rounds</button><button type="button" data-v="old" aria-pressed="false">2019–2022</button><button type="button" data-v="2026" aria-pressed="false">2026</button></div>
         </div>
       </details>
       <div class="blk">
@@ -689,7 +1060,7 @@ html{scroll-padding-top:72px}
         </div>
         <p class="note" id="drawHint">Click the map to add points. Double-click or press Finish to end.</p>
         <label class="lbl" for="costKm" style="margin-top:12px">Cost per km, optional</label>
-        <div class="row2" style="grid-template-columns:1fr 110px"><input class="txt" id="costKm" type="number" min="0" step="1000" placeholder="e.g. 25000"><select class="sel" id="costCur"><option>USD</option><option>NGN</option></select></div>
+        <div class="row2" style="grid-template-columns:1fr 110px"><input class="txt" id="costKm" type="number" min="0" step="1000" placeholder="e.g. 25000"><select class="sel" id="costCur"><option>NGN</option><option>USD</option></select></div>
         <p class="note">Used only to show the line's total and its cost per newly reached building. Nothing is assumed if left empty.</p>
       </div>
       <div class="blk">
@@ -737,7 +1108,7 @@ html{scroll-padding-top:72px}
             <span class="lbl">Basemap</span>
             <div class="seg" id="base"><button type="button" data-v="osm" aria-pressed="true">Street</button><button type="button" data-v="light" aria-pressed="false">Light</button><button type="button" data-v="sat" aria-pressed="false">Satellite</button></div>
             <span class="lbl">Colour settlements by</span>
-            <div class="seg" id="colorBy" style="flex-wrap:wrap"><button type="button" data-v="ap" aria-pressed="true">Approach</button><button type="button" data-v="dist" aria-pressed="false">Distance</button><button type="button" data-v="score" aria-pressed="false">Score</button></div>
+            <div class="seg" id="colorBy" style="flex-wrap:wrap"><button type="button" data-v="ap" aria-pressed="true">Project category</button><button type="button" data-v="dist" aria-pressed="false">Distance</button><button type="button" data-v="score" aria-pressed="false">Score</button></div>
             <label class="ck" style="margin-top:10px"><input type="checkbox" id="heat">Show as heatmap of buildings</label>
           </div>
         </div>
@@ -787,7 +1158,7 @@ html{scroll-padding-top:72px}
                         <a href="https://www.power.gov.ng/" style="color:var(--green);font-weight:600">power.gov.ng</a>
                     </div>
                 </div>
-                <div class="fcol"><h4>Platform</h4><a href="../../for/developers/index.html">Electrification Explorer</a><a href="../../states/index.html">State profiles</a><a href="../../data/index.html">Data downloads</a></div><div class="fcol"><h4>Resources</h4><a href="../../blog/index.html">Blog</a><a href="../../data/index.html#formats">Using the data files</a></div><div class="fcol"><h4>About</h4><a href="../../about/index.html">About the platform</a><a href="https://rea.gov.ng/">Rural Electrification Agency</a><a href="https://www.power.gov.ng/">Federal Ministry of Power</a><a href="../../contact/index.html">Contact</a></div>
+                <div class="fright"><div class="fcols"><div class="fcol"><h4>Platform</h4><a href="../../for/developers/index.html">Electrification Atlas</a><a href="../../states/index.html">State profiles</a><a href="../../data/index.html">Data downloads</a></div><div class="fcol"><h4>Resources</h4><a href="../../blog/index.html">Blog</a><a href="../../data/index.html#formats">Using the data files</a></div><div class="fcol"><h4>About</h4><a href="../../about/index.html">About the platform</a><a href="https://rea.gov.ng/">Rural Electrification Agency</a><a href="https://www.power.gov.ng/">Federal Ministry of Power</a><a href="../../contact/index.html">Contact</a></div></div><div class="ffund"><span>With the financial assistance of</span><img src="../../assets/img/partners-banner.png" width="941" height="115" alt="Co-funded by the European Union (Global Gateway) and German Cooperation, with the Federal Ministry of Power, implemented by GIZ" loading="lazy"></div></div>
             </div>
             <div class="fbot">
                 <span>© <span id="yr"></span> Rural Electrification Agency. All rights reserved.</span>
@@ -795,19 +1166,21 @@ html{scroll-padding-top:72px}
         </div>
     </footer>
 <script>window.PAGE={"root": "../../", "kind": "explorer"};</script>
-<script src="../../assets/js/v9.js?v=ec25deb0"></script>
+<script src="../../assets/js/v9.js?v=9eea4d2e"></script>
 <script>(function(){var h=document.getElementById("hdr");if(!h)return;var k=function(){if(!h.classList.contains("solid"))h.classList.add("solid")};k();new MutationObserver(k).observe(h,{attributes:true,attributeFilter:["class"]});})();</script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 (() => {
 'use strict';
 /* =====================================================================
-   Electrification Explorer: concept for the Nigeria Electrification Atlas
-   Live data: data.nigeriase4all.gov.ng GeoServer (se4allWS + geonode)
+   Electrification Atlas: concept for the Nigeria Electrification Atlas
+   Live data: NEA GeoServer (se4allWS + geonode)
    ===================================================================== */
 const HOST = 'https://data.nigeriase4all.gov.ng/geoserver/';
 const WFS = (ws, layer, extra = '') => `${HOST}${ws}/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=${layer}${extra}`;
 const WMS = (ws, layer) => `${HOST}${ws}/wms?service=WMS&version=1.1.1&request=GetMap&layers=${ws}:${layer}&styles=&format=image/png&transparent=true&srs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256`;
+// MV lines: ask for double-resolution images and show them at normal size, so the lines draw at half width
+const WMSL = l => l.id === 'mv' ? WMS(l.ws, l.layer).replace('width=256&height=256', 'width=512&height=512') : WMS(l.ws, l.layer);
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const fmt = n => n == null || isNaN(n) ? '–' : Math.round(n).toLocaleString('en-GB');
@@ -886,7 +1259,7 @@ const ICON = {
 
 /* ---------------- state ---------------- */
 const DEF = { bmin: 0, bmax: 100, dmin: 0, dmax: ANY_D, dens: 0, svc: [], subMax: ANY_SUB, mktMax: ANY_MKT, mgMin: 0, scoreMin: 0, disco: '', aps: ['off', 'inter', 'shs'] };
-const S = { w: { size: 35, remote: 20, services: 15, market: 10, unserved: 10, density: 10 }, wName: 'Prototype default', svColor: 'status', mgColor: 'ok', state: '', near: 5, size: 100, f: structuredClone(DEF), colorBy: 'ap', base: 'osm', heat: false, metric: 'off', sort: ['s', -1], shown: 50 };
+const S = { w: { size: 35, remote: 20, services: 15, market: 10, unserved: 10, density: 10 }, wName: 'Default', svColor: 'status', mgColor: 'ok', state: '', near: 5, size: 100, f: structuredClone(DEF), colorBy: 'ap', base: 'osm', heat: false, metric: 'off', sort: ['s', -1], shown: 50 };
 const SV = { grid: [], mg: false, genB: 0, genH: 0, mill: 0, press: 0, biz: 0, diesel: 0, crop: '', svc: [], year: '', sort: ['n', 1], shown: 50 };
 const D = { states: null, survey: null, mg: null, subs: null, disco: null, hv: null, clusters: [], offgrid: null, markets: null, towns: null, vec: {}, natCounts: {} };
 let map, mapReady = false, stateFeat = null, loadTok = 0, matching = [], svMatching = [];
@@ -895,7 +1268,7 @@ let shortlist = store.get('atlas-shortlist', []);
 /* bld slider: 0..100 -> 20..5000 (log) */
 const bldVal = v => v >= 100 ? Infinity : Math.round(20 * Math.pow(250, v / 100) / 10) * 10 || 20;
 const bldInv = b => b === Infinity ? 100 : Math.max(0, Math.min(100, Math.round(Math.log(b / 20) / Math.log(250) * 100)));
-const GEN = ['Any', '25%+', '50%+', '75%+', 'Over 90%'];
+const GEN = ['No minimum', 'At least 25%', 'At least 50%', 'At least 75%', 'Over 90%'];
 const genPct = s => s == null ? null : s.startsWith('>') ? 95 : parseInt(s, 10);
 
 /* =====================================================================
@@ -903,25 +1276,25 @@ const genPct = s => s == null ? null : s.startsWith('>') ? 95 : parseInt(s, 10);
    ===================================================================== */
 const LAYERS = [
   { g: 'Demand', id: 'clusters', name: 'Settlements (state)', sw: 'linear-gradient(90deg,#065F46,#1E4E79,#E8A317)', core: true, on: true, note: '454,267' },
-  { g: 'Demand', id: 'foot', name: 'Settlement footprints, zoom in', sw: 'rgba(120,120,120,.45)', kind: 'wms', ws: 'se4allWS', layer: 'cluster_all_new', minzoom: 12, on: true, opacity: .75, note: 'zoom 12+' },
+  { g: 'Demand', id: 'foot', name: 'Settlement footprints, zoom in', sw: 'rgba(120,120,120,.45)', kind: 'wms', ws: 'se4allWS', layer: 'cluster_all_new', minzoom: 12, opacity: .75, note: 'zoom 12+' },
   { g: 'Demand', id: 'survey', name: 'Surveyed communities', sw: 'radial-gradient(circle,#fff 35%,#065F46 40%)', core: true, on: true, note: '769' },
   { g: 'Demand', id: 'towns', name: 'Towns and villages', sw: '#334155', kind: 'wms', ws: 'geonode', layer: 'towns_villages', minzoom: 8, note: '12,328' },
   { g: 'Demand', id: 'markets', name: 'Markets', sw: '#7C3AED', kind: 'wms', ws: 'se4allWS', layer: 'grid3_market_edited', note: '11,129' },
   { g: 'Demand', id: 'mktbuf', name: 'Market catchments, 10 km', sw: 'rgba(124,58,237,.25)', kind: 'wms', ws: 'se4allWS', layer: 'grid3_market_buffer_merged', opacity: .5 },
   { g: 'Demand', id: 'night', name: 'Night lights, 2019', sw: 'linear-gradient(90deg,#1b2a4a,#f6d365)', kind: 'wms', ws: 'se4allWS', layer: 'night_light_z_score_2019_hex', opacity: .7 },
-  { g: 'Distribution grid', id: 'mv', name: 'MV grid, field-mapped', sw: '#2B3FD9', ln: 1, kind: 'wms', ws: 'se4allWS', layer: 'distribution_line_mv', on: true, note: '63,240' },
+  { g: 'Distribution grid', id: 'mv', name: 'MV grid, field-mapped', sw: '#B91008', ln: 1, kind: 'wms', ws: 'se4allWS', layer: 'distribution_line_mv', on: true, note: '63,240' },
   { g: 'Distribution grid', id: 'mvo', name: 'MV grid, DisCo and OSM sources', sw: '#E67E22', ln: 1, kind: 'wms', ws: 'se4allWS', layer: 'distribution_line_all_no_modell_mv', note: '46,221' },
   { g: 'Distribution grid', id: 'mvm', name: 'MV grid, modelled', sw: 'repeating-linear-gradient(90deg,#C0392B 0 4px,transparent 4px 7px)', ln: 1, kind: 'wms', ws: 'se4allWS', layer: 'modelled_grid_no_mapped', opacity: .8 },
   { g: 'Distribution grid', id: 'disco', name: 'DisCo franchise areas', sw: 'rgba(30,78,121,.2)', kind: 'vec', geom: 'poly', note: '10' },
-  { g: 'Transmission', id: 'hv', name: 'HV lines, 132 and 330 kV', sw: 'linear-gradient(90deg,#6D28D9 50%,#E11D48 50%)', ln: 1, kind: 'vec', ws: 'geonode', layer: 'existing_lines_high_voltage', geom: 'line', note: '386' },
-  { g: 'Transmission', id: 'subs', icon: 'i-sub', name: 'Substations, installed', sw: '#1E4E79', dot: 1, kind: 'vec', ws: 'geonode', layer: 'substations_currently_installed', geom: 'pt', on: true, note: '458' },
+  { g: 'Transmission', id: 'hv', name: 'HV lines, 132 and 330 kV', sw: 'linear-gradient(90deg,#6D28D9 50%,#475569 50%)', ln: 1, kind: 'vec', ws: 'geonode', layer: 'existing_lines_high_voltage', geom: 'line', note: '386' },
+  { g: 'Transmission', id: 'subs', icon: 'i-sub', name: 'Substations, installed', sw: '#1E4E79', dot: 1, kind: 'vec', ws: 'geonode', layer: 'substations_currently_installed', geom: 'pt', note: '458' },
   { g: 'Transmission', id: 'subsf', icon: 'i-subf', name: 'Substations, planned', sw: 'transparent', ring: '#6D28D9', dot: 1, kind: 'vec', ws: 'geonode', layer: 'substations_future', geom: 'pt', note: '156' },
   { g: 'Transmission', id: 'tl', name: 'Transmission lines, OpenStreetMap', sw: '#64748B', ln: 1, kind: 'wms', ws: 'geonode', layer: 'transmission_lines', note: '1,620' },
   { g: 'Transmission', id: 'pylons', name: 'HV pylons', sw: '#94A3B8', dot: 1, kind: 'wms', ws: 'geonode', layer: 'high_voltage_pylons', minzoom: 9, note: '78,966' },
-  { g: 'Generation', id: 'mg', icon: 'i-mg', name: 'Mini-grids', sw: '#043D2E', ring: '#A3D376', dot: 1, core: true, on: true, note: '66' },
-  { g: 'Generation', id: 'thermal', icon: 'i-thermal', name: 'Thermal power plants', sw: '#B45309', dot: 1, kind: 'vec', ws: 'geonode', layer: 'generation_thermal', geom: 'pt', on: true, note: '60' },
-  { g: 'Generation', id: 'hydro', icon: 'i-hydro', name: 'Hydro power plants', sw: '#0284C7', dot: 1, kind: 'vec', ws: 'geonode', layer: 'hydro_generation', geom: 'pt', on: true, note: '8' },
-  { g: 'Generation', id: 'wind', icon: 'i-wind', name: 'Wind farms', sw: '#0D9488', dot: 1, kind: 'vec', ws: 'geonode', layer: 'wind_existing', geom: 'pt', on: true, note: '2' },
+  { g: 'Generation', id: 'mg', icon: 'i-mg', name: 'Mini-grids', sw: '#043D2E', ring: '#A3D376', dot: 1, core: true, note: '66' },
+  { g: 'Generation', id: 'thermal', icon: 'i-thermal', name: 'Thermal power plants', sw: '#B45309', dot: 1, kind: 'vec', ws: 'geonode', layer: 'generation_thermal', geom: 'pt', note: '60' },
+  { g: 'Generation', id: 'hydro', icon: 'i-hydro', name: 'Hydro power plants', sw: '#0284C7', dot: 1, kind: 'vec', ws: 'geonode', layer: 'hydro_generation', geom: 'pt', note: '8' },
+  { g: 'Generation', id: 'wind', icon: 'i-wind', name: 'Wind farms', sw: '#0D9488', dot: 1, kind: 'vec', ws: 'geonode', layer: 'wind_existing', geom: 'pt', note: '2' },
   { g: 'Generation', id: 'thermalf', icon: 'i-thermalf', name: 'Thermal plants, planned', sw: 'transparent', ring: '#B45309', dot: 1, kind: 'vec', ws: 'geonode', layer: 'thermal_future', geom: 'pt', note: '4' },
   { g: 'Gas', id: 'gaspipe', name: 'Gas pipelines', sw: '#A16207', ln: 1, kind: 'vec', ws: 'geonode', layer: 'gas_pipelines', geom: 'line', note: '218' },
   { g: 'Gas', id: 'gasinf', icon: 'i-gas', name: 'Gas infrastructure', sw: '#78350F', dot: 1, kind: 'vec', ws: 'geonode', layer: 'gas_infrastructure', geom: 'pt', note: '112' },
@@ -965,7 +1338,7 @@ function addIcons() { for (const [n, c] of Object.entries(ICON_CANVAS)) if (!map
 const SYM = img => ({ type: 'symbol', layout: { 'icon-image': img, 'icon-size': ['interpolate', ['linear'], ['zoom'], 4, .62, 8, .82, 12, 1.05], 'icon-allow-overlap': true, 'icon-ignore-placement': true }, paint: {} });
 const MG_ICON = () => S.mgColor === 'status' ? ['case', ['==', ['get', 'status'], 'Under Construction'], 'i-mg-uc', ['==', ['get', '_ok'], 1], 'i-mg', 'i-mg-no'] : ['case', ['==', ['get', '_ok'], 1], 'i-mg', 'i-mg-no'];
 const VEC_STYLE = {
-  hv: { type: 'line', paint: { 'line-color': ['match', ['get', 'volt'], '330 kV', '#6D28D9', '#E11D48'], 'line-width': ['interpolate', ['linear'], ['zoom'], 5, ['match', ['get', 'volt'], '330 kV', 2, 1.4], 10, ['match', ['get', 'volt'], '330 kV', 4, 3]], 'line-opacity': .85 } },
+  hv: { type: 'line', paint: { 'line-color': ['match', ['get', 'volt'], '330 kV', '#6D28D9', '#475569'], 'line-width': ['interpolate', ['linear'], ['zoom'], 5, ['match', ['get', 'volt'], '330 kV', 2, 1.4], 10, ['match', ['get', 'volt'], '330 kV', 4, 3]], 'line-opacity': .85 } },
   subs: SYM(['case', ['>=', ['coalesce', ['get', 'voltage'], 0], 300], 'i-sub330', 'i-sub']),
   subsf: SYM('i-subf'),
   thermal: SYM('i-thermal'),
@@ -1007,14 +1380,21 @@ map.on('load', () => {
   // fade the basemap outside the chosen state (data outside is removed, not covered)
   map.addSource('mask', { type: 'geojson', data: EMPTY() });
   map.addLayer({ id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': '#FFFFFF', 'fill-opacity': .55 } });
+  // Nigeria stands out: neighbouring countries are covered with a light veil, and the national border is drawn
+  const NG_RINGS = [[[2.6685,7.8904],[2.6975,7.9403],[2.7531,8.2102],[2.6976,8.3122],[2.7068,8.4198],[2.7411,8.4458],[2.7616,8.5049],[2.75,8.5379],[2.758,8.5615],[2.7377,8.6574],[2.747,8.7374],[2.7296,8.7739],[2.7398,8.7979],[2.7622,8.8068],[2.758,8.8576],[2.7722,8.8921],[2.7588,8.9064],[2.7877,8.9697],[2.7733,9.0076],[2.7799,9.0651],[2.8777,9.0637],[2.8978,9.084],[2.9546,9.0913],[3.0,9.0732],[3.088,9.1034],[3.1244,9.1917],[3.1213,9.2391],[3.1583,9.2859],[3.1315,9.4516],[3.1585,9.4939],[3.1914,9.511],[3.2677,9.6577],[3.317,9.6599],[3.3479,9.6858],[3.3244,9.7596],[3.3317,9.8026],[3.4184,9.8499],[3.5129,9.8572],[3.5518,9.8809],[3.6068,9.9699],[3.6106,10.0646],[3.6258,10.0923],[3.6651,10.1101],[3.6757,10.1739],[3.601,10.2367],[3.5854,10.2811],[3.6364,10.4274],[3.6918,10.4576],[3.7869,10.4071],[3.8182,10.5373],[3.8519,10.5944],[3.8433,10.6986],[3.7914,10.7398],[3.7472,10.8359],[3.7706,10.9026],[3.7646,10.9741],[3.7506,11.0115],[3.7169,11.0281],[3.7215,11.121],[3.6536,11.1109],[3.5799,11.2195],[3.4973,11.2909],[3.5246,11.4273],[3.5139,11.663],[3.6337,11.7336],[3.6673,11.7855],[3.6648,11.8065],[3.6221,11.8507],[3.6174,11.917],[3.6687,11.98],[3.6299,12.1122],[3.6564,12.2847],[3.6439,12.5212],[3.9401,12.7624],[4.0814,12.9731],[4.1302,13.1536],[4.1294,13.4728],[4.2044,13.4772],[4.4784,13.7074],[4.8706,13.782],[4.9045,13.752],[4.9875,13.741],[5.0924,13.7557],[5.2402,13.7478],[5.2887,13.7705],[5.3517,13.8482],[5.5146,13.8944],[5.7488,13.7945],[6.0437,13.6972],[6.1463,13.6435],[6.2664,13.6797],[6.3367,13.6592],[6.4416,13.5968],[6.6767,13.3541],[6.7925,13.1611],[6.9281,12.9906],[7.0476,12.9991],[7.1288,13.0273],[7.228,13.1236],[7.3701,13.0908],[7.4211,13.0974],[7.8181,13.3304],[8.0936,13.3023],[8.2545,13.202],[8.4176,13.0544],[8.4815,13.0701],[8.5445,13.0533],[8.6327,12.9779],[8.6622,12.9312],[8.9666,12.833],[9.0452,12.8372],[9.3123,12.8112],[9.3899,12.8224],[9.6475,12.8036],[9.8121,12.8197],[9.6581,12.8091],[9.8002,12.9478],[9.8448,13.0264],[9.9086,13.067],[10.0,13.1675],[10.2012,13.2662],[10.4656,13.2821],[10.7042,13.3651],[11.4855,13.3658],[11.6789,13.2928],[11.8793,13.2487],[12.0854,13.108],[12.176,13.0986],[12.1785,13.1252],[12.23,13.1078],[12.257,13.1143],[12.2776,13.082],[12.2975,13.0962],[12.3359,13.0731],[12.3634,13.09],[12.3942,13.0771],[12.4785,13.0648],[12.48,13.0834],[12.4976,13.0855],[12.5002,13.1346],[12.5586,13.158],[12.5638,13.1908],[12.5423,13.1934],[12.536,13.2108],[12.5517,13.2031],[12.579,13.2691],[12.6263,13.2722],[12.6431,13.2999],[12.6739,13.2741],[12.6921,13.3123],[12.7168,13.3066],[12.7138,13.3161],[12.7403,13.3231],[12.7532,13.353],[12.783,13.3584],[12.8245,13.4066],[12.8161,13.4251],[12.8414,13.4435],[12.8609,13.4405],[12.8502,13.4701],[12.8774,13.4713],[12.8745,13.4949],[12.9249,13.4836],[12.9707,13.515],[13.0458,13.5247],[13.064,13.5474],[13.0813,13.5458],[13.0692,13.5298],[13.0904,13.515],[13.1054,13.535],[13.125,13.5215],[13.125,13.5394],[13.1495,13.545],[13.1466,13.5174],[13.1855,13.5312],[13.1991,13.5124],[13.2139,13.5501],[13.2418,13.566],[13.2378,13.5854],[13.2622,13.5909],[13.2492,13.6138],[13.2744,13.6484],[13.3589,13.7126],[13.6316,13.7117],[14.0828,13.0825],[14.1783,12.5514],[14.197,12.5098],[14.1756,12.4694],[14.1954,12.429],[14.1766,12.423],[14.1744,12.4044],[14.2258,12.3597],[14.2744,12.3688],[14.2912,12.3517],[14.2948,12.3672],[14.3042,12.3562],[14.3295,12.3699],[14.488,12.3484],[14.5229,12.3171],[14.5151,12.2949],[14.5606,12.2549],[14.5515,12.2349],[14.5978,12.22],[14.6049,12.1874],[14.6316,12.1779],[14.6585,12.1949],[14.6738,12.1748],[14.6787,12.1508],[14.6563,12.134],[14.6404,12.0893],[14.6516,12.0611],[14.6234,12.0355],[14.658,11.956],[14.6412,11.9051],[14.6075,11.8682],[14.6102,11.7798],[14.5539,11.7258],[14.5593,11.7049],[14.6396,11.6393],[14.6474,11.602],[14.6314,11.551],[14.5584,11.4919],[14.4541,11.4618],[14.4299,11.4151],[14.2026,11.2724],[14.1763,11.2324],[14.1014,11.2515],[14.0627,11.2868],[13.9912,11.3123],[13.9763,11.3053],[13.9101,11.17],[13.8805,11.1426],[13.8859,11.1242],[13.8254,11.0692],[13.7904,11.0058],[13.7668,11.0036],[13.6925,10.9457],[13.6892,10.8931],[13.611,10.7744],[13.5883,10.693],[13.5424,10.6455],[13.5307,10.5845],[13.5543,10.5],[13.5246,10.4549],[13.4859,10.2182],[13.4283,10.1235],[13.3286,10.1106],[13.2481,10.0143],[13.2846,9.9715],[13.2699,9.9281],[13.2307,9.9],[13.2269,9.8701],[13.2972,9.7967],[13.2648,9.751],[13.2351,9.5688],[13.2201,9.5425],[13.1774,9.5231],[13.0471,9.5096],[12.8557,9.3841],[12.8576,9.3633],[12.9029,9.3523],[12.9045,9.2335],[12.8823,9.1872],[12.8919,9.1174],[12.878,9.0301],[12.8331,8.9543],[12.7907,8.9171],[12.8016,8.8855],[12.7885,8.8521],[12.8087,8.7896],[12.7903,8.7588],[12.7227,8.7479],[12.7124,8.6894],[12.6771,8.6428],[12.6455,8.6426],[12.5851,8.5962],[12.4719,8.6152],[12.4334,8.5159],[12.3867,8.4506],[12.3123,8.4673],[12.2406,8.4345],[12.2259,8.378],[12.2586,8.1786],[12.2064,8.0902],[12.2206,7.9881],[12.1549,7.889],[12.0971,7.838],[12.0416,7.7297],[12.0193,7.6517],[12.0396,7.5228],[11.956,7.4928],[11.854,7.3787],[11.8145,7.3128],[11.8029,7.2481],[11.8171,7.1495],[11.8486,7.0846],[11.8193,7.058],[11.7188,7.058],[11.7158,7.0333],[11.6322,6.9824],[11.6143,6.9143],[11.5795,6.9031],[11.5597,6.8666],[11.5994,6.8012],[11.577,6.7776],[11.5904,6.7421],[11.5576,6.7151],[11.5546,6.6643],[11.5217,6.6093],[11.4345,6.5989],[11.4283,6.5315],[11.3642,6.5276],[11.3532,6.5022],[11.2844,6.5368],[11.247,6.5214],[11.1636,6.5627],[11.1307,6.5388],[11.102,6.5402],[11.106,6.6802],[11.088,6.7023],[11.0393,6.718],[11.0016,6.6853],[10.9485,6.6853],[10.9183,6.7082],[10.9135,6.7644],[10.8981,6.7604],[10.8742,6.7989],[10.824,6.83],[10.817,6.8631],[10.8387,6.9374],[10.7852,6.9669],[10.7681,6.9536],[10.6857,7.0186],[10.677,7.0451],[10.6216,7.0571],[10.6024,7.0736],[10.5995,7.1447],[10.5781,7.1584],[10.545,6.945],[10.4965,6.9021],[10.4336,6.914],[10.2142,6.8909],[10.176,6.9402],[10.1791,7.0163],[10.1539,7.0403],[9.8841,6.7732],[9.7853,6.7943],[9.7552,6.7045],[9.7571,6.6517],[9.7065,6.512],[9.6016,6.5303],[9.5862,6.4748],[9.5434,6.4434],[9.4645,6.4563],[9.4355,6.3357],[9.4068,6.3164],[9.3416,6.3327],[9.3461,6.2904],[9.2756,6.1577],[9.114,6.0749],[8.9716,5.9359],[8.9126,5.9031],[8.902,5.8618],[8.8449,5.828],[8.8586,5.7782],[8.8515,5.7416],[8.8144,5.7067],[8.8859,5.6207],[8.8963,5.5852],[8.8075,5.2975],[8.8012,5.1537],[8.727,5.0746],[8.7248,5.0432],[8.6859,5.0011],[8.6981,4.9872],[8.6497,4.9425],[8.6523,4.9157],[8.6094,4.8887],[8.6066,4.872],[8.6321,4.8438],[8.6217,4.8413],[8.6269,4.8229],[8.5922,4.8073],[8.5839,4.8122],[8.5868,4.8047],[8.5535,4.8051],[8.559,4.8145],[8.5478,4.8108],[8.5203,4.7461],[8.5305,4.7086],[8.5027,4.7129],[8.5089,4.6942],[8.4799,4.6894],[8.4555,4.6997],[8.464,4.7235],[8.4884,4.7295],[8.5062,4.7488],[8.474,4.7353],[8.4594,4.7569],[8.4487,4.7375],[8.421,4.7275],[8.4042,4.7426],[8.4017,4.7324],[8.3893,4.7565],[8.4125,4.7673],[8.4109,4.7765],[8.399,4.7726],[8.4113,4.8269],[8.3983,4.7835],[8.3687,4.7771],[8.3339,4.8044],[8.3394,4.8287],[8.3098,4.8376],[8.2797,4.831],[8.3013,4.8127],[8.3005,4.7924],[8.2835,4.8023],[8.2773,4.83],[8.2633,4.8309],[8.2532,4.813],[8.2688,4.79],[8.3175,4.7482],[8.3136,4.7231],[8.2982,4.7442],[8.311,4.7164],[8.2954,4.7098],[8.3234,4.7081],[8.3223,4.6625],[8.3076,4.6812],[8.2827,4.6895],[8.2702,4.6839],[8.2955,4.681],[8.3448,4.6114],[8.3397,4.5898],[8.3154,4.5875],[8.3074,4.6062],[8.2938,4.5769],[8.2617,4.602],[8.2528,4.586],[8.2779,4.5817],[8.2454,4.5684],[8.2975,4.5717],[8.2798,4.5334],[8.1761,4.5461],[7.9296,4.5365],[7.6966,4.5029],[7.5977,4.465],[7.5815,4.4519],[7.5086,4.4529],[7.4142,4.4292],[7.3264,4.4469],[7.327,4.4187],[7.1843,4.3791],[7.1327,4.3854],[7.1685,4.4502],[7.1159,4.4622],[7.1081,4.4475],[7.0737,4.4554],[7.0715,4.4418],[7.0164,4.4258],[7.0272,4.4016],[6.9944,4.3751],[6.8613,4.3955],[6.8757,4.3592],[6.76,4.3477],[6.723,4.3574],[6.6395,4.3171],[6.5814,4.3602],[6.6018,4.3348],[6.4692,4.3154],[6.4314,4.3291],[6.4136,4.3176],[6.4203,4.3061],[6.2361,4.3006],[6.2141,4.2808],[6.0996,4.273],[5.9765,4.3144],[5.9669,4.338],[5.8473,4.4019],[5.7079,4.5155],[5.573,4.6862],[5.5446,4.7374],[5.5613,4.7249],[5.5644,4.7373],[5.531,4.7603],[5.4639,4.8908],[5.4472,4.9784],[5.3802,5.1267],[5.3994,5.1342],[5.3904,5.1342],[5.3556,5.1796],[5.3248,5.4059],[5.224,5.4617],[5.1651,5.5377],[5.1925,5.5802],[5.1315,5.6377],[5.0823,5.7366],[5.0844,5.7686],[5.0456,5.7935],[4.9577,5.9428],[4.7611,6.1188],[4.4606,6.3432],[4.3507,6.3711],[3.8354,6.4379],[3.4202,6.4187],[3.4064,6.3902],[3.0726,6.3994],[2.704,6.3726],[2.7026,6.4524],[2.7138,6.4799],[2.7015,6.5123],[2.7429,6.563],[2.7282,6.6241],[2.7799,6.6951],[2.7867,6.7488],[2.724,6.7816],[2.7421,6.8461],[2.7399,6.917],[2.7118,6.9531],[2.724,7.0098],[2.7714,7.0457],[2.7501,7.0671],[2.7593,7.0887],[2.7373,7.121],[2.772,7.1887],[2.7468,7.2577],[2.7425,7.4215],[2.7912,7.4233],[2.7965,7.4684],[2.7838,7.5141],[2.7485,7.5356],[2.7295,7.5755],[2.7382,7.7789],[2.6931,7.8699],[2.6839,7.8678],[2.6685,7.8904]]];
+  map.addSource('ng-out', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]], ...NG_RINGS] } } });
+  map.addLayer({ id: 'ng-out', type: 'fill', source: 'ng-out', paint: { 'fill-color': '#E8EEEA', 'fill-opacity': .86 } });
+  map.addSource('ng-line', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: NG_RINGS } } });
+  map.addLayer({ id: 'ng-line', type: 'line', source: 'ng-line', paint: { 'line-color': '#043D2E', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1.4, 9, 2.4], 'line-opacity': .9 } });
+  setTimeout(() => { if (!stateFeat) stateLabels(true); }, 0);
   // states (choropleth + outline) at the bottom of the data stack
   map.addSource('states', { type: 'geojson', data: EMPTY(), promoteId: 'adm1_en' });
   map.addLayer({ id: 'states-fill', type: 'fill', source: 'states', paint: { 'fill-color': ['interpolate', ['linear'], ['coalesce', ['feature-state', 'v'], 0], 0, '#F4F7F5', .25, '#CFE9B8', .6, '#5FA77F', 1, '#065F46'], 'fill-opacity': ['case', ['boolean', ['feature-state', 'sel'], false], 0, ['boolean', ['feature-state', 'nat'], false], ['case', ['boolean', ['feature-state', 'hover'], false], .78, .62], ['boolean', ['feature-state', 'hover'], false], .08, .0] } });
   // raster layers (in catalogue order, under vectors)
-  LAYERS.filter(l => l.kind === 'wms').forEach(l => { map.addSource(l.id, { type: 'raster', tiles: [WMS(l.ws, l.layer)], tileSize: 256, minzoom: l.minzoom || 0 }); map.addLayer({ id: l.id, type: 'raster', source: l.id, minzoom: l.minzoom || 0, maxzoom: l.id === 'mv' ? MV_VEC_Z : 24, paint: { 'raster-opacity': l.opacity ?? .95 }, layout: { visibility: l.on ? 'visible' : 'none' } }); });
+  LAYERS.filter(l => l.kind === 'wms').forEach(l => { map.addSource(l.id, { type: 'raster', tiles: [WMSL(l)], tileSize: 256, minzoom: l.minzoom || 0 }); map.addLayer({ id: l.id, type: 'raster', source: l.id, minzoom: l.minzoom || 0, maxzoom: l.id === 'mv' ? MV_VEC_Z : 24, paint: Object.assign({ 'raster-opacity': l.opacity ?? .95 }, l.id === 'mv' ? { 'raster-hue-rotate': 120, 'raster-saturation': .2, 'raster-brightness-max': .73 } : {}), layout: { visibility: l.on ? 'visible' : 'none' } }); });
   // MV grid as real lines once zoomed in (the image layer above stops at MV_VEC_Z), so lines stay thin and sharp
   map.addSource('mv-v', { type: 'geojson', data: EMPTY() });
-  map.addLayer({ id: 'mv-v', type: 'line', source: 'mv-v', minzoom: MV_VEC_Z, layout: { visibility: LBYID.mv.on ? 'visible' : 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#2B3FD9', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 1.6, 15, 2.2, 18, 3.2], 'line-opacity': .9 } });
+  map.addLayer({ id: 'mv-v', type: 'line', source: 'mv-v', minzoom: MV_VEC_Z, layout: { visibility: LBYID.mv.on ? 'visible' : 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#B91008', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, .9, 15, 1.4, 18, 2.1], 'line-opacity': .95 } });
   map.addLayer({ id: 'states-line', type: 'line', source: 'states', paint: { 'line-color': '#065F46', 'line-width': ['case', ['boolean', ['feature-state', 'sel'], false], 2.6, .8], 'line-opacity': .75 } });
   // vector catalogue layers: polygons, then lines, then points
   ['poly', 'line', 'pt'].forEach(geom => LAYERS.filter(l => l.kind === 'vec' && l.geom === geom).forEach(l => {
@@ -1048,6 +1428,7 @@ map.on('load', () => {
   map.addLayer({ id: 'survey', type: 'circle', source: 'survey', filter: ['==', ['get', '_m'], 1], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 3.8, 10, 7.5], 'circle-color': ['match', ['get', '_g'], 'ok', '#1E4E79', 'never', '#9F2A2A', 'nc', '#E8A317', '#fff'], 'circle-stroke-color': '#065F46', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 5, 1.8, 10, 3] } });
   map.addSource('mg', { type: 'geojson', data: EMPTY() });
   map.addLayer(Object.assign({ id: 'mg', source: 'mg' }, SYM(MG_ICON())));
+  if (!LBYID.mg.on) map.setLayoutProperty('mg', 'visibility', 'none');
   map.addSource('pin', { type: 'geojson', data: EMPTY() });
   map.addLayer({ id: 'pin', type: 'circle', source: 'pin', paint: { 'circle-radius': 16, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#0F172A', 'circle-stroke-width': 2.5 } });
   colorClusters();
@@ -1240,11 +1621,20 @@ function mvVecSync() {
   }).catch(() => { }).finally(() => { MVV.busy = false; if (MVV.again) { MVV.again = false; mvVecSync(); } });
 }
 map.on('moveend', mvVecSync);
+// state names on the map when no state is chosen (HTML labels: the basemap style has no font glyphs)
+const STATE_LABELS = [["Abia",7.597,5.666],["Adamawa",12.28,9.401],["Akwa Ibom",7.821,4.885],["Anambra",6.974,6.121],["Bauchi",9.771,10.368],["Bayelsa",6.044,4.726],["Benue",9.228,7.258],["Borno",13.265,11.998],["Cross River",8.39,5.56],["Delta",5.688,5.457],["Lagos",3.334,6.522],["Nasarawa",8.052,8.507],["Niger",5.542,9.848],["Ogun",3.124,7.018],["Ondo",4.894,6.915],["Ebonyi",8.043,6.273],["Edo",6.196,6.771],["Osun",4.501,7.551],["Oyo",3.541,8.201],["Plateau",9.65,8.961],["Ekiti",5.241,7.726],["Rivers",6.828,4.935],["Sokoto",5.274,13.176],["Taraba",10.575,8.03],["Yobe",11.508,12.532],["Zamfara",6.394,12.198],["Enugu",7.422,6.486],["FCT",7.113,8.794],["Gombe",11.098,10.747],["Imo",7.067,5.533],["Jigawa",9.624,12.341],["Kaduna",7.782,10.552],["Kano",8.626,11.683],["Katsina",7.522,12.63],["Kebbi",4.093,12.117],["Kogi",7.084,7.444],["Kwara",4.816,8.612]];
+let stLblMarkers = null;
+function stateLabels(on) {
+  if (!mapReady) return;
+  if (on && !stLblMarkers) stLblMarkers = STATE_LABELS.map(([n, x, y]) => { const el = document.createElement('div'); el.className = 'st-lbl'; el.textContent = n; return new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([x, y]); });
+  if (stLblMarkers) stLblMarkers.forEach(m => on ? m.addTo(map) : m.remove());
+}
 function focusState() {
   if (!mapReady) return;
+  stateLabels(!stateFeat);
   const name = stateFeat ? stateFeat.properties.adm1_en : '';
   const clip = stateFeat ? clipWKT(stateFeat.geometry) : null;
-  LAYERS.filter(l => l.kind === 'wms').forEach(l => map.getSource(l.id).setTiles([WMS(l.ws, l.layer) + (clip ? '&clip=' + encodeURIComponent(clip) : '')]));
+  LAYERS.filter(l => l.kind === 'wms').forEach(l => map.getSource(l.id).setTiles([WMSL(l) + (clip ? '&clip=' + encodeURIComponent(clip) : '')]));
   ['hv', 'gaspipe'].forEach(id => map.getSource(id + '-r').setTiles([WMS('geonode', LBYID[id].layer) + (clip ? '&clip=' + encodeURIComponent(clip) : '')]));
   syncLines(); mvRetag(); ['hv', 'gaspipe'].forEach(tagVec);
   const ptLayers = LAYERS.filter(l => l.kind === 'vec' && l.geom === 'pt').map(l => l.id);
@@ -1439,9 +1829,10 @@ function openDet(o) {
 }
 function showTab(i) { if (!DET) return; DET.cur = i; $$('#dTabs .tab').forEach(b => b.setAttribute('aria-selected', +b.dataset.t === i)); const body = $('#dBody'); body.innerHTML = DET.tabs[i].render(); body.scrollTop = 0; DET.tabs[i].after && DET.tabs[i].after(body); }
 function closeDet() { clearFoot(); if (mapReady && map.getSource('adm')) drawBoundary(S.bnd || null); det.classList.remove('open'); $('#mapWrap').classList.remove('det-open'); DET = null; if (!mapReady) return; map.setFilter('clusters-sel', ['==', ['get', 'cluster_all_id'], -1]); map.getSource('pin').setData(EMPTY()); S.sel = null; S.openSite = null; if (S.area) clearArea(); writeHash(); }
-$('#dClose').onclick = closeDet;
+const backToState = () => { if (!mapReady || !stateFeat || !stateFeat._bb) return; const b = stateFeat._bb; map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 30, duration: 800 }); };
+$('#dClose').onclick = () => { closeDet(); backToState(); };
 $('#dTabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) showTab(+b.dataset.t); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#sres').hidden) $('#sres').hidden = true; else if (S.measure) setMeasure(false); else if (S.drawMode) { setDraw(false); drawPlan(DR.line || [], true); } else if (S.areaMode) setAreaMode(false); else closeDet(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#sres').hidden) $('#sres').hidden = true; else if (S.measure) setMeasure(false); else if (S.drawMode) { setDraw(false); drawPlan(DR.line || [], true); } else if (S.areaMode) setAreaMode(false); else if (DET) { closeDet(); backToState(); } } });
 
 const kv = (rows, cls = '') => `<dl class="kv ${cls}">${rows.filter(Boolean).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd${v == null || v === '' ? ' class="muted"' : ''}>${v == null || v === '' ? 'Not recorded' : esc(v)}</dd></div>`).join('')}</dl>`;
 const tiles = arr => `<div class="tiles">${arr.map(([v, l, c]) => `<div><b${c ? ` style="color:${c}"` : ''}>${v}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
@@ -1450,7 +1841,7 @@ const JUNK = /^(fid|fid_\d+|ogc_fid|objectid(_\d)?|oid_\d?|folderpath|symbolid|a
 const rawTab = (p, src) => () => `${kv(Object.entries(p).filter(([k, v]) => !JUNK.test(k) && v !== null && v !== '').map(([k, v]) => [k, typeof v === 'number' ? (Number.isInteger(v) ? v : +v.toFixed(5)) : v]), 'raw')}<p class="src">Source layer: <b>${esc(src)}</b> on the Atlas data portal. Empty fields are hidden.</p>`;
 const gmaps = pt => `<a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&query=${pt[1].toFixed(5)},${pt[0].toFixed(5)}" target="_blank" rel="noopener">Directions</a>`;
 const printBtn = '<button class="btn btn-primary btn-sm" type="button" data-act="print">Print brief</button>';
-const zoomBtn = (pt, z) => `<button class="btn btn-outline btn-sm" type="button" data-act="zoom" data-z="${z || 14}" data-v="[${pt}]">Zoom to location</button>`;
+const zoomBtn = (pt, z) => `<button class="btn btn-outline btn-sm" type="button" data-act="zoom" data-z="${z || 14}" data-v="[${pt}]">Zoom to location</button>` + (stateFeat ? '<button class="btn btn-outline btn-sm" type="button" data-act="state">Back to state view</button>' : '');
 const csvBtn = '<button class="btn btn-outline btn-sm" type="button" data-act="csv">Export CSV</button>';
 const csvRec = (p, extra) => Object.assign({}, extra, Object.fromEntries(Object.entries(p).filter(([k, v]) => !JUNK.test(k) && v != null && v !== '' && typeof v !== 'object')));
 function exportDetCsv() {
@@ -1460,7 +1851,7 @@ function exportDetCsv() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + txt], { type: 'text/csv' }));
   a.download = (DET.csvName || DET.title || 'record').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '.csv'; document.body.appendChild(a); a.click(); a.remove(); toast('CSV downloaded');
 }
-$('#dFoot').addEventListener('click', e => { const a = e.target.closest('[data-act]'); if (!a) return; if (a.dataset.act === 'print') window.print(); if (a.dataset.act === 'copy') { const t = a.dataset.v; navigator.clipboard?.writeText(t).then(() => toast('Copied ' + t), () => toast(t)); } if (a.dataset.act === 'zoom') fly(JSON.parse(a.dataset.v), +a.dataset.z || 14); if (a.dataset.act === 'csv') exportDetCsv(); });
+$('#dFoot').addEventListener('click', e => { const a = e.target.closest('[data-act]'); if (!a) return; if (a.dataset.act === 'print') window.print(); if (a.dataset.act === 'copy') { const t = a.dataset.v; navigator.clipboard?.writeText(t).then(() => toast('Copied ' + t), () => toast(t)); } if (a.dataset.act === 'zoom') fly(JSON.parse(a.dataset.v), +a.dataset.z || 14); if (a.dataset.act === 'state') backToState(); if (a.dataset.act === 'csv') exportDetCsv(); });
 const fly = (c, z) => map.flyTo({ center: c, zoom: z ?? Math.max(map.getZoom(), 11), offset: innerWidth > 900 ? [-(det.offsetWidth / 2), 0] : [0, -innerHeight * .2] });
 
 /* ---------- nearby (any point) ---------- */
@@ -1480,7 +1871,7 @@ function nearbyTab(pt, skip = {}) {
       if (pp) out.push(nearItem('pp', LBYID[pp[2]].sw, pp[1].properties.name || 'Power plant', LBYID[pp[2]].name.replace(/s$/, '').replace('plants', 'plant'), km(pp[0]), `data-go="${pp[2]}" data-i="${D.vec[pp[2]].features.indexOf(pp[1])}"`));
       const el = () => $('#nb'); if (!el()) return; el().innerHTML = out.join('') + '<div id="nbHv"></div><div id="nbMk"></div><div id="nbTown"></div><div id="nbDc"></div>';
       const set = (id, h) => { const x = $('#' + id); if (x) x.outerHTML = h; };
-      ensureVec('hv').then(hv => { if (!hv) return; let m = Infinity, best = null; for (const f of hv.features) { const d = lineDist(pt, f.geometry); if (d < m) { m = d; best = f; } } set('nbHv', best ? nearItem('hv', best.properties.volt === '330 kV' ? '#6D28D9' : '#E11D48', `${best.properties.volt || 'HV'} line`, best.properties.name || '', km(m)) : ''); });
+      ensureVec('hv').then(hv => { if (!hv) return; let m = Infinity, best = null; for (const f of hv.features) { const d = lineDist(pt, f.geometry); if (d < m) { m = d; best = f; } } set('nbHv', best ? nearItem('hv', best.properties.volt === '330 kV' ? '#6D28D9' : '#475569', `${best.properties.volt || 'HV'} line`, best.properties.name || '', km(m)) : ''); });
       const bb = boxAround(pt, 15);
       getJSON(WFS('se4allWS', 'grid3_market_edited', `&propertyName=geom,market_nam,market_typ,market_fre&bbox=${bb.join(',')},EPSG:4326`)).then(j => { const ms = j.features.filter(f => f.geometry).map(f => [dKm(pt, f.geometry.coordinates), f]).sort((a, b) => a[0] - b[0]); const w10 = ms.filter(m => m[0] <= 10).length; set('nbMk', ms.length ? nearItem('mk', '#7C3AED', ms[0][1].properties.market_nam || 'Market', `${nice(ms[0][1].properties.market_typ) || 'Market'}${ms[0][1].properties.market_fre ? ', ' + ms[0][1].properties.market_fre.toLowerCase() : ''} · ${w10} within 10 km`, km(ms[0][0])) : nearItem('mk', '#7C3AED', 'No market within 15 km', '', '')); }).catch(() => set('nbMk', ''));
       getJSON(WFS('geonode', 'towns_villages', `&propertyName=geom,name,state&bbox=${boxAround(pt, 20).join(',')},EPSG:4326`)).then(j => { const t = j.features.filter(f => f.geometry).map(f => [dKm(pt, f.geometry.coordinates), f]).sort((a, b) => a[0] - b[0]); set('nbTown', t.length ? nearItem('town', '#334155', t[0][1].properties.name, `Nearest named place${t[1] ? ' · then ' + t[1][1].properties.name + ' (' + km(t[1][0]) + ')' : ''}`, km(t[0][0])) : ''); }).catch(() => set('nbTown', ''));
@@ -1527,11 +1918,11 @@ async function areaHTML(pt, r) {
   const top = [...cl].sort((a, b) => b.properties.number_of_buildings - a.properties.number_of_buildings).slice(0, 6);
   const v330 = subs.filter(f => f.properties.voltage >= 300).length;
   return `${tiles([[fmt(cl.length), 'settlements of 20+ buildings'], [fmt(tb), 'buildings'], [fmt(by.off[0]), 'off-grid mini-grid sites', 'var(--off)'], [fmt(subs.length), `substations${v330 ? ` (${v330} at 330 kV)` : ''}`], [fmt(mgs.length), 'mini-grids'], [fmt(mk), 'markets']])}
-    <div><div class="sec-t">Buildings by indicative approach</div><div class="meter">${['off', 'inter', 'shs'].map(k => `<div><span>${AP[k]}</span><i style="--w:${tb ? by[k][1] / tb * 100 : 0}%;--c:var(--${k})"></i><b>${tb ? Math.round(by[k][1] / tb * 100) : 0}%</b></div>`).join('')}</div></div>
+    <div><div class="sec-t">Buildings by project category</div><div class="meter">${['off', 'inter', 'shs'].map(k => `<div><span>${AP[k]}</span><i style="--w:${tb ? by[k][1] / tb * 100 : 0}%;--c:var(--${k})"></i><b>${tb ? Math.round(by[k][1] / tb * 100) : 0}%</b></div>`).join('')}</div></div>
     ${top.length ? `<div><div class="sec-t">Largest settlements in the area</div><div class="near">${top.map(f => { const p = f.properties; return nearItem('set', `var(--${p._ap})`, `${fmt(p.number_of_buildings)} buildings`, `${AP[p._ap]} · ${p._d == null ? 'no mapped grid' : km(p._d) + ' to grid'}`, km(dKm(pt, f.geometry.coordinates)), `data-cl="${p.cluster_all_id}"`); }).join('')}</div></div>` : ''}
     ${svs.length ? `<div><div class="sec-t">Surveyed communities (${svs.length})</div><div class="tags">${svs.slice(0, 12).map(f => `<button type="button" class="tag on" style="border:0;cursor:pointer" data-go="survey" data-id="${f.properties.cluster_offgrid_id}">${esc(f.properties.community_name)}</button>`).join('')}</div></div>` : ''}
     ${plants.length ? `<div><div class="sec-t">Power plants</div><div class="tags">${plants.map(f => `<span class="tag">${esc(f.properties.name)}</span>`).join('')}</div></div>` : ''}
-    <p class="src">Circle of ${r} km around ${pt[1].toFixed(4)}, ${pt[0].toFixed(4)}. Settlements counted from building footprint clusters of 20+ buildings; approach uses the current thresholds (${S.near} km, ${S.size} buildings).</p>`;
+    <p class="src">Circle of ${r} km around ${pt[1].toFixed(4)}, ${pt[0].toFixed(4)}. Settlements counted from building footprint clusters of 20+ buildings; project category uses ${S.near} km and ${S.size} buildings.</p>`;
 }
 
 /* ---------- settlement ---------- */
@@ -1542,24 +1933,24 @@ function settlementDet(f, fromArea) {
   if (map.getLayer('clusters-sel')) map.setFilter('clusters-sel', ['==', ['get', 'cluster_all_id'], p.cluster_all_id]);
   $$('#tbl tbody tr').forEach(tr => tr.classList.toggle('sel', tr.dataset.id === String(p.cluster_all_id)));
   const a = p._ap, enriched = p._sub !== undefined;
-  const why = a === 'shs' ? `${fmt(p.number_of_buildings)} buildings is under the ${S.size}-building mini-grid threshold, so individual solar systems are the indicative fit.`
+  const why = a === 'shs' ? `${fmt(p.number_of_buildings)} buildings is under the ${S.size}-building mini-grid threshold, so individual solar systems are the fit.`
     : a === 'inter' ? `${fmt(p.number_of_buildings)} buildings, ${km(p._d)} from the mapped MV grid: near enough for a mini-grid that connects to the grid.`
-      : `${fmt(p.number_of_buildings)} buildings, ${p._d == null ? 'with no mapped grid nearby' : km(p._d) + ' from the mapped MV grid'}: a stand-alone mini-grid is the indicative fit.`;
+      : `${fmt(p.number_of_buildings)} buildings, ${p._d == null ? 'with no mapped grid nearby' : km(p._d) + ' from the mapped MV grid'}: a stand-alone mini-grid is the fit.`;
   const parts = enriched ? scoreParts(p) : null, sc = enriched ? score(p) : null;
   showFoot(p);
   const ns = nearestPt(D.survey, pt), nearSurvey = ns && ns[0] < 1.5 ? ns[1].properties : null;
   const overview = () => `
-    <div class="verdict ${a}"><small>Indicative approach</small><b>${AP[a]}</b><p>${why}</p></div>
+    <div class="verdict ${a}"><small>Project category</small><b>${AP[a]}</b><p>${why}</p></div>
     ${tiles([[fmt(p.number_of_buildings), 'buildings'], [p.area_km2 != null ? (p.area_km2 < 1 ? p.area_km2.toFixed(2) : p.area_km2.toFixed(1)) : '–', 'km² area'], [p._dens ? fmt(p._dens) : p.area_km2 ? fmt(p.number_of_buildings / p.area_km2) : '–', 'buildings per km²'], [p._d == null ? '–' : km(p._d), 'to mapped MV grid'], [enriched ? km(p._sub) : '…', 'to nearest substation'], [enriched ? (p._mkt === Infinity ? '15 km+' : km(p._mkt)) : '…', 'to nearest market']])}
     ${potentialHTML(p.number_of_buildings, a, nearSurvey)}
-    ${enriched ? `<div><div class="sec-t">Readiness score</div><div class="score"><div class="ring" style="--v:${sc}"><b>${sc}</b></div><p>Scheme: <b>${esc(S.wName)}</b>. Ranking for mini-grid candidates in ${esc(S.state)}. ${sc >= 70 ? 'Among the stronger candidates.' : sc >= 45 ? 'A mid-ranked candidate.' : 'Lower priority on these criteria.'}</p></div>
+    ${enriched ? `<div><div class="sec-t">Site potential score</div><div class="score"><div class="ring" style="--v:${sc}"><b>${sc}</b></div><p>Scheme: <b>${esc(S.wName)}</b>. Ranking for mini-grid candidates in ${esc(S.state)}. ${sc >= 70 ? 'Among the stronger candidates.' : sc >= 45 ? 'A mid-ranked candidate.' : 'Lower priority on these criteria.'}</p></div>
       <div class="meter" style="margin-top:12px">${FACTORS.map(([k, label]) => { const m = wNorm()[k]; return m ? `<div><span>${label}</span><i style="--w:${parts[k] / m * 100}%"></i><b>${Math.round(parts[k])}/${Math.round(m)}</b></div>` : ''; }).join('')}</div></div>` : ''}
     <div><div class="sec-t">Services counted in the settlement</div>${p._og ? `<div class="tags">${[['Schools', p._sch], ['Health facilities', p._hc], ['Markets', p._mk], ['Places of worship', p._rel]].map(([k, v]) => `<span class="tag ${v ? 'on' : ''}">${k}: ${v}</span>`).join('')}</div>` : `<p class="src">Service counts are recorded for off-grid settlements only${enriched ? '; this one is not in that layer' : ''}.</p>`}</div>
-    <p class="src">Settlement cluster ${p.cluster_all_id} from building footprints. Indicative screening using ${S.near} km and ${S.size} buildings; not a feasibility study.</p>`;
+    <p class="src">Settlement cluster ${p.cluster_all_id} from building footprints. Project category uses ${S.near} km and ${S.size} buildings; a first screening, not a feasibility study.</p>`;
   openDet({ kind: 'Settlement', color: `var(--${a})`, title: `${fmt(p.number_of_buildings)}-building settlement`, sub: `${S.state ? S.state + ' · ' : ''}cluster #${p.cluster_all_id} · ${pt[1].toFixed(4)}, ${pt[0].toFixed(4)}`, pt,
     item: { key: 'c' + p.cluster_all_id, type: 'Settlement', name: `${fmt(p.number_of_buildings)}-building settlement`, state: S.state, pt, b: p.number_of_buildings, d: p._d, ap: a, s: sc, sub: p._sub, mkt: p._mkt, hc: p._hc, sch: p._sch },
     tabs: [{ label: 'Overview', render: overview }, nearbyTab(pt), areaTab(pt, 10), { label: 'Data', render: rawTab({ ...p, buildings_per_km2: p._dens && Math.round(p._dens), nearest_substation_km: p._sub, nearest_market_km: p._mkt === Infinity ? null : p._mkt, nearest_minigrid_km: p._mg, offgrid_cluster_id: p._ogid, offgrid_schools: p._sch, offgrid_health_facilities: p._hc, offgrid_markets: p._mk, offgrid_percent_large_buildings: p._large }, 'cluster_all_simple_new (+ cluster_offgrid_simple)') }],
-    csvName: 'settlement-' + p.cluster_all_id, csv: csvRec({ ...p, cluster_all_id: null, number_of_buildings: null, grid_dist_km: null, nearest_substation_km: p._sub, nearest_market_km: p._mkt === Infinity ? null : p._mkt, nearest_minigrid_km: p._mg, offgrid_cluster_id: p._ogid, schools: p._sch, health_facilities: p._hc, markets: p._mk, places_of_worship: p._rel }, { cluster_id: p.cluster_all_id, state: S.state || '', latitude: +pt[1].toFixed(6), longitude: +pt[0].toFixed(6), buildings: p.number_of_buildings, distance_to_mv_grid_km: p._d, indicative_approach: AP[a], readiness_score: sc, scoring_scheme: sc == null ? '' : S.wName }),
+    csvName: 'settlement-' + p.cluster_all_id, csv: csvRec({ ...p, cluster_all_id: null, number_of_buildings: null, grid_dist_km: null, nearest_substation_km: p._sub, nearest_market_km: p._mkt === Infinity ? null : p._mkt, nearest_minigrid_km: p._mg, offgrid_cluster_id: p._ogid, schools: p._sch, health_facilities: p._hc, markets: p._mk, places_of_worship: p._rel }, { cluster_id: p.cluster_all_id, state: S.state || '', latitude: +pt[1].toFixed(6), longitude: +pt[0].toFixed(6), buildings: p.number_of_buildings, distance_to_mv_grid_km: p._d, project_category: AP[a], site_potential_score: sc, scoring_scheme: sc == null ? '' : S.wName }),
     foot: `${printBtn}${zoomBtn(pt, 15)}${csvBtn}${gmaps(pt)}<button class="btn btn-ghost btn-sm" type="button" data-act="copy" data-v="${pt[1].toFixed(5)}, ${pt[0].toFixed(5)}">Copy coordinates</button>` });
 }
 
@@ -1580,7 +1971,7 @@ function surveyDet(f) {
   const access = [['Motorbike', p.accessibility_motorbike], ['Saloon car', p.accessibility_saloon_car], ['4x4', p.accessibility_4x4_car], ['Truck', p.accessibility_truck], ['Public transport', p.accessibility_public_transport]];
   const g = p._g, gb = genPct(p.businesses_with_genset_percentage), gh = genPct(p.households_with_genset_percentage);
   const vClass = g === 'ok' ? 'inter' : g === 'never' ? 'bad' : g === 'nc' ? 'warn' : 'off';
-  const vTitle = { ok: 'Connected, grid working', never: 'Grid built, never worked', nc: 'Grid nearby, not connected', no: 'No grid connection' }[g];
+  const vTitle = { ok: 'Operational grid', never: 'Grid not yet operational', nc: 'Grid nearby, ready to connect', no: 'Open for new supply' }[g];
   const allCrops = Object.keys(p).filter(k => /^crop_cultivated_(?!primary|secondary|third|fourth|other)/.test(k) && p[k] === true).map(k => nice(k.replace('crop_cultivated_', '')));
   const overview = () => `
     <div class="verdict ${vClass}"><small>Power today</small><b>${vTitle}</b><p>${[p.grid_voltage ? 'Voltage ' + p.grid_voltage.replace(/_and_/, ' and ').toUpperCase() : '', p.grid_year_built ? 'built ' + p.grid_year_built : '', p.mini_grid_presence ? 'mini-grid ' + (nice(p.mini_grid_status) || 'present').toLowerCase() : ''].filter(Boolean).join(' · ') || 'As recorded by the field team on the survey date.'}</p></div>
@@ -1630,7 +2021,7 @@ function featureDet(layer, f) {
     kind = L.name.replace(/s(,|$)/, '$1'); sub = { thermal: 'Thermal generation, existing', hydro: 'Hydro generation, existing', wind: 'Wind generation, existing', thermalf: 'Thermal generation, planned' }[layer];
     over = `<div class="verdict night" style="background:${layer === 'hydro' ? '#0369A1' : layer === 'wind' ? '#0F766E' : '#92400E'}"><small>${esc(sub)}</small><b>${esc(p.name || 'Power plant')}</b><p>Grid-connected generation from the power sector layers.</p></div>`;
   } else if (layer === 'gasinf') { kind = 'Gas infrastructure'; sub = [p.type, p.status].filter(Boolean).join(' · '); over = kv([['Type', p.type], ['Status', p.status], ['Company', p.company], ['Location', p.location], ['Design capacity', p.design_cap], ['Operating', p.operating], ['Commissioned', p.date_of_co]]); }
-  else if (layer === 'hv') { kind = 'HV transmission line'; color = p.volt === '330 kV' ? '#6D28D9' : '#E11D48'; sub = p.volt; over = `${tiles([[esc(p.volt || '–'), 'voltage'], [p.km ? km(p.km) : '–', 'length']])}${kv([['Line', p.name], ['Note', p.note]])}`; }
+  else if (layer === 'hv') { kind = 'HV transmission line'; color = p.volt === '330 kV' ? '#6D28D9' : '#475569'; sub = p.volt; over = `${tiles([[esc(p.volt || '–'), 'voltage'], [p.km ? km(p.km) : '–', 'length']])}${kv([['Line', p.name], ['Note', p.note]])}`; }
   else if (layer === 'gaspipe') { kind = 'Gas pipeline'; sub = [p.diameter, (p.status || '').replace(/_/g, ' ')].filter(Boolean).join(' · '); over = `${tiles([[esc(p.diameter || '–'), 'diameter'], [p.shape_leng ? km(p.shape_leng / 1000) : '–', 'length']])}${kv([['Pipeline', p.name], ['Status', (p.status || '').replace(/_/g, ' ')]])}`; }
   else if (layer === 'gasfield') { kind = 'Oil and gas field'; sub = p.field_tpye; over = `${tiles([[p.shape_area ? fmt(p.shape_area / 1e6) : '–', 'km²']])}${kv([['Field', p.name], ['Type', p.field_tpye]])}`; }
   else if (layer === 'mv-v') { const nn = x => x != null && x !== '' && x !== 'null' ? x : null, v = nn(p.voltage_kv) || nn(p.voltage); kind = 'MV line, field-mapped'; title = nn(p.pline_name) || 'MV distribution line'; sub = [v ? (/kv/i.test(v) ? v : v + ' kV') : null, nn(p.pline_type), nn(p.pline_cond)].filter(Boolean).join(' · '); over = `${kv([['Line', nn(p.pline_name)], ['Type', nn(p.pline_type)], ['Condition', nn(p.pline_cond)], ['Voltage', v], ['Feeds from', nn(p.substation)], ['Source', nn(p.source_dis)]].filter(([, x]) => x))}<p class="src">Medium-voltage line from the field-mapped distribution layer. Location shown is where you clicked on the line.</p>`; }
@@ -1670,7 +2061,7 @@ function shortlistDet() {
   const body = () => !shortlist.length ? '<p class="empty">Nothing saved yet. Open any settlement, survey record, mini-grid or substation and press the bookmark button to add it here.</p>' : `
     ${sites.length ? `<div><div class="sec-t">Compare settlements <small style="font-weight:500;color:var(--ink-3)">best value in green</small></div><div class="cmp"><table>
       <thead><tr><th></th>${sites.map((s, i) => `<th>Site ${i + 1}</th>`).join('')}</tr></thead><tbody>
-      ${row('State', 'state', v => esc(v || '–'))}${row('Approach', 'ap', v => `<span class="tbl"><span class="d" style="background:var(--${v})"></span></span>${esc(AP[v] ? AP[v].replace(' mini-grid', '') : '–')}`)}
+      ${row('State', 'state', v => esc(v || '–'))}${row('Category', 'ap', v => `<span class="tbl"><span class="d" style="background:var(--${v})"></span></span>${esc(AP[v] ? AP[v].replace(' mini-grid', '') : '–')}`)}
       ${row('Buildings', 'b', v => fmt(v), 1)}${row('To grid', 'd', v => v == null ? '–' : km(v), 1)}${row('To substation', 'sub', v => km(v), -1)}${row('To market', 'mkt', v => v === Infinity ? '15 km+' : km(v), -1)}
       ${row('Health facilities', 'hc', v => v ?? '–', 1)}${row('Schools', 'sch', v => v ?? '–', 1)}${row('Score', 's', v => v ?? '–', 1)}
       <tr><td></td>${sites.map(s => `<td><button class="btn btn-ghost btn-sm" type="button" data-open="${s.key}">Open</button> <button class="btn btn-ghost btn-sm" type="button" data-rm="${s.key}" aria-label="Remove">×</button></td>`).join('')}</tr>
@@ -1792,9 +2183,9 @@ async function boundaryDet(r) {
     const el = $('#bo'); if (!el) return;
     el.innerHTML = `<div class="verdict night"><small>${esc(r.kind)} · ${esc(r.path || '')}</small><b>${tb ? Math.round(near / tb * 100) : 0}% of buildings within ${S.near} km of the MV grid</b><p>${fmt(s.cl.length)} settlements of 20+ buildings, ${fmt(tb)} buildings in all.</p></div>
       ${tiles([[fmt(by.off[0]), 'off-grid mini-grid sites', 'var(--off)'], [fmt(by.inter[0]), 'interconnected sites', 'var(--inter)'], [fmt(by.shs[0]), 'solar home system areas', 'var(--amber-ink)'], [fmt(s.sv.length), 'communities surveyed'], [fmt(s.mg.length), 'mini-grids'], [fmt(s.subs.length), 'substations']])}
-      <div><div class="sec-t">Buildings by indicative approach</div><div class="meter">${['off', 'inter', 'shs'].map(k => `<div><span>${AP[k]}</span><i style="--w:${tb ? by[k][1] / tb * 100 : 0}%;--c:var(--${k})"></i><b>${tb ? Math.round(by[k][1] / tb * 100) : 0}%</b></div>`).join('')}</div></div>
+      <div><div class="sec-t">Buildings by project category</div><div class="meter">${['off', 'inter', 'shs'].map(k => `<div><span>${AP[k]}</span><i style="--w:${tb ? by[k][1] / tb * 100 : 0}%;--c:var(--${k})"></i><b>${tb ? Math.round(by[k][1] / tb * 100) : 0}%</b></div>`).join('')}</div></div>
       ${kv([['Markets inside', fmt(s.mk)], ['State', st ? st.properties.adm1_en : null], ['Boundary source', 'OpenStreetMap']])}
-      <p class="src">Settlements counted from building-footprint clusters inside the ${r.kind === 'LGA' ? 'LGA' : esc(r.kind.toLowerCase())} boundary. Approach uses ${S.near} km and ${S.size} buildings.</p>`;
+      <p class="src">Settlements counted from building-footprint clusters inside the ${r.kind === 'LGA' ? 'LGA' : esc(r.kind.toLowerCase())} boundary. Project category uses ${S.near} km and ${S.size} buildings.</p>`;
   };
   const settlements = () => '<div id="bs"><div class="skel"></div></div>';
   const afterSettlements = async () => {
@@ -1804,7 +2195,7 @@ async function boundaryDet(r) {
     el.innerHTML = top.length ? `<div class="near">${top.map(f => { const p = f.properties; return nearItem('set', `var(--${p._ap})`, `${fmt(p.number_of_buildings)} buildings`, `${AP[p._ap]} · ${p._d == null ? 'no mapped grid' : km(p._d) + ' to grid'}`, '', `data-cl="${p.cluster_all_id}"`); }).join('')}</div>` : '<p class="empty">No settlements of 20+ buildings inside this boundary.</p>';
   };
   const surveyed = () => '<div id="bv"><div class="skel"></div></div>';
-  const afterSurveyed = async () => { const s = await load().catch(() => null); const el = $('#bv'); if (!el || !s) return; el.innerHTML = s.sv.length || s.mg.length ? `<div class="near">${s.sv.map(f => nearItem('sv', '#065F46', f.properties.community_name, `Surveyed ${(f.properties.survey_date || '').slice(0, 4)} · ${({ no: 'no grid', ok: 'grid working', never: 'grid never worked', nc: 'grid not connected' })[f.properties._g]}`, '', `data-go="survey" data-id="${f.properties.cluster_offgrid_id}"`)).join('')}${s.mg.map(f => nearItem('mg', '#043D2E', f.properties.community + ' mini-grid', `${f.properties.power_kw || '?'} kW · ${f.properties.condition || ''}`, '', `data-go="mg" data-i="${D.mg.features.indexOf(f)}"`)).join('')}</div>` : '<p class="empty">No surveyed communities or mini-grids recorded inside this boundary.</p>'; };
+  const afterSurveyed = async () => { const s = await load().catch(() => null); const el = $('#bv'); if (!el || !s) return; el.innerHTML = s.sv.length || s.mg.length ? `<div class="near">${s.sv.map(f => nearItem('sv', '#065F46', f.properties.community_name, `Surveyed ${(f.properties.survey_date || '').slice(0, 4)} · ${({ no: 'open for new supply', ok: 'operational grid', never: 'grid not yet operational', nc: 'grid nearby, ready to connect' })[f.properties._g]}`, '', `data-go="survey" data-id="${f.properties.cluster_offgrid_id}"`)).join('')}${s.mg.map(f => nearItem('mg', '#043D2E', f.properties.community + ' mini-grid', `${f.properties.power_kw || '?'} kW · ${f.properties.condition || ''}`, '', `data-go="mg" data-i="${D.mg.features.indexOf(f)}"`)).join('')}</div>` : '<p class="empty">No surveyed communities or mini-grids recorded inside this boundary.</p>'; };
   S.openSite = 'b' + r.id; writeHash();
   openDet({ kind: r.kind, color: 'transparent', ring: '#0F172A', title: r.kind === 'LGA' ? `${r.name} LGA` : r.kind === 'Ward' ? `${r.name} ward` : r.name, sub: r.path, pt: null,
     tabs: [{ label: 'Overview', render: overview, after: afterOverview }, { label: 'Largest settlements', render: settlements, after: afterSettlements }, { label: 'Field data', render: surveyed, after: afterSurveyed }],
@@ -2030,14 +2421,14 @@ const syncers = [
 ];
 function single(id, get, key, label, cb) { const el = $('#' + id), o = () => typeof get === 'function' ? get() : get; const set = () => $('#' + id + 'V').textContent = label(o()[key]); el.addEventListener('input', () => { o()[key] = +el.value; set(); cb(); }); el.addEventListener('change', writeHash); syncers.push(() => { el.value = o()[key]; set(); }); }
 single('near', S, 'near', v => v + ' km', recompute); single('size', S, 'size', v => v + ' buildings', recompute);
-single('dens', () => S.f, 'dens', v => v ? fmt(v) + ' per km²' : 'Any', recompute);
-single('subMax', () => S.f, 'subMax', v => v >= ANY_SUB ? 'Any distance' : v + ' km', recompute);
-single('mktMax', () => S.f, 'mktMax', v => v >= ANY_MKT ? 'Any distance' : v + ' km', recompute);
-single('mgMin', () => S.f, 'mgMin', v => v ? v + ' km' : 'Off', recompute);
-single('scoreMin', () => S.f, 'scoreMin', v => v ? v + ' / 100' : 'Any', recompute);
+single('dens', () => S.f, 'dens', v => v ? fmt(v) + ' per km²' : 'No minimum', recompute);
+single('subMax', () => S.f, 'subMax', v => v >= ANY_SUB ? 'No limit' : 'Up to ' + v + ' km', recompute);
+single('mktMax', () => S.f, 'mktMax', v => v >= ANY_MKT ? 'No limit' : 'Up to ' + v + ' km', recompute);
+single('mgMin', () => S.f, 'mgMin', v => v ? 'At least ' + v + ' km' : 'No minimum', recompute);
+single('scoreMin', () => S.f, 'scoreMin', v => v ? v + ' / 100' : 'No minimum', recompute);
 single('svGenB', SV, 'genB', v => GEN[v], svRecompute); single('svGenH', SV, 'genH', v => GEN[v], svRecompute);
-single('svMill', SV, 'mill', v => v || 'Any', svRecompute); single('svPress', SV, 'press', v => v || 'Any', svRecompute);
-single('svBiz', SV, 'biz', v => v || 'Any', svRecompute); single('svDiesel', SV, 'diesel', v => v ? '₦' + fmt(v) : 'Any', svRecompute);
+single('svMill', SV, 'mill', v => v || 'No minimum', svRecompute); single('svPress', SV, 'press', v => v || 'No minimum', svRecompute);
+single('svBiz', SV, 'biz', v => v || 'No minimum', svRecompute); single('svDiesel', SV, 'diesel', v => v ? '₦' + fmt(v) : 'No minimum', svRecompute);
 function syncUI() {
   // re-bind range objects (S.f may have been replaced)
   syncers.forEach(s => s());
@@ -2114,7 +2505,7 @@ function legend() {
     else if (S.colorBy === 'dist') rows.push('<div class="ramp" style="background:linear-gradient(90deg,#1E4E79,#5FA77F,#E8A317,#9F2A2A)"></div><div class="rl"><span>0 km</span><span>5</span><span>15</span><span>40 km to grid</span></div>');
     else rows.push('<div class="ramp" style="background:linear-gradient(90deg,#E2E8F0,#CFE9B8,#5FA77F,#043D2E)"></div><div class="rl"><span>0</span><span>Readiness score</span><span>100</span></div>');
   } else if (!stateFeat) rows.push(`<h5>${esc($('#metric').selectedOptions[0].text)}</h5><div class="ramp" style="background:linear-gradient(90deg,#F4F7F5,#CFE9B8,#5FA77F,#065F46)"></div><div class="rl"><span>Fewer</span><span>More</span></div>`);
-  if (isOn('survey')) rows.push(S.svColor === 'round' ? '<h5>Surveyed communities</h5><div><i style="background:#0EA5E9;box-shadow:inset 0 0 0 2px #065F46"></i>Surveyed 2019–2022</div><div><i style="background:#DB2777;box-shadow:inset 0 0 0 2px #065F46"></i>Surveyed 2026</div>' : '<h5>Surveyed communities</h5><div><i style="background:#fff;box-shadow:inset 0 0 0 2.5px #065F46"></i>No grid</div><div><i style="background:#1E4E79;box-shadow:inset 0 0 0 2px #065F46"></i>Grid working</div><div><i style="background:#9F2A2A;box-shadow:inset 0 0 0 2px #065F46"></i>Grid never worked</div>');
+  if (isOn('survey')) rows.push(S.svColor === 'round' ? '<h5>Surveyed communities</h5><div><i style="background:#0EA5E9;box-shadow:inset 0 0 0 2px #065F46"></i>Surveyed 2019–2022</div><div><i style="background:#DB2777;box-shadow:inset 0 0 0 2px #065F46"></i>Surveyed 2026</div>' : '<h5>Surveyed settlements</h5><div><i style="background:#fff;box-shadow:inset 0 0 0 2.5px #065F46"></i>Open for new supply</div><div><i style="background:#1E4E79;box-shadow:inset 0 0 0 2px #065F46"></i>Operational grid</div><div><i style="background:#9F2A2A;box-shadow:inset 0 0 0 2px #065F46"></i>Grid not yet operational</div><div><i style="background:#E8A317;box-shadow:inset 0 0 0 2px #065F46"></i>Grid nearby, ready to connect</div>');
   const pts = LAYERS.filter(l => !l.core && isOn(l.id) && l.id !== 'clusters' && l.id !== 'survey');
   if (isOn('mg') || pts.length) rows.push('<h5>Infrastructure</h5>');
   if (isOn('mg')) rows.push(S.mgColor === 'status' ? `<div>${iconImg('i-mg')}Mini-grid, operating</div><div>${iconImg('i-mg-no')}Mini-grid, not operating</div><div>${iconImg('i-mg-uc')}Mini-grid, under construction</div>` : `<div>${iconImg('i-mg')}Mini-grid, operating</div><div>${iconImg('i-mg-no')}Mini-grid, not operating</div>`);
@@ -2207,10 +2598,10 @@ async function scenario(line) {
     </tbody></table><p class="note">"Newly in reach" means the settlement is further than that distance from the mapped MV grid today. Clinic and school counts come from the off-grid settlement layer only.</p></div>
     ${tiles([[km(len), 'line length'], [subA ? km(subA[0]) : '–', 'start to nearest substation'], [subB ? km(subB[0]) : '–', 'end to nearest substation']])}
     ${cost ? `<div><div class="sec-t">Cost check (your figure: ${money(cost)} per km)</div>${kv([['Line cost', money(cost * len)], ['Per building newly within 1 km', B[0].newB ? money(cost * len / B[0].newB) : '–'], ['Per building newly within 3 km', B[1].newB ? money(cost * len / B[1].newB) : '–']])}</div>` : '<p class="src">Add a cost per km in the Plan tab to see the line cost per newly reached building.</p>'}
-    ${sv.length ? `<div><div class="sec-t">Surveyed communities within 5 km (${sv.length})</div><div class="near">${sv.slice(0, 8).map(([d, f]) => nearItem('sv', '#065F46', f.properties.community_name, `${({ no: 'No grid', ok: 'Grid working', never: 'Grid never worked', nc: 'Grid not connected' })[f.properties._g]} · business generators ${f.properties.businesses_with_genset_percentage || '–'}`, km(d), `data-go="survey" data-id="${f.properties.cluster_offgrid_id}"`)).join('')}</div></div>` : ''}
+    ${sv.length ? `<div><div class="sec-t">Surveyed communities within 5 km (${sv.length})</div><div class="near">${sv.slice(0, 8).map(([d, f]) => nearItem('sv', '#065F46', f.properties.community_name, `${({ no: 'Open for new supply', ok: 'Operational grid', never: 'Grid not yet operational', nc: 'Grid nearby, ready to connect' })[f.properties._g]} · business generators ${f.properties.businesses_with_genset_percentage || '–'}`, km(d), `data-go="survey" data-id="${f.properties.cluster_offgrid_id}"`)).join('')}</div></div>` : ''}
     ${mgs.length ? `<p class="src">${mgs.length} existing mini-grid${mgs.length > 1 ? 's are' : ' is'} within 5 km of the line and may need an interconnection plan.</p>` : ''}
     <div class="row-btns"><button class="btn btn-outline btn-sm" type="button" id="scCsv">Download reached settlements</button><button class="btn btn-ghost btn-sm" type="button" id="scLink">Copy link</button></div>
-    <p class="src">Straight-line distances to the drawn line. Indicative screening for planning discussions, not a design.</p>`;
+    <p class="src">Straight-line distances to the drawn line. A first screening for planning discussions, not a design.</p>`;
   const el = $('#sc'); if (!el) return; el.innerHTML = html;
   $('#scCsv').onclick = () => downloadCSV('atlas-grid-extension.csv', [['cluster_id', 'lat', 'lon', 'buildings', 'grid_dist_km_today', 'dist_to_new_line_km'], ...cl.filter(f => lineDist(f.geometry.coordinates, g) <= 5).map(f => { const p = f.properties, c = f.geometry.coordinates; return [p.cluster_all_id, c[1].toFixed(5), c[0].toFixed(5), p.number_of_buildings, p._d == null ? '' : (+p._d).toFixed(2), lineDist(c, g).toFixed(2)]; })]);
   $('#scLink').onclick = async () => { writeHash(); try { await navigator.clipboard.writeText(location.href); toast('Link copied'); } catch (e) { toast('Copy the address bar to share'); } };
@@ -2220,7 +2611,7 @@ async function scenario(line) {
 let schemes = store.get('atlas-schemes', []);
 function fillSchemes() {
   const sel = $('#scheme'); sel.innerHTML = '';
-  sel.add(new Option('Prototype default', 'Prototype default'));
+  sel.add(new Option('Default', 'Default'));
   schemes.forEach(s => sel.add(new Option(s.name, s.name)));
   if (![...sel.options].some(o => o.value === S.wName)) sel.add(new Option(S.wName + ' (from link)', S.wName));
   sel.value = S.wName;
@@ -2233,14 +2624,14 @@ function schemeDet() {
   const body = () => `
     <p class="src" style="font-size:13px;color:var(--ink-2)">Set how much each factor counts. Weights are scaled to a total of 100, and the map, table and briefs update as you move them.</p>
     <div style="display:grid;gap:10px" id="wBox">${FACTORS.map(([k, l]) => `<div><div class="wrow"><label for="w-${k}">${l}</label><b id="wv-${k}">${S.w[k]}</b><small id="wn-${k}"></small></div><input type="range" id="w-${k}" min="0" max="50" step="1" value="${S.w[k]}"></div>`).join('')}</div>
-    <div><label class="lbl" for="wName">Scheme name</label><input class="txt" id="wName" value="${esc(S.wName === 'Prototype default' ? '' : S.wName)}" placeholder="e.g. REA 2026 criteria"></div>
+    <div><label class="lbl" for="wName">Scheme name</label><input class="txt" id="wName" value="${esc(S.wName === 'Default' ? '' : S.wName)}" placeholder="e.g. REA 2026 criteria"></div>
     <div><div class="sec-t">Top sites in ${esc(S.state || 'the selected state')} under these weights</div><div class="near" id="wTop"></div></div>
     <p class="src">Schemes are saved in this browser and travel with shared links, so anyone opening the link sees the same ranking.</p>`;
-  openDet({ kind: 'Scoring scheme', title: S.wName, sub: 'Readiness score weights', tabs: [{ label: 'Weights', render: body, after: () => { paintW(); FACTORS.forEach(([k]) => $('#w-' + k).addEventListener('input', e => { S.w[k] = +e.target.value; WN = null; paintW(); recompute(); })); } }],
+  openDet({ kind: 'Scoring scheme', title: S.wName, sub: 'Site potential score weights', tabs: [{ label: 'Weights', render: body, after: () => { paintW(); FACTORS.forEach(([k]) => $('#w-' + k).addEventListener('input', e => { S.w[k] = +e.target.value; WN = null; paintW(); recompute(); })); } }],
     foot: `<button class="btn btn-primary btn-sm" type="button" id="wSave">Save scheme</button><button class="btn btn-outline btn-sm" type="button" id="wReset">Reset to default</button>${schemes.some(s => s.name === S.wName) ? '<button class="btn btn-ghost btn-sm" type="button" id="wDel">Delete</button>' : ''}` });
   $('#wSave').onclick = () => { const name = ($('#wName').value || '').trim(); if (!name) { toast('Give the scheme a name'); $('#wName').focus(); return; } schemes = schemes.filter(s => s.name !== name); schemes.push({ name, w: { ...S.w } }); store.set('atlas-schemes', schemes); applyWeights(S.w, name); $('#dTitle').textContent = name; toast(`Saved "${name}"`); };
-  $('#wReset').onclick = () => { applyWeights(W_DEFAULT, 'Prototype default'); schemeDet(); };
-  const del = $('#wDel'); if (del) del.onclick = () => { schemes = schemes.filter(s => s.name !== S.wName); store.set('atlas-schemes', schemes); applyWeights(W_DEFAULT, 'Prototype default'); closeDet(); toast('Scheme deleted'); };
+  $('#wReset').onclick = () => { applyWeights(W_DEFAULT, 'Default'); schemeDet(); };
+  const del = $('#wDel'); if (del) del.onclick = () => { schemes = schemes.filter(s => s.name !== S.wName); store.set('atlas-schemes', schemes); applyWeights(W_DEFAULT, 'Default'); closeDet(); toast('Scheme deleted'); };
 }
 function paintW() {
   const n = wNorm(); FACTORS.forEach(([k]) => { const a = $('#wv-' + k), b = $('#wn-' + k); if (a) a.textContent = S.w[k]; if (b) b.textContent = Math.round(n[k]) + '%'; });
@@ -2319,7 +2710,7 @@ function timeView() {
   const scope = S.state && both.includes(S.state) ? S.state : '';
   const pick = r => F.filter(f => round(f.properties) === r && (!scope || f.properties.state_name === scope));
   const a = roundStats(pick('old')), b = roundStats(pick('new'));
-  const rows = [['Communities', 'n'], ['No grid connection', 'noGrid'], ['Half or more of businesses run generators', 'gen'], ['Median diesel price, per litre', 'diesel'], ['Median petrol price, per litre', 'petrol'], ['Mobile money available', 'mm'], ['3G or better on any network', 'net'], ['Has a health facility', 'hc']];
+  const rows = [['Communities', 'n'], ['Open for new supply', 'noGrid'], ['Half or more of businesses run generators', 'gen'], ['Median diesel price, per litre', 'diesel'], ['Median petrol price, per litre', 'petrol'], ['Mobile money available', 'mm'], ['3G or better on any network', 'net'], ['Has a health facility', 'hc']];
   const mg = D.mg.features.map(f => f.properties), st = { op: mg.filter(p => p.status === 'Existing' && p._ok).length, no: mg.filter(p => p.status === 'Existing' && !p._ok).length, uc: mg.filter(p => p.status === 'Under Construction').length, un: mg.filter(p => !p.status).length };
   $('#timeBox').innerHTML = `
     <div class="sec-t">Survey rounds compared <select class="sel sm" id="tScope" aria-label="Area to compare"><option value="">Nigeria</option>${both.map(s => `<option ${s === scope ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div>
@@ -2390,7 +2781,7 @@ function potentialHTML(b, ap, sv) {
   const kLo = Math.round(cLo * w.lo / 1000 + mills * 3), kHi = Math.round(cHi * w.hi / 1000 + mills * 7);
   const shs = ap === 'shs';
   const r10 = v => v >= 100 ? Math.round(v / 10) * 10 : v;
-  return `<div><div class="sec-t">${shs ? 'Solar home system market' : 'Mini-grid potential'} <span class="pill warn">Indicative</span></div><div class="pot">
+  return `<div><div class="sec-t">${shs ? 'Solar home system market' : 'Mini-grid potential'}</div><div class="pot">
     <div class="row"><div><b>${fmt(r10(cLo))}–${fmt(r10(cHi))}</b><span>${shs ? 'likely customers' : 'likely connections'}</span></div><div><b>${shs ? fmt(Math.round(cLo * .05)) + '–' + fmt(Math.round(cHi * .1)) + ' kWp' : fmt(kLo) + '–' + fmt(kHi) + ' kW'}</b><span>${shs ? 'total panel capacity' : 'generation capacity'}</span></div></div>
     <details><summary>How this is worked out</summary><ul>
       <li>${fmt(b)} buildings × ${why}.</li>
@@ -2415,7 +2806,7 @@ async function stateReport() {
   const mg = D.mg.features.filter(f => f.properties._st === st).map(f => f.properties);
   const subs = D.subs.features.filter(f => inState(f.geometry.coordinates)).map(f => f.properties).sort((a, b) => (b.voltage || 0) - (a.voltage || 0));
   const nd = C.filter(p => p.grid_dist_km == null).length;
-  const G = { no: 'No grid', ok: 'Grid working', never: 'Grid never worked', nc: 'Grid, not connected' };
+  const G = { no: 'Open for new supply', ok: 'Operational grid', never: 'Grid not yet operational', nc: 'Grid nearby, ready to connect' };
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
   const tbl = (head, rows) => `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(st)}: electrification report</title>
@@ -2440,13 +2831,13 @@ footer{margin-top:22px;border-top:1px solid #E5E7EB;padding-top:10px;color:#6474
 <div class="bar-top"><button onclick="window.print()">Print or save as PDF</button></div>
 <div class="page">
 <header><img src="${document.querySelector('.print-head img').src}" alt=""><div class="t"><h1>${esc(st)} State</h1><p>Electrification snapshot · Nigeria Electrification Atlas · Rural Electrification Agency · ${date}</p></div></header>
-${img ? `<img class="map" src="${img}" alt="Map of ${esc(st)} with settlements coloured by indicative approach">` : ''}
+${img ? `<img class="map" src="${img}" alt="Map of ${esc(st)} with settlements coloured by project category">` : ''}
 <h2>Headline figures</h2>
 <div class="kpi">
 <div><b>${fmt(C.length)}</b><span>settlements of 20+ buildings</span></div><div><b>${fmt(tb)}</b><span>buildings in them</span></div><div><b>${pct(near, tb)}</b><span>of buildings within ${S.near} km of the MV grid</span></div><div><b>${fmt(by.off[0])}</b><span>off-grid mini-grid sites</span></div>
 <div><b>${fmt(by.inter[0])}</b><span>interconnected mini-grid sites</span></div><div><b>${fmt(by.shs[0])}</b><span>solar home system areas</span></div><div><b>${fmt(mg.length)}</b><span>mini-grids recorded (${mg.filter(p => p._ok).length} operating)</span></div><div><b>${fmt(subs.length)}</b><span>installed substations</span></div>
 </div>
-<h2>Buildings by indicative approach</h2>
+<h2>Buildings by project category</h2>
 <div class="split">${['off', 'inter', 'shs'].map(k => `<i style="width:${tb ? by[k][1] / tb * 100 : 0}%;background:${{ off: '#065F46', inter: '#1E4E79', shs: '#E8A317' }[k]}"></i>`).join('')}</div>
 <div class="leg">${['off', 'inter', 'shs'].map(k => `<span style="--c:${{ off: '#065F46', inter: '#1E4E79', shs: '#E8A317' }[k]}">${AP[k]}: ${pct(by[k][1], tb)} (${fmt(by[k][1])} buildings)</span>`).join('')}</div>
 <div class="cols"><div><h2>Distance to the mapped MV grid</h2>${tbl(['Distance', '<span class="r">Settlements</span>', '<span class="r">Buildings</span>'], bins.map(r => `<tr><td>${r[0]}</td><td class="r">${fmt(r[1])}</td><td class="r">${fmt(r[2])}</td></tr>`))}</div>
@@ -2457,7 +2848,7 @@ ${sv.length ? `<h2>Communities surveyed on site (${sv.length})</h2>${tbl(['Commu
 ${mg.length ? `<h2>Mini-grids recorded (${mg.length})</h2>${tbl(['Community', 'LGA', '<span class="r">kW</span>', 'System', '<span class="r">Connections</span>', 'Status', 'Developer'], mg.map(p => `<tr><td>${esc(p.community)}</td><td>${esc(p.lga_name || '')}</td><td class="r">${p.power_kw ?? '–'}</td><td>${esc(p.power_system || '')}</td><td class="r">${p.number_of_connections != null ? fmt(p.number_of_connections) : '–'}</td><td>${esc([p.status, p.condition].filter(Boolean).join(', '))}</td><td>${esc(p.owner || '')}</td></tr>`))}` : ''}
 ${subs.length ? `<h2>Installed substations (${subs.length})</h2>${tbl(['Substation', '<span class="r">Voltage</span>'], subs.map(p => `<tr><td>${esc(p.sub_name || '')}</td><td class="r">${esc(p.volt || (p.voltage ? p.voltage + ' kV' : '–'))}</td></tr>`))}` : ''}
 <h2>Method and notes</h2>
-<p>Settlements are clusters of building footprints with 20 or more buildings. The indicative approach uses ${S.near} km from the mapped MV grid and ${S.size} buildings as thresholds. Scores use the "${esc(S.wName)}" scheme (${FACTORS.map(([k, l]) => `${l.split(' (')[0].toLowerCase()} ${Math.round(wNorm()[k])}`).join(', ')}). Distances are straight-line. ${nd ? fmt(nd) + ' settlements have no recorded grid distance and are treated as far from the grid. ' : ''}This is a screening summary for planning, not a feasibility study.</p>
+<p>Settlements are clusters of building footprints with 20 or more buildings. The project category uses ${S.near} km from the mapped MV grid and ${S.size} buildings as thresholds. Scores use the "${esc(S.wName)}" scheme (${FACTORS.map(([k, l]) => `${l.split(' (')[0].toLowerCase()} ${Math.round(wNorm()[k])}`).join(', ')}). Distances are straight-line. ${nd ? fmt(nd) + ' settlements have no recorded grid distance and are treated as far from the grid. ' : ''}This is a screening summary for planning, not a feasibility study.</p>
 <footer>Data: Nigeria Electrification Atlas data portal (settlement clusters, field survey, mini-grids, substations, markets, MV grid). Basemap © OpenStreetMap contributors. Generated ${date}.</footer>
 </div></body></html>`;
   done();
@@ -2587,7 +2978,7 @@ function writeHash() {
   if (S.openSite) h.set('open', S.openSite);
   if (S.bnd) h.set('bnd', S.bnd.id);
   if (S.line) h.set('line', S.line.map(c => c[0].toFixed(4) + ',' + c[1].toFixed(4)).join(';'));
-  if (S.wName !== 'Prototype default' || JSON.stringify(S.w) !== JSON.stringify(W_DEFAULT)) { h.set('w', FACTORS.map(([k]) => S.w[k]).join('.')); h.set('wn', S.wName); }
+  if (S.wName !== 'Default' || JSON.stringify(S.w) !== JSON.stringify(W_DEFAULT)) { h.set('w', FACTORS.map(([k]) => S.w[k]).join('.')); h.set('wn', S.wName); }
   history.replaceState(null, '', '#' + h.toString());
 }
 function readHash() {

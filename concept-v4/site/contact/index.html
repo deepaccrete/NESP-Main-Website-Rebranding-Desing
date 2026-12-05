@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="../assets/img/nea-icon.png">
 <link rel="stylesheet" href="../assets/css/site.css">
-<link rel="stylesheet" href="../assets/css/v9.css?v=ec25deb0">
+<link rel="stylesheet" href="../assets/css/v9.css?v=9eea4d2e">
     <style>
 
         .hero-c .wrap { grid-template-columns: minmax(380px, 540px) 1fr; gap: 56px; min-height: 560px }
@@ -69,7 +69,7 @@
                     <span class="pmark"><img src="../assets/img/fmp-mark.png" alt="" width="36" height="36"></span>
                     <span class="ptxt"><b>Federal Ministry</b><small>of Power</small></span>
                 </a>
-                <a class="btn btn-primary a-dd2-btn" href="../for/developers/index.html">Electrification Explorer</a>
+                <a class="btn btn-primary a-dd2-btn" href="../for/developers/index.html">Electrification Atlas</a>
                 <button class="icon-btn burger" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M4 7h16M4 12h16M4 17h16" />
@@ -77,7 +77,7 @@
             </div>
         </div>
     </header>
-    <div class="mnav" id="mnav" hidden><a href="../states/index.html">State profiles</a><a href="../data/index.html">Data</a><a href="../blog/index.html">Blog</a><a href="../about/index.html">About</a><a href="../contact/index.html">Contact us</a> <a class="btn btn-primary" href="../for/developers/index.html" style="margin-top:12px;justify-content:center">Electrification Explorer</a>
+    <div class="mnav" id="mnav" hidden><a href="../states/index.html">State profiles</a><a href="../data/index.html">Data</a><a href="../blog/index.html">Blog</a><a href="../about/index.html">About</a><a href="../contact/index.html">Contact us</a> <a class="btn btn-primary" href="../for/developers/index.html" style="margin-top:12px;justify-content:center">Electrification Atlas</a>
     </div>
 <main id="main">
 <section class="phero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span>/</span> <span>Contact</span></nav>
@@ -88,14 +88,24 @@
 <ul class="ct-rows">
 <li><span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Address</b><span>22, Freetown Street, Wuse 2, Abuja</span><br><a href="https://www.openstreetmap.org/search?query=22%20Freetown%20Street%2C%20Wuse%202%2C%20Abuja" target="_blank" rel="noopener" style="font-size:14.5px;color:var(--green);font-weight:600">View on the map</a></div></li>
 <li><span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Phone</b><a href="tel:+2348112494040">+234 811 249 4040</a><br><a href="tel:+2348107829134">+234 810 782 9134</a></div></li>
-<li><span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Email</b><a href="mailto:info@rea.gov.ng">info@rea.gov.ng</a></div></li>
+<li><span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Email</b><span>info@rea.gov.ng</span></div></li>
 <li><span class="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b>Website</b><a href="https://rea.gov.ng/" target="_blank" rel="noopener">rea.gov.ng</a></div></li>
 </ul></div>
-<div class="ct-side">
+<div class="ct-card ct-formcard" id="message"><h2>Send us a message</h2><p>Questions about the platform or its data, requests for data that is not here yet, or errors to report.</p>
+<form class="ct-form" id="ct-form" novalidate>
+<div class="ct-row"><label for="ct-name">Name</label><input id="ct-name" name="name" type="text" autocomplete="name" required></div>
+<div class="ct-row"><label for="ct-email">Email</label><input id="ct-email" name="email" type="email" autocomplete="email" required></div>
+<div class="ct-row ct-full"><label for="ct-subject">Subject</label><input id="ct-subject" name="subject" type="text" required></div>
+<div class="ct-row ct-full"><label for="ct-msg">Message</label><textarea id="ct-msg" name="message" rows="6" required></textarea></div>
+<div class="ct-full"><button class="btn btn-primary" type="submit">Send</button></div>
+</form></div>
+</div>
+<div class="ct-side ct-row3">
 <div class="ct-card"><h3>Offices across Nigeria</h3><p>Besides the Abuja headquarters, REA has six zonal offices and liaison offices in Lagos and Kano. Their addresses are on the REA website.</p><a class="a-go" href="https://rea.gov.ng/" target="_blank" rel="noopener">Visit rea.gov.ng</a></div>
-<div class="ct-card"><h3>Data on this platform</h3><p>For questions about a dataset, to ask for data that is not here yet, or to report an error, email REA and name the layer or place it concerns.</p><a class="a-go" href="mailto:info@rea.gov.ng?subject=Nigeria%20Electrification%20Atlas%20data">Email REA about data</a></div>
+<div class="ct-card"><h3>Data on this platform</h3><p>For questions about a dataset, to ask for data that is not here yet, or to report an error, send a message with the form above and name the layer or place it concerns.</p><a class="a-go" href="#message">Send a message</a></div>
 <div class="ct-card"><h3>About the platform</h3><p>How the platform began, and the institutions behind it.</p><a class="a-go" href="../about/index.html">Read about the platform</a></div>
-</div></div></div></section>
+</div>
+</div></section>
 </main>
 <footer>
         
@@ -118,7 +128,7 @@
                         <a href="https://www.power.gov.ng/" style="color:var(--green);font-weight:600">power.gov.ng</a>
                     </div>
                 </div>
-                <div class="fcol"><h4>Platform</h4><a href="../for/developers/index.html">Electrification Explorer</a><a href="../states/index.html">State profiles</a><a href="../data/index.html">Data downloads</a></div><div class="fcol"><h4>Resources</h4><a href="../blog/index.html">Blog</a><a href="../data/index.html#formats">Using the data files</a></div><div class="fcol"><h4>About</h4><a href="../about/index.html">About the platform</a><a href="https://rea.gov.ng/">Rural Electrification Agency</a><a href="https://www.power.gov.ng/">Federal Ministry of Power</a><a href="../contact/index.html">Contact</a></div>
+                <div class="fright"><div class="fcols"><div class="fcol"><h4>Platform</h4><a href="../for/developers/index.html">Electrification Atlas</a><a href="../states/index.html">State profiles</a><a href="../data/index.html">Data downloads</a></div><div class="fcol"><h4>Resources</h4><a href="../blog/index.html">Blog</a><a href="../data/index.html#formats">Using the data files</a></div><div class="fcol"><h4>About</h4><a href="../about/index.html">About the platform</a><a href="https://rea.gov.ng/">Rural Electrification Agency</a><a href="https://www.power.gov.ng/">Federal Ministry of Power</a><a href="../contact/index.html">Contact</a></div></div><div class="ffund"><span>With the financial assistance of</span><img src="../assets/img/partners-banner.png" width="941" height="115" alt="Co-funded by the European Union (Global Gateway) and German Cooperation, with the Federal Ministry of Power, implemented by GIZ" loading="lazy"></div></div>
             </div>
             <div class="fbot">
                 <span>© <span id="yr"></span> Rural Electrification Agency. All rights reserved.</span>
@@ -126,6 +136,7 @@
         </div>
     </footer>
 <script>window.PAGE={"root": "../", "kind": "contact"};</script>
-<script src="../assets/js/v9.js?v=ec25deb0"></script>
+<script>document.getElementById("ct-form").addEventListener("submit",function(e){e.preventDefault();});</script>
+<script src="../assets/js/v9.js?v=9eea4d2e"></script>
 </body>
 </html>

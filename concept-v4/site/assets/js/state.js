@@ -15,14 +15,14 @@
   var fleet = (A.fleet || []).filter(function (g) { return g.state === ST && g.lat != null; });
   var nep = (A.nep || []).filter(function (p) { return p.state === ST && p.lat != null; });
   var status = function (c) {
-    if (c.grid === "no") return { k: "no", t: "No grid", col: "#FFFFFF" };
-    if (c.grid === "yes_not_connected_national_grid") return { k: "mid", t: "Grid nearby, not connected", col: "#E8A317" };
-    if (c.never_functional) return { k: "bad", t: "Grid never worked", col: "#9F2A2A" };
-    return { k: "ok", t: "Grid working", col: "#1E4E79" };
+    if (c.grid === "no") return { k: "no", t: "Open for new supply", col: "#FFFFFF" };
+    if (c.grid === "yes_not_connected_national_grid") return { k: "mid", t: "Grid nearby, ready to connect", col: "#E8A317" };
+    if (c.never_functional) return { k: "bad", t: "Grid not yet operational", col: "#9F2A2A" };
+    return { k: "ok", t: "Operational grid", col: "#1E4E79" };
   };
   var unserved = function (c) { return c.never_functional || c.grid === "no" || c.grid === "yes_not_connected_national_grid"; };
   var clinic = function (c) { return unserved(c) && (c.health || 0) > 0; };
-  comm.sort(function (a, b) { return (unserved(b) - unserved(a)) || (clinic(b) - clinic(a)) || ((b.bld || 0) - (a.bld || 0)); });
+  comm.sort(function (a, b) { return (b.bld || 0) - (a.bld || 0); });
   comm.forEach(function (c, i) { c._rank = i + 1; });
 
   // ---------------- map
@@ -81,8 +81,8 @@
   var LAY = {
     settle: wms("se4allWS:cluster_all_new", .6),
     offgrid: wms("se4allWS:cluster_offgrid", .9),
-    mv: wms("se4allWS:distribution_line_mv", .9),
-    hv: L.geoJSON(null, { pane: "pts", style: function (f) { var v = (f.properties || {}).volt; return { color: v === "330 kV" ? "#6D28D9" : "#E11D48", weight: v === "330 kV" ? 3.2 : 2.4, opacity: .9 }; }, onEachFeature: function (f, l) { var p = f.properties || {}; l.on("click", function (e) { L.DomEvent.stop(e); showAsset("HV line", p.name || p.line_name || "High-voltage line", [["Voltage", p.volt || p.voltage || null]], { lat: e.latlng.lat, lon: e.latlng.lng }); }); } }),
+    mv: (function () { var l = wms("se4allWS:distribution_line_mv", .9); l.options.className = "sp-mv"; l.wmsParams.width = l.wmsParams.height = 512; return l; })(),
+    hv: L.geoJSON(null, { pane: "pts", style: function (f) { var v = (f.properties || {}).volt; return { color: v === "330 kV" ? "#6D28D9" : "#475569", weight: v === "330 kV" ? 3.2 : 2.4, opacity: .9 }; }, onEachFeature: function (f, l) { var p = f.properties || {}; l.on("click", function (e) { L.DomEvent.stop(e); showAsset("HV line", p.name || p.line_name || "High-voltage line", [["Voltage", p.volt || p.voltage || null]], { lat: e.latlng.lat, lon: e.latlng.lng }); }); } }),
     subs: L.layerGroup((INF.substations || []).filter(function (x) { return x.lat != null; }).map(function (x) { return mk(x.lat, x.lon, icon(XI("bolt", (x.kv || 0) >= 300 ? "#6D28D9" : "#1E4E79", "sq"), 22), function () { showAsset("Substation", x.name, [["Voltage", (x.kv || "—") + " kV"], ["Status", "Installed"]], x); }); })),
     planned: L.layerGroup((INF.planned_substations || []).filter(function (x) { return x.lat != null; }).map(function (x) { return mk(x.lat, x.lon, icon(XI("bolt", "#6D28D9", "sq", 1), 20), function () { showAsset("Planned substation", x.name, [["Voltage", (x.kv || "—") + " kV"], ["Status", "Planned"]], x); }); })),
     plants: L.layerGroup((INF.plants || []).filter(function (x) { return x.lat != null; }).map(function (x) { return mk(x.lat, x.lon, icon(plantIc(x.kind), 24), function () { showAsset(plantName(x.kind), x.name, [["Type", x.kind], ["Status", x.status]], x); }); })),
@@ -98,7 +98,7 @@
       m.on("click", function (e) { L.DomEvent.stop(e); selectCommunity(c, false); }); m.bindTooltip(esc(c.name), { direction: "top", offset: [0, -6] });
       surveyMarks[c.uid] = m; return m; }))
   };
-  var DEF = ["offgrid", "mv", "subs", "planned", "plants", "mg", "nepmg", "nephc", "nepedu", "survey"];
+  var DEF = ["offgrid", "mv", "subs", "planned", "plants", "mg", "survey"];
   var hvLoaded = false, loadHV = function () { if (hvLoaded) return; hvLoaded = true; var b = outline.getBounds();
     fetch(GS + "geonode/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode:existing_lines_high_voltage&outputFormat=application/json&srsName=EPSG:4326&bbox=" + [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].join(",") + ",EPSG:4326")
       .then(function (r) { return r.json(); }).then(function (j) { LAY.hv.addData(j); }).catch(function () { hvLoaded = false; }); };
@@ -109,7 +109,7 @@
   // swatches in the layers panel
   var SW = { subs: svg(XI("bolt", "#1E4E79", "sq"), 18), planned: svg(XI("bolt", "#6D28D9", "sq", 1), 18), plants: svg(XI("factory", "#B45309"), 18), mg: svg(XI("solar", "#043D2E", "leaf"), 18), nepmg: svg(G.nepmg, 18), nephc: svg(G.health, 18), nepedu: svg(G.edu, 18) };
   $$("[data-sw]").forEach(function (el) { if (SW[el.getAttribute("data-sw")]) el.innerHTML = SW[el.getAttribute("data-sw")]; });
-  // ---------------- map legend (same layout and symbols as the Electrification Explorer)
+  // ---------------- map legend (same layout and symbols as the Electrification Atlas)
   var lgOpen = true; try { var lv = localStorage.getItem("sp-legend"); if (lv != null) lgOpen = lv === "1"; else lgOpen = innerHeight > 760; } catch (e) {}
   var LG = L.control({ position: "bottomleft" });
   LG.onAdd = function () { var d = L.DomUtil.create("div", "sp-legend"); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d); return d; };
@@ -123,13 +123,13 @@
   var mgUC = fleet.some(function (g) { return g.status === "Under Construction"; });
   var legend = function () {
     var r = [];
-    if (on("offgrid") || on("settle")) { r.push("<h5>Settlements</h5>"); if (on("offgrid")) r.push(lgRow('<i class="sq" style="background:#AAAAAA;box-shadow:inset 0 0 0 1px #000"></i>', "Off-grid settlements")); if (on("settle")) r.push(lgRow('<i class="sq" style="background:rgba(170,170,170,.6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)"></i>', "All settlement clusters")); }
-    if (on("survey") && comm.length) r.push("<h5>Surveyed communities</h5>" + lgRow(dotS("#fff", "#065F46"), "No grid") + lgRow(dotS("#1E4E79", "#065F46"), "Grid working") + lgRow(dotS("#9F2A2A", "#065F46"), "Grid never worked") + lgRow(dotS("#E8A317", "#065F46"), "Grid nearby, not connected"));
+    if (on("offgrid") || on("settle")) { r.push("<h5>Settlements</h5>"); if (on("offgrid")) r.push(lgRow('<i class="sq" style="background:#AAAAAA;box-shadow:inset 0 0 0 1px #000"></i>', "General settlements")); if (on("settle")) r.push(lgRow('<i class="sq" style="background:rgba(170,170,170,.6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)"></i>', "All settlement clusters")); }
+    if (on("survey") && comm.length) r.push("<h5>Surveyed settlements</h5>" + lgRow(dotS("#fff", "#065F46"), "Open for new supply") + lgRow(dotS("#1E4E79", "#065F46"), "Operational grid") + lgRow(dotS("#9F2A2A", "#065F46"), "Grid not yet operational") + lgRow(dotS("#E8A317", "#065F46"), "Grid nearby, ready to connect"));
     var inf = [];
     if (on("mg") && fleet.length) { var mc = {}; fleet.forEach(function (g) { mc[mgCol(g)] = 1; });
-      [["#043D2E", "Mini-grid, operating"], ["#9F2A2A", "Mini-grid, not operating"], ["#B7791F", "Mini-grid, under construction"]].forEach(function (x) { if (mc[x[0]]) inf.push(lgRow(lgI(XI("solar", x[0], "leaf")), x[1])); }); }
-    if (on("mv")) inf.push(lgRow('<i class="ln" style="background:#2B3FD9"></i>', "MV grid, field-mapped"));
-    if (on("hv")) inf.push(lgRow('<i class="ln" style="background:#6D28D9"></i>', "HV line, 330 kV"), lgRow('<i class="ln" style="background:#E11D48"></i>', "HV line, 132 kV"));
+      [["#043D2E", "Mini-grid, operating"], ["#9F2A2A", "Mini-grid, not currently operating"], ["#B7791F", "Mini-grid, under construction"]].forEach(function (x) { if (mc[x[0]]) inf.push(lgRow(lgI(XI("solar", x[0], "leaf")), x[1])); }); }
+    if (on("mv")) inf.push(lgRow('<i class="ln" style="background:#B91008"></i>', "MV grid, field-mapped"));
+    if (on("hv")) inf.push(lgRow('<i class="ln" style="background:#6D28D9"></i>', "HV line, 330 kV"), lgRow('<i class="ln" style="background:#475569"></i>', "HV line, 132 kV"));
     if (on("subs") && kvs.length) { if (kvs.some(function (v) { return v >= 300; })) inf.push(lgRow(lgI(XI("bolt", "#6D28D9", "sq")), "Substation, 330 kV")); if (kvs.some(function (v) { return v < 300; })) inf.push(lgRow(lgI(XI("bolt", "#1E4E79", "sq")), "Substation, 132 kV and below")); }
     if (on("planned") && (INF.planned_substations || []).length) inf.push(lgRow(lgI(XI("bolt", "#6D28D9", "sq", 1)), "Substation, planned"));
     if (on("plants")) Object.keys(kinds).sort().forEach(function (n) { inf.push(lgRow(lgI(plantIc(kinds[n])), n.replace("power plant", "power plants").replace("Wind farm", "Wind farms"))); });
@@ -161,7 +161,7 @@
   var dl = function (rows) { return '<dl class="sp-dl">' + rows.filter(function (r) { return r[1] != null && r[1] !== "" && r[1] !== "— kW"; }).map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>"; };
   var nearest = function (lat, lon, arr) { var b = null; arr.forEach(function (x) { if (x.lat == null) return; var d = km(lat, lon, x.lat, x.lon); if (!b || d < b.d) b = { x: x, d: d }; }); return b; };
   var context = function (lat, lon) {
-    var s = nearest(lat, lon, INF.substations || []), m = nearest(lat, lon, fleet.concat(nep.filter(function (p) { return p.kind === "minigrid"; }))), c = nearest(lat, lon, comm);
+    var s = nearest(lat, lon, INF.substations || []), m = nearest(lat, lon, fleet), c = nearest(lat, lon, comm);
     return "<h4>Around this point</h4>" + dl([
       ["Nearest substation", s ? s.x.name + " · " + fmt(s.d, 1) + " km" : "None in this state"],
       ["Nearest mini-grid", m ? (m.x.community || m.x.name || "Mini-grid").trim() + " · " + fmt(m.d, 1) + " km" : "None recorded in this state"],
@@ -178,14 +178,14 @@
     return '<div class="verdict red">More than 5 km from the MV grid. A typical <b>off-grid mini-grid</b> or <b>solar home system</b> market.</div>';
   };
   var selectCommunity = function (c, fly) {
-    var s = status(c); if (c.lat != null) { pin(c.lat, c.lon); if (fly) map.flyTo([c.lat, c.lon], Math.max(map.getZoom(), 12), { duration: .6 }); }
+    var s = status(c); if (c.lat != null) { pin(c.lat, c.lon); if (fly) { moved = true; map.flyTo([c.lat, c.lon], Math.max(map.getZoom(), 14), { duration: .8 }); } }
     $$(".sp-list li").forEach(function (li) { li.classList.toggle("on", li.getAttribute("data-uid") === c.uid); });
     var yn = function (v) { return v == null ? null : (v ? "Yes" : "No"); }, pct = function (v) { return v == null ? null : fmt(v) + "%"; };
-    det('<div class="sp-det"><div class="sub">Surveyed community · ' + esc(c.lga || "") + " · " + esc(c.year) + "</div><h3>" + esc(c.name) + '</h3><span class="sp-tag ' + s.k + '">' + s.t + "</span>" + (clinic(c) ? '<span class="sp-tag hc">Clinic without grid</span>' : "") +
+    det('<div class="sp-det"><div class="sub">Surveyed settlement · ' + esc(c.lga || "") + " · " + esc(c.year) + "</div><h3>" + esc(c.name) + '</h3><span class="sp-tag ' + s.k + '">' + s.t + "</span>" +
       verdictFor(c.mv_km) +
-      "<h4>Demand</h4>" + dl([["Buildings", fmt(c.bld)], ["Households with generators", pct(c.hh_gen)], ["Businesses with generators", pct(c.bz_gen)], ["Grinding mills", c.mills != null ? fmt(c.mills) : null], ["Oil presses", c.presses != null ? fmt(c.presses) : null], ["Health facilities", fmt(c.health)], ["Schools", fmt(c.schools)]]) +
+      "<h4>At the time of the survey</h4>" + dl([["Buildings", fmt(c.bld)], ["Households with generators", pct(c.hh_gen)], ["Businesses with generators", pct(c.bz_gen)], ["Grinding mills", c.mills != null ? fmt(c.mills) : null], ["Oil presses", c.presses != null ? fmt(c.presses) : null], ["Health facilities", fmt(c.health)], ["Schools", fmt(c.schools)]]) +
       "<h4>Access</h4>" + dl([["To MV grid", c.mv_km != null ? fmt(c.mv_km, 1) + " km" : null], ["Nearest substation", c.sub_name ? c.sub_name + " · " + fmt(c.sub_km, 1) + " km" : null], ["Nearest mini-grid", c.mg_name ? c.mg_name + " · " + fmt(c.mg_km, 1) + " km" : null], ["All-year road access", yn(c.all_year)], ["3G/4G data", yn(c.data_3g4g)], ["Mobile money", yn(c.mobile_money)]]) +
-      '<div class="sp-acts"><a class="pri" href="' + P.root + "for/developers/index.html#state=" + encodeURIComponent(ST) + '">Open in Electrification Explorer</a></div></div>');
+      '<div class="sp-acts"><a class="pri" href="' + P.root + "for/developers/index.html#state=" + encodeURIComponent(ST) + '">Open in Electrification Atlas</a></div></div>');
     try { history.replaceState(null, "", "#c=" + c.uid); } catch (e) {}
   };
 
@@ -217,28 +217,28 @@
       if (ogd > 1) og = null;
       selLayer.clearLayers(); L.geoJSON(f, { pane: "sel", interactive: false, pointToLayer: function (g, ll) { return L.circleMarker(ll, { radius: 14, color: "#FACC15", weight: 3, fill: false }); }, style: { color: "#FACC15", weight: 3, fillOpacity: .08 } }).addTo(selLayer);
       var dens = p.area_km2 ? p.number_of_buildings / p.area_km2 : null;
-      det('<div class="sp-det"><div class="sub">Settlement · cluster ' + esc(p.cluster_all_id) + (og ? " · SE4ALL off-grid list" : "") + "</div><h3>" + fmt(p.number_of_buildings) + " buildings</h3>" +
+      det('<div class="sp-det"><div class="sub">Settlement · cluster ' + esc(p.cluster_all_id) + (og ? " · in the off-grid settlement dataset" : "") + "</div><h3>" + fmt(p.number_of_buildings) + " buildings</h3>" +
         verdictFor(p.grid_dist_km) +
         dl([["Distance to MV grid", p.grid_dist_km != null ? fmt(p.grid_dist_km, 1) + " km" : null], ["Area", p.area_km2 != null ? fmt(p.area_km2, 2) + " km²" : null], ["Buildings per km²", dens ? fmt(dens) : null]]) +
-        (og ? "<h4>Off-grid settlement record</h4>" + dl([["Schools", fmt(og.number_of_schools || 0)], ["Health centres", fmt(og.number_of_healthcenters || 0)], ["Markets", fmt(og.number_of_markets || 0)], ["Large buildings", og.percentage_large_building != null ? fmt(og.percentage_large_building) + "%" : null]]) : "") +
+        (og ? "<h4>Off-grid settlement dataset</h4>" + dl([["Schools", fmt(og.number_of_schools || 0)], ["Health centres", fmt(og.number_of_healthcenters || 0)], ["Markets", fmt(og.number_of_markets || 0)], ["Large buildings", og.percentage_large_building != null ? fmt(og.percentage_large_building) + "%" : null]]) : "") +
         context(c[1], c[0]) +
-        '<div class="sp-acts"><a class="pri" href="' + P.root + "for/developers/index.html#state=" + encodeURIComponent(ST) + '">Open in Electrification Explorer</a><button type="button" id="sp-zoom">Zoom here</button></div></div>');
+        '<div class="sp-acts"><a class="pri" href="' + P.root + "for/developers/index.html#state=" + encodeURIComponent(ST) + '">Open in Electrification Atlas</a><button type="button" id="sp-zoom">Zoom here</button></div></div>');
       $("#sp-zoom").onclick = function () { map.flyTo([c[1], c[0]], 15); };
-    }).catch(function () { if (id !== reqId) return; busy.classList.remove("on"); det('<div class="sp-det"><h3>Could not reach the data portal</h3><p class="sp-empty">The settlement lookup uses the live GeoServer. Try again in a moment.</p>' + context(lat, lon) + "</div>"); });
+    }).catch(function () { if (id !== reqId) return; busy.classList.remove("on"); det('<div class="sp-det"><h3>Could not reach the NEA data service</h3><p class="sp-empty">The settlement lookup reads live NEA data. Try again in a moment.</p>' + context(lat, lon) + "</div>"); });
   });
 
   // ---------------- communities list (side panel) + priority table
-  var F = { prio: unserved, clinic: clinic, broken: function (c) { return c.never_functional; }, fix: function (c) { return c.never_functional || c.grid === "yes_not_connected_national_grid"; }, all: function () { return true; } };
-  var cur = "prio", q = "";
+  var F = { nogrid: function (c) { return c.grid === "no"; }, fix: function (c) { return c.grid !== "no" && (c.never_functional || c.grid === "yes_not_connected_national_grid"); }, all: function () { return true; } };
+  var cur = "all", q = "";
   var row = function (c) { var s = status(c);
     return '<li data-uid="' + esc(c.uid) + '"><div class="t"><b title="' + esc(c.name) + '">' + esc(c.name) + "</b><span>" + fmt(c.bld) + " bldgs</span></div>" +
       '<div class="m">' + esc(c.lga || "—") + (c.mv_km != null ? " · " + fmt(c.mv_km, 1) + " km to MV grid" : "") + " · " + esc(c.year) + "</div>" +
-      '<span class="sp-tag ' + s.k + '">' + s.t + "</span>" + ((c.health || 0) > 0 ? '<span class="sp-tag hc">' + fmt(c.health) + " clinic" + (c.health > 1 ? "s" : "") + "</span>" : "") + ((c.schools || 0) > 0 ? '<span class="sp-tag">' + fmt(c.schools) + " school" + (c.schools > 1 ? "s" : "") + "</span>" : "") + "</li>"; };
+      '<span class="sp-tag ' + s.k + '">' + s.t + "</span>" + "</li>"; };
   var listEl = $("#sp-list"), cnt = $("#sp-count");
   var renderList = function () {
     if (!listEl) return;
     var rows = comm.filter(F[cur]).filter(function (c) { return !q || (c.name + " " + (c.lga || "")).toLowerCase().indexOf(q) > -1; });
-    cnt.textContent = rows.length + " of " + comm.length + " surveyed communities";
+    cnt.textContent = rows.length + " of " + comm.length + " surveyed settlements";
     listEl.innerHTML = rows.map(row).join("") || '<li class="sp-empty" style="cursor:default">No community matches.</li>';
     $$("li[data-uid]", listEl).forEach(function (li) { li.addEventListener("click", function () { var c = comm.filter(function (x) { return x.uid === li.getAttribute("data-uid"); })[0]; lastTab = "list"; selectCommunity(c, true); }); });
     // map: dim communities outside the filter
@@ -249,27 +249,29 @@
   var se = $("#sp-q"); if (se) se.addEventListener("input", function () { q = se.value.trim().toLowerCase(); renderList(); });
   renderList();
   // buttons elsewhere on the page that drive the map
-  $$("[data-show]").forEach(function (b) { b.addEventListener("click", function () { if (!map.hasLayer(LAY.survey)) { LAY.survey.addTo(map); var cb = $('[data-lay="survey"]'); if (cb) cb.checked = true; } setFilter(b.getAttribute("data-show")); showTab("list"); $("#map").scrollIntoView({ behavior: "smooth" }); }); });
+  $$("[data-show]").forEach(function (b) { b.addEventListener("click", function () { if (!map.hasLayer(LAY.survey)) { LAY.survey.addTo(map); var cb = $('[data-lay="survey"]'); if (cb) cb.checked = true; } setFilter(b.getAttribute("data-show")); showTab("list"); $("#map").scrollIntoView({ behavior: "smooth" });
+    var pts = comm.filter(F[cur]).filter(function (c) { return c.lat != null; }).map(function (c) { return [c.lat, c.lon]; });
+    if (pts.length) { moved = true; setTimeout(function () { pts.length === 1 ? map.flyTo(pts[0], 14, { duration: .8 }) : map.flyToBounds(pts, { padding: [50, 50], maxZoom: 13, duration: .8 }); }, 350); } }); });
 
   var tb = $("#sp-tbody");
   if (tb) {
-    var all = false, pri = comm.filter(unserved);
+    var all = false, pri = comm;
     var renderT = function () {
       var rows = all ? comm : pri.slice(0, 10);
       tb.innerHTML = rows.map(function (c) { var s = status(c);
         return '<tr data-uid="' + esc(c.uid) + '"><td class="rk">' + c._rank + "</td><td><b>" + esc(c.name) + '</b><br><span class="sp-empty" style="font-size:13px">' + esc(c.lga || "—") + '</span></td><td><span class="sp-tag ' + s.k + '">' + s.t + "</span></td>" +
-          '<td class="n">' + fmt(c.bld) + '</td><td class="n">' + fmt(c.health) + " / " + fmt(c.schools) + '</td><td class="n">' + (c.bz_gen != null ? fmt(c.bz_gen) + "%" : "—") + '</td><td class="n">' + (c.mv_km != null ? fmt(c.mv_km, 1) + " km" : "—") + '</td><td class="n">' + esc(c.year) + "</td></tr>"; }).join("");
+          '<td class="n">' + fmt(c.bld) + '</td><td class="n">' + (c.bz_gen != null ? fmt(c.bz_gen) + "%" : "—") + '</td><td class="n">' + (c.mv_km != null ? fmt(c.mv_km, 1) + " km" : "—") + '</td><td class="n">' + esc(c.year) + "</td></tr>"; }).join("");
       $$("tr", tb).forEach(function (tr) { tr.addEventListener("click", function () { var c = comm.filter(function (x) { return x.uid === tr.getAttribute("data-uid"); })[0]; $("#map").scrollIntoView({ behavior: "smooth" }); lastTab = "list"; setTimeout(function () { selectCommunity(c, true); }, 250); }); });
-      var mb = $("#sp-tmore"); if (mb) { mb.hidden = comm.length <= 10 && pri.length <= 10; mb.textContent = all ? "Show the top 10 only" : "Show all " + comm.length + " surveyed communities"; }
+      var mb = $("#sp-tmore"); if (mb) { mb.hidden = comm.length <= 10 && pri.length <= 10; mb.textContent = all ? "Show the first 10 only" : "Show all " + comm.length + " surveyed settlements"; }
     };
     var mb = $("#sp-tmore"); if (mb) mb.addEventListener("click", function () { all = !all; renderT(); });
     renderT();
     var csv = $("#sp-csv");
     if (csv) csv.addEventListener("click", function () {
-      var cols = [["_rank", "Priority"], ["name", "Community"], ["lga", "LGA"], ["grid", "Grid at survey"], ["never_functional", "Grid never functional"], ["bld", "Buildings"], ["hh_gen", "Households with generators %"], ["bz_gen", "Businesses with generators %"], ["mills", "Grinding mills"], ["health", "Health facilities"], ["schools", "Schools"], ["mv_km", "To MV grid km"], ["sub_name", "Nearest substation"], ["sub_km", "Substation km"], ["mg_name", "Nearest mini-grid"], ["mg_km", "Mini-grid km"], ["all_year", "All-year road"], ["data_3g4g", "3G/4G"], ["mobile_money", "Mobile money"], ["year", "Survey year"], ["lat", "Latitude"], ["lon", "Longitude"]];
+      var cols = [["_rank", "#"], ["name", "Community"], ["lga", "LGA"], ["grid", "Grid at survey"], ["never_functional", "Grid never functional"], ["bld", "Buildings"], ["hh_gen", "Households with generators %"], ["bz_gen", "Businesses with generators %"], ["mills", "Grinding mills"], ["health", "Health facilities"], ["schools", "Schools"], ["mv_km", "To MV grid km"], ["sub_name", "Nearest substation"], ["sub_km", "Substation km"], ["mg_name", "Nearest mini-grid"], ["mg_km", "Mini-grid km"], ["all_year", "All-year road"], ["data_3g4g", "3G/4G"], ["mobile_money", "Mobile money"], ["year", "Survey year"], ["lat", "Latitude"], ["lon", "Longitude"]];
       var cell = function (v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
       var txt = cols.map(function (c) { return c[1]; }).join(",") + "\n" + comm.map(function (r) { return cols.map(function (c) { return cell(r[c[0]]); }).join(","); }).join("\n");
-      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv" })); a.download = ST.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-surveyed-communities.csv"; document.body.appendChild(a); a.click(); a.remove();
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv" })); a.download = ST.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-surveyed-settlements.csv"; document.body.appendChild(a); a.click(); a.remove();
     });
   }
 

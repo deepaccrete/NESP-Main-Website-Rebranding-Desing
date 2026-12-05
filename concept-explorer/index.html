@@ -58,6 +58,8 @@ a{color:var(--green)}
 .tab[aria-selected=true] .ct{background:rgba(6,95,70,.1);color:var(--green)}
 .pane{overflow-y:auto;flex:1;min-height:0}
 .blk{padding:16px 20px;border-bottom:1px solid var(--line)}
+.st-lbl{pointer-events:none;font:600 11.5px/1.1 Inter,system-ui,sans-serif;color:#043D2E;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;white-space:nowrap;letter-spacing:.01em}
+.blk.blk-match{border-bottom:0;padding-bottom:6px}.blk.blk-join{padding-top:6px}
 .blk:last-child{border-bottom:0}
 .lbl{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
 .h3{font-size:14.5px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -116,6 +118,26 @@ input[type=range]{width:100%;accent-color:var(--green);height:26px;cursor:pointe
 .ask-in input:focus{border-color:var(--green);background:#fff;outline:none}
 .ask-in button{position:absolute;right:4px;top:4px;width:36px;height:36px;border:0;border-radius:8px;background:var(--green);color:#fff;display:grid;place-items:center;cursor:pointer}
 .eg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ask-sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 36px rgba(15,23,42,.16);max-height:360px;overflow:auto;padding:6px}
+.ask-sug[hidden]{display:none}
+.ask-sug .sg-h{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);padding:10px 10px 4px}
+.ask-in .ask-sug .sg-clear{position:static;width:auto;height:auto;background:none;border:0;padding:0;font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--green);cursor:pointer;text-transform:uppercase}
+.ask-in .ask-sug .sg-clear:hover{text-decoration:underline}
+.ask-in .ask-sug button.sg-q{align-items:flex-start;line-height:1.4}
+.ask-sug .sg-q .ic{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--field);color:var(--green);margin-top:-3px}
+.ask-sug .sg-q .t{padding-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ask-sug .sg-q .rm{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:var(--ink-2);font-size:16px;line-height:1;opacity:0}
+.ask-sug .sg-q:hover .rm,.ask-sug .sg-q.act .rm{opacity:1}.ask-sug .sg-q .rm:hover{background:#fff;color:var(--ink)}
+.ask-in .ask-sug button{position:static;display:flex;align-items:center;gap:10px;width:100%;height:auto;text-align:left;border:0;background:none;border-radius:8px;padding:8px 10px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;place-items:initial}
+.ask-in .ask-sug button:hover,.ask-in .ask-sug button.act{background:var(--field)}
+.ask-sug button .t{flex:1;min-width:0}
+.ask-sug button .t b{font-weight:600;color:var(--green)}
+.ask-sug button .t s{text-decoration:none;color:var(--ink-2)}
+.ask-sug button .k{flex:none;align-self:center;line-height:1.5;height:auto;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 7px;background:#F1F5F9;color:#475569}
+.ask-sug button .k.add{background:#ECFDF5;color:#047857}
+.ask-sug .sg-read{border-top:1px solid var(--line);margin-top:4px;padding:8px 10px 4px;font-size:12px;color:var(--ink-2);line-height:1.5}
+.ask-sug .sg-read i{font-style:normal;display:inline-block;background:var(--field);border-radius:999px;padding:1px 8px;margin:2px 4px 0 0;color:var(--ink)}
+.ask-sug .sg-keys{font-size:11px;color:var(--ink-2);padding:2px 10px 6px}
 .eg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;color:var(--ink-2);cursor:pointer;text-align:left}
 .eg button:hover{border-color:var(--green);color:var(--green)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -125,8 +147,13 @@ input[type=range]{width:100%;accent-color:var(--green);height:26px;cursor:pointe
 
 /* approach cards */
 .aps{display:grid;gap:6px}
-.ap{display:grid;grid-template-columns:16px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:#fff;text-align:left;width:100%}
-.ap[aria-pressed=false]{opacity:.45;background:var(--field)}
+.ap{display:grid;grid-template-columns:18px 13px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:#fff;text-align:left;width:100%}
+.ap[aria-pressed=false]{background:var(--field)}
+.ap[aria-pressed=false] .dot,.ap[aria-pressed=false] b,.ap[aria-pressed=false] small,.ap[aria-pressed=false] .n{opacity:.5}
+.ap .cb{width:18px;height:18px;border-radius:5px;border:1.5px solid #94A3B8;background:#fff;display:grid;place-items:center}
+.ap[aria-pressed=true] .cb{background:var(--green);border-color:var(--green)}
+.ap[aria-pressed=true] .cb::after{content:'';width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.ap:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .ap .dot{width:13px;height:13px;border-radius:50%}
 .ap b{display:block;font-size:13.5px;font-weight:600;line-height:1.25}
 .ap small{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.3}
@@ -410,22 +437,21 @@ button.near-i:hover{border-color:var(--green)}
       <div class="blk">
         <form class="ask" id="askForm" role="search">
           <label class="lbl" for="ask">Ask the map</label>
-          <div class="ask-in"><input id="ask" type="text" autocomplete="off" placeholder="e.g. off-grid sites over 500 buildings in Kano with a clinic">
-          <button type="submit" aria-label="Run question"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          <div class="ask-in"><input id="ask" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="askSug" placeholder="e.g. off-grid sites over 500 buildings in Kano with a clinic">
+          <button type="submit" aria-label="Run question"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="ask-sug" id="askSug" role="listbox" hidden></div></div>
         </form>
         <div class="eg" id="eg">
           <button type="button">Off-grid sites over 500 buildings in Kano with a health facility</button>
+          <button type="button">Off-grid sites more than 10 km from the grid in Sokoto with no mini-grid nearby</button>
           <button type="button">Settlements within 2 km of the grid in Niger near a substation</button>
-          <button type="button">Off-grid sites in Kumbotso LGA</button>
           <button type="button">Solar home system areas near a market in Benue</button>
         </div>
         <div class="chips" id="chips"></div>
       </div>
 
       <div class="blk">
-        <div class="row2">
+        <div>
           <div><label class="lbl" for="state">State</label><div class="sel-x" id="stateX"><select class="sel" id="state"><option value="">All of Nigeria</option></select><button type="button" class="x-clear" data-clear="state" aria-label="Clear state: show all of Nigeria" title="Show all of Nigeria" hidden><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
-          <div><label class="lbl" for="disco">Distribution company</label><div class="sel-x" id="discoX"><select class="sel" id="disco"><option value="">Any</option></select><button type="button" class="x-clear" data-clear="disco" aria-label="Clear distribution company" title="Any distribution company" hidden><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
         </div>
       </div>
 
@@ -445,33 +471,20 @@ button.near-i:hover{border-color:var(--green)}
       <!-- state view -->
       <div id="stBlk" hidden>
         <div class="blk">
-          <div class="h3">Indicative approach <small id="scope"></small></div>
+          <div class="h3">Project category <small id="scope"></small></div>
           <div class="aps">
-            <button class="ap" type="button" data-ap="off" aria-pressed="true"><span class="dot" style="background:var(--off)"></span><span><b>Off-grid mini-grid</b><small id="offDesc"></small></span><span class="n"><b data-n="off">–</b></span></button>
-            <button class="ap" type="button" data-ap="inter" aria-pressed="true"><span class="dot" style="background:var(--inter)"></span><span><b>Interconnected mini-grid</b><small id="interDesc"></small></span><span class="n"><b data-n="inter">–</b></span></button>
-            <button class="ap" type="button" data-ap="shs" aria-pressed="true"><span class="dot" style="background:var(--shs)"></span><span><b>Solar home systems</b><small id="shsDesc"></small></span><span class="n"><b data-n="shs">–</b></span></button>
+            <button class="ap" type="button" data-ap="off" aria-pressed="true"><span class="cb" aria-hidden="true"></span><span class="dot" style="background:var(--off)"></span><span><b>Off-grid mini-grid</b><small id="offDesc"></small></span><span class="n"><b data-n="off">–</b></span></button>
+            <button class="ap" type="button" data-ap="inter" aria-pressed="true"><span class="cb" aria-hidden="true"></span><span class="dot" style="background:var(--inter)"></span><span><b>Interconnected mini-grid</b><small id="interDesc"></small></span><span class="n"><b data-n="inter">–</b></span></button>
+            <button class="ap" type="button" data-ap="shs" aria-pressed="true"><span class="cb" aria-hidden="true"></span><span class="dot" style="background:var(--shs)"></span><span><b>Solar home systems</b><small id="shsDesc"></small></span><span class="n"><b data-n="shs">–</b></span></button>
           </div>
-          <div class="rng" style="margin-top:12px">
-            <div class="rng-top"><label for="near">Near-grid distance</label><b id="nearV"></b></div>
-            <input id="near" type="range" min="1" max="15" step="1" value="5">
-          </div>
-          <div class="rng">
-            <div class="rng-top"><label for="size">Smallest mini-grid site</label><b id="sizeV"></b></div>
-            <input id="size" type="range" min="50" max="500" step="10" value="100">
-          </div>
-        </div>
-
-        <details class="fg" open>
-          <summary>Size and distance <span class="on" id="onSize"></span></summary>
-          <div class="fg-b">
-            <div class="rng"><div class="rng-top"><span>Buildings</span><b id="bldV"></b></div>
+          <div hidden><input id="near" type="range" min="1" max="15" step="1" value="5"><b id="nearV"></b><input id="size" type="range" min="50" max="500" step="10" value="100"><b id="sizeV"></b><span id="onSize"></span></div>
+          <div class="rng" style="margin-top:12px"><div class="rng-top"><span>Number of buildings</span><b id="bldV"></b></div>
               <div class="dual" id="bldD"><span class="fill"></span><input type="range" min="0" max="100" step="1" value="0" aria-label="Minimum buildings"><input type="range" min="0" max="100" step="1" value="100" aria-label="Maximum buildings"></div></div>
-            <div class="rng"><div class="rng-top"><span>Distance to mapped MV grid</span><b id="distV"></b></div>
+            <div class="rng"><div class="rng-top"><span>Distance to grid</span><b id="distV"></b></div>
               <div class="dual" id="distD"><span class="fill"></span><input type="range" min="0" max="41" step="1" value="0" aria-label="Minimum distance"><input type="range" min="0" max="41" step="1" value="41" aria-label="Maximum distance"></div></div>
             <div class="rng"><div class="rng-top"><label for="dens">Building density at least</label><b id="densV"></b></div>
               <input id="dens" type="range" min="0" max="3000" step="50" value="0"></div>
-          </div>
-        </details>
+        </div>
 
         <details class="fg">
           <summary>Services in the settlement <span class="on" id="onSvc"></span></summary>
@@ -489,18 +502,18 @@ button.near-i:hover{border-color:var(--green)}
         <details class="fg">
           <summary>Nearby infrastructure <span class="on" id="onNear"></span></summary>
           <div class="fg-b">
-            <div class="rng"><div class="rng-top"><label for="subMax">Substation within</label><b id="subMaxV"></b></div>
+            <div class="rng"><div class="rng-top"><label for="subMax">Distance to substation</label><b id="subMaxV"></b></div>
               <input id="subMax" type="range" min="1" max="101" step="1" value="101"></div>
-            <div class="rng"><div class="rng-top"><label for="mktMax">Market within</label><b id="mktMaxV"></b></div>
+            <div class="rng"><div class="rng-top"><label for="mktMax">Distance to market</label><b id="mktMaxV"></b></div>
               <input id="mktMax" type="range" min="1" max="51" step="1" value="51"></div>
-            <div class="rng"><div class="rng-top"><label for="mgMin">No mini-grid within</label><b id="mgMinV"></b></div>
+            <div class="rng"><div class="rng-top"><label for="mgMin">Distance to existing mini-grid</label><b id="mgMinV"></b></div>
               <input id="mgMin" type="range" min="0" max="30" step="1" value="0"></div>
             <p class="note">Distances are straight-line, worked out in your browser from the substation, market and mini-grid layers.</p>
           </div>
         </details>
 
         <details class="fg">
-          <summary>Readiness score <span class="on" id="onScore"></span></summary>
+          <summary>Site potential score <span class="on" id="onScore"></span></summary>
           <div class="fg-b">
             <div class="rng"><div class="rng-top"><label for="scoreMin">Score at least</label><b id="scoreMinV"></b></div>
               <input id="scoreMin" type="range" min="0" max="100" step="5" value="0"></div>
@@ -510,7 +523,7 @@ button.near-i:hover{border-color:var(--green)}
           </div>
         </details>
 
-        <div class="blk">
+        <div class="blk blk-match">
           <div class="h3">Matching settlements <small id="mN"></small></div>
           <div class="sum">
             <div><b id="mSet">–</b><span>settlements</span></div>
@@ -519,14 +532,14 @@ button.near-i:hover{border-color:var(--green)}
           </div>
           <div class="hist" id="hist" aria-label="Matching buildings by distance to grid"></div>
           <div class="row-btns" style="margin-top:12px">
-            <button class="btn btn-primary btn-sm" type="button" id="report">State report</button>
+            <button class="btn btn-primary btn-sm" type="button" id="report">Results report</button>
             <button class="btn btn-outline btn-sm" type="button" id="csv">Download CSV</button>
             <button class="btn btn-outline btn-sm" type="button" id="share">Copy link</button>
             <button class="btn btn-ghost btn-sm" type="button" id="reset">Reset filters</button>
           </div>
         </div>
 
-        <div class="blk">
+        <div class="blk blk-join">
           <div class="h3">Results <small>Click a row to open its brief</small></div>
           <table class="tbl" id="tbl">
             <thead><tr><th data-k="b" class="r">Buildings</th><th data-k="d" class="r">To grid</th><th data-k="sub" class="r">Substation</th><th data-k="s" class="r" aria-sort="descending">Score</th></tr></thead>
@@ -537,28 +550,28 @@ button.near-i:hover{border-color:var(--green)}
       </div>
 
       <div class="blk src">
-        Live from the <a href="https://data.nigeriase4all.gov.ng/" target="_blank" rel="noopener">Atlas data portal</a>. Approaches and scores are indicative screening, not a feasibility study.
+        Live from the <a href="https://data.nigeriase4all.gov.ng/" target="_blank" rel="noopener">Nigeria Electrification Atlas data portal</a>. Project categories and scores are a first screening, not a feasibility study.
       </div>
     </div>
 
     <!-- ============ SURVEY ============ -->
     <div class="pane" id="pane-survey" role="tabpanel" hidden>
       <div class="blk">
-        <p class="src" style="color:var(--ink-2);font-size:13px">769 rural communities visited by NESP field teams, 2019–2026. Filter on what the teams recorded on site.</p>
+        <p class="src" style="color:var(--ink-2);font-size:13px">769 rural settlements visited by NESP field teams, 2019–2026. Filter on what the teams recorded on site.</p>
       </div>
       <details class="fg" open>
         <summary>Power today <span class="on" id="onPow"></span></summary>
         <div class="fg-b">
           <div class="checks" id="svGrid">
-            <label class="ck"><input type="checkbox" value="no">No grid</label>
-            <label class="ck"><input type="checkbox" value="ok">Grid working</label>
-            <label class="ck"><input type="checkbox" value="never">Grid never worked</label>
-            <label class="ck"><input type="checkbox" value="nc">Grid, not connected</label>
+            <label class="ck"><input type="checkbox" value="no">Open for new supply</label>
+            <label class="ck"><input type="checkbox" value="ok">Operational grid</label>
+            <label class="ck"><input type="checkbox" value="never">Grid not yet operational</label>
+            <label class="ck"><input type="checkbox" value="nc">Grid nearby, ready to connect</label>
           </div>
-          <label class="ck" style="margin-top:6px"><input type="checkbox" id="svMg">Mini-grid present or being commissioned</label>
-          <div class="rng" style="margin-top:12px"><div class="rng-top"><label for="svGenB">Businesses with a generator</label><b id="svGenBV"></b></div>
+          <label class="ck" style="margin-top:6px"><input type="checkbox" id="svMg">Mini-grid in place or being commissioned</label>
+          <div class="rng" style="margin-top:12px"><div class="rng-top"><label for="svGenB">Businesses using generators (share of businesses)</label><b id="svGenBV"></b></div>
             <input id="svGenB" type="range" min="0" max="4" step="1" value="0"></div>
-          <div class="rng"><div class="rng-top"><label for="svGenH">Households with a generator</label><b id="svGenHV"></b></div>
+          <div class="rng"><div class="rng-top"><label for="svGenH">Households using generators (share of households)</label><b id="svGenHV"></b></div>
             <input id="svGenH" type="range" min="0" max="4" step="1" value="0"></div>
         </div>
       </details>
@@ -570,7 +583,7 @@ button.near-i:hover{border-color:var(--green)}
           <div class="rng"><div class="rng-top"><label for="svBiz">Shops, crafts and services at least</label><b id="svBizV"></b></div><input id="svBiz" type="range" min="0" max="60" step="5" value="0"></div>
           <div class="rng"><div class="rng-top"><label for="svDiesel">Diesel price at least</label><b id="svDieselV"></b></div><input id="svDiesel" type="range" min="0" max="2000" step="50" value="0"></div>
           <label class="lbl" for="svCrop" style="margin-top:12px">Main crop</label>
-          <select class="sel" id="svCrop"><option value="">Any crop</option></select>
+          <select class="sel" id="svCrop"><option value="">All crops</option></select>
         </div>
       </details>
       <details class="fg">
@@ -585,7 +598,7 @@ button.near-i:hover{border-color:var(--green)}
             <label class="ck"><input type="checkbox" value="road">Car access all year</label>
           </div>
           <label class="lbl" style="margin-top:12px">Survey round</label>
-          <div class="seg" id="svYear"><button type="button" data-v="" aria-pressed="true">All</button><button type="button" data-v="old" aria-pressed="false">2019–2022</button><button type="button" data-v="2026" aria-pressed="false">2026</button></div>
+          <div class="seg" id="svYear"><button type="button" data-v="" aria-pressed="true">All rounds</button><button type="button" data-v="old" aria-pressed="false">2019–2022</button><button type="button" data-v="2026" aria-pressed="false">2026</button></div>
         </div>
       </details>
       <div class="blk">
@@ -618,7 +631,7 @@ button.near-i:hover{border-color:var(--green)}
         </div>
         <p class="note" id="drawHint">Click the map to add points. Double-click or press Finish to end.</p>
         <label class="lbl" for="costKm" style="margin-top:12px">Cost per km, optional</label>
-        <div class="row2" style="grid-template-columns:1fr 110px"><input class="txt" id="costKm" type="number" min="0" step="1000" placeholder="e.g. 25000"><select class="sel" id="costCur"><option>USD</option><option>NGN</option></select></div>
+        <div class="row2" style="grid-template-columns:1fr 110px"><input class="txt" id="costKm" type="number" min="0" step="1000" placeholder="e.g. 25000"><select class="sel" id="costCur"><option>NGN</option><option>USD</option></select></div>
         <p class="note">Used only to show the line's total and its cost per newly reached building. Nothing is assumed if left empty.</p>
       </div>
       <div class="blk">
@@ -665,7 +678,7 @@ button.near-i:hover{border-color:var(--green)}
             <span class="lbl">Basemap</span>
             <div class="seg" id="base"><button type="button" data-v="osm" aria-pressed="true">Street</button><button type="button" data-v="light" aria-pressed="false">Light</button><button type="button" data-v="sat" aria-pressed="false">Satellite</button></div>
             <span class="lbl">Colour settlements by</span>
-            <div class="seg" id="colorBy" style="flex-wrap:wrap"><button type="button" data-v="ap" aria-pressed="true">Approach</button><button type="button" data-v="dist" aria-pressed="false">Distance</button><button type="button" data-v="score" aria-pressed="false">Score</button></div>
+            <div class="seg" id="colorBy" style="flex-wrap:wrap"><button type="button" data-v="ap" aria-pressed="true">Project category</button><button type="button" data-v="dist" aria-pressed="false">Distance</button><button type="button" data-v="score" aria-pressed="false">Score</button></div>
             <label class="ck" style="margin-top:10px"><input type="checkbox" id="heat">Show as heatmap of buildings</label>
           </div>
         </div>
@@ -698,12 +711,13 @@ button.near-i:hover{border-color:var(--green)}
 'use strict';
 /* =====================================================================
    Electrification Explorer: concept for the Nigeria Electrification Atlas
-   Live data: data.nigeriase4all.gov.ng GeoServer (se4allWS + geonode)
+   Live data: NEA GeoServer (se4allWS + geonode)
    ===================================================================== */
 const HOST = 'https://data.nigeriase4all.gov.ng/geoserver/';
-const APPS = 'https://apps.nigeriase4all.gov.ng/';
 const WFS = (ws, layer, extra = '') => `${HOST}${ws}/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&typeName=${layer}${extra}`;
 const WMS = (ws, layer) => `${HOST}${ws}/wms?service=WMS&version=1.1.1&request=GetMap&layers=${ws}:${layer}&styles=&format=image/png&transparent=true&srs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256`;
+// MV lines: ask for double-resolution images and show them at normal size, so the lines draw at half width
+const WMSL = l => l.id === 'mv' ? WMS(l.ws, l.layer).replace('width=256&height=256', 'width=512&height=512') : WMS(l.ws, l.layer);
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const fmt = n => n == null || isNaN(n) ? '–' : Math.round(n).toLocaleString('en-GB');
@@ -732,7 +746,16 @@ const boxAround = (c, r) => { const dx = r / (111.32 * Math.cos(c[1] * Math.PI /
 
 /* ---------------- fetch + ui helpers ---------------- */
 const cache = new Map();
-async function getJSON(url) { if (cache.has(url)) return cache.get(url); const p = fetch(url).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); cache.set(url, p); p.catch(() => cache.delete(url)); return p; }
+// Data-portal answers are kept on this device for 24 hours (Cache Storage), so repeat visits and states opened before load at once
+const PC = { name: 'ea-portal-v1', ttl: 24 * 3600e3, ok: typeof caches !== 'undefined' && window.isSecureContext };
+const pcUse = url => PC.ok && /\/geoserver\//.test(url);
+async function pcGet(url) { if (!pcUse(url)) return null; try { const c = await caches.open(PC.name), r = await c.match(url); if (!r) return null; if (Date.now() - (+r.headers.get('x-ea-t') || 0) > PC.ttl) { c.delete(url); return null; } return r; } catch (e) { return null; } }
+function pcPut(url, text) { if (!pcUse(url) || text.length > 40e6) return; caches.open(PC.name).then(c => c.put(url, new Response(text, { headers: { 'content-type': 'application/json', 'x-ea-t': String(Date.now()) } }))).catch(() => { }); }
+async function getJSON(url) {
+  if (cache.has(url)) return cache.get(url);
+  const p = (async () => { const hit = await pcGet(url); if (hit) return hit.json(); const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); const t = await r.text(); const j = JSON.parse(t); pcPut(url, t); return j; })();
+  cache.set(url, p); p.catch(() => cache.delete(url)); return p;
+}
 let statusN = 0;
 // staged progress for large loads: steps done + megabytes received
 const STC = new Map();
@@ -743,12 +766,17 @@ function progress(label, steps) {
   return { bytes(i, b) { got[i] = b; paint(); }, step() { st.n++; paint(); }, text(t) { $('#statusT').textContent = t; bar.firstElementChild.style.width = '100%'; }, done() { bar.hidden = true; if (--statusN <= 0) { statusN = 0; el.hidden = true; } } };
 }
 async function fetchProgress(url, onBytes) {
+  if (cache.has(url)) return cache.get(url);                       // already loading (hover prefetch) or loaded
+  const hit = await pcGet(url); if (hit) { const t = await hit.text(); onBytes && onBytes(t.length); return JSON.parse(t); }
+  const p = fetchStream(url, onBytes); cache.set(url, p); p.then(() => setTimeout(() => cache.get(url) === p && cache.delete(url), 90e3), () => cache.delete(url)); return p;   // big state files: memory for 90 s, then the on-device copy
+}
+async function fetchStream(url, onBytes) {
   const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status);
-  if (!r.body || !r.body.getReader) return r.json();
+  if (!r.body || !r.body.getReader) { const t = await r.text(); pcPut(url, t); return JSON.parse(t); }
   const rd = r.body.getReader(), parts = []; let n = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; onBytes && onBytes(n); }
   const all = new Uint8Array(n); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
-  return JSON.parse(new TextDecoder().decode(all));
+  const t = new TextDecoder().decode(all); pcPut(url, t); return JSON.parse(t);
 }
 function busy(t) { statusN++; const el = $('#status'); el.hidden = false; el.classList.remove('err'); $('#statusT').textContent = t; return () => { if (--statusN <= 0) { statusN = 0; el.hidden = true; } }; }
 function fail(t) { const el = $('#status'); el.hidden = false; el.classList.add('err'); $('#statusT').textContent = t; setTimeout(() => { if (el.classList.contains('err')) el.hidden = true; }, 6000); }
@@ -768,7 +796,7 @@ const ICON = {
 
 /* ---------------- state ---------------- */
 const DEF = { bmin: 0, bmax: 100, dmin: 0, dmax: ANY_D, dens: 0, svc: [], subMax: ANY_SUB, mktMax: ANY_MKT, mgMin: 0, scoreMin: 0, disco: '', aps: ['off', 'inter', 'shs'] };
-const S = { w: { size: 35, remote: 20, services: 15, market: 10, unserved: 10, density: 10 }, wName: 'Prototype default', svColor: 'status', mgColor: 'ok', state: '', near: 5, size: 100, f: structuredClone(DEF), colorBy: 'ap', base: 'osm', heat: false, metric: 'off', sort: ['s', -1], shown: 50 };
+const S = { w: { size: 35, remote: 20, services: 15, market: 10, unserved: 10, density: 10 }, wName: 'Default', svColor: 'status', mgColor: 'ok', state: '', near: 5, size: 100, f: structuredClone(DEF), colorBy: 'ap', base: 'osm', heat: false, metric: 'off', sort: ['s', -1], shown: 50 };
 const SV = { grid: [], mg: false, genB: 0, genH: 0, mill: 0, press: 0, biz: 0, diesel: 0, crop: '', svc: [], year: '', sort: ['n', 1], shown: 50 };
 const D = { states: null, survey: null, mg: null, subs: null, disco: null, hv: null, clusters: [], offgrid: null, markets: null, towns: null, vec: {}, natCounts: {} };
 let map, mapReady = false, stateFeat = null, loadTok = 0, matching = [], svMatching = [];
@@ -777,7 +805,7 @@ let shortlist = store.get('atlas-shortlist', []);
 /* bld slider: 0..100 -> 20..5000 (log) */
 const bldVal = v => v >= 100 ? Infinity : Math.round(20 * Math.pow(250, v / 100) / 10) * 10 || 20;
 const bldInv = b => b === Infinity ? 100 : Math.max(0, Math.min(100, Math.round(Math.log(b / 20) / Math.log(250) * 100)));
-const GEN = ['Any', '25%+', '50%+', '75%+', 'Over 90%'];
+const GEN = ['No minimum', 'At least 25%', 'At least 50%', 'At least 75%', 'Over 90%'];
 const genPct = s => s == null ? null : s.startsWith('>') ? 95 : parseInt(s, 10);
 
 /* =====================================================================
@@ -785,25 +813,25 @@ const genPct = s => s == null ? null : s.startsWith('>') ? 95 : parseInt(s, 10);
    ===================================================================== */
 const LAYERS = [
   { g: 'Demand', id: 'clusters', name: 'Settlements (state)', sw: 'linear-gradient(90deg,#065F46,#1E4E79,#E8A317)', core: true, on: true, note: '454,267' },
-  { g: 'Demand', id: 'foot', name: 'Settlement footprints, zoom in', sw: 'rgba(120,120,120,.45)', kind: 'wms', ws: 'se4allWS', layer: 'cluster_all_new', minzoom: 12, on: true, opacity: .75, note: 'zoom 12+' },
+  { g: 'Demand', id: 'foot', name: 'Settlement footprints, zoom in', sw: 'rgba(120,120,120,.45)', kind: 'wms', ws: 'se4allWS', layer: 'cluster_all_new', minzoom: 12, opacity: .75, note: 'zoom 12+' },
   { g: 'Demand', id: 'survey', name: 'Surveyed communities', sw: 'radial-gradient(circle,#fff 35%,#065F46 40%)', core: true, on: true, note: '769' },
   { g: 'Demand', id: 'towns', name: 'Towns and villages', sw: '#334155', kind: 'wms', ws: 'geonode', layer: 'towns_villages', minzoom: 8, note: '12,328' },
   { g: 'Demand', id: 'markets', name: 'Markets', sw: '#7C3AED', kind: 'wms', ws: 'se4allWS', layer: 'grid3_market_edited', note: '11,129' },
   { g: 'Demand', id: 'mktbuf', name: 'Market catchments, 10 km', sw: 'rgba(124,58,237,.25)', kind: 'wms', ws: 'se4allWS', layer: 'grid3_market_buffer_merged', opacity: .5 },
   { g: 'Demand', id: 'night', name: 'Night lights, 2019', sw: 'linear-gradient(90deg,#1b2a4a,#f6d365)', kind: 'wms', ws: 'se4allWS', layer: 'night_light_z_score_2019_hex', opacity: .7 },
-  { g: 'Distribution grid', id: 'mv', name: 'MV grid, field-mapped', sw: '#C0392B', ln: 1, kind: 'wms', ws: 'se4allWS', layer: 'distribution_line_mv', on: true, note: '63,240' },
+  { g: 'Distribution grid', id: 'mv', name: 'MV grid, field-mapped', sw: '#B91008', ln: 1, kind: 'wms', ws: 'se4allWS', layer: 'distribution_line_mv', on: true, note: '63,240' },
   { g: 'Distribution grid', id: 'mvo', name: 'MV grid, DisCo and OSM sources', sw: '#E67E22', ln: 1, kind: 'wms', ws: 'se4allWS', layer: 'distribution_line_all_no_modell_mv', note: '46,221' },
   { g: 'Distribution grid', id: 'mvm', name: 'MV grid, modelled', sw: 'repeating-linear-gradient(90deg,#C0392B 0 4px,transparent 4px 7px)', ln: 1, kind: 'wms', ws: 'se4allWS', layer: 'modelled_grid_no_mapped', opacity: .8 },
   { g: 'Distribution grid', id: 'disco', name: 'DisCo franchise areas', sw: 'rgba(30,78,121,.2)', kind: 'vec', geom: 'poly', note: '10' },
-  { g: 'Transmission', id: 'hv', name: 'HV lines, 132 and 330 kV', sw: 'linear-gradient(90deg,#6D28D9 50%,#1E4E79 50%)', ln: 1, kind: 'vec', ws: 'geonode', layer: 'existing_lines_high_voltage', geom: 'line', note: '386' },
-  { g: 'Transmission', id: 'subs', icon: 'i-sub', name: 'Substations, installed', sw: '#1E4E79', dot: 1, kind: 'vec', ws: 'geonode', layer: 'substations_currently_installed', geom: 'pt', on: true, note: '458' },
+  { g: 'Transmission', id: 'hv', name: 'HV lines, 132 and 330 kV', sw: 'linear-gradient(90deg,#6D28D9 50%,#475569 50%)', ln: 1, kind: 'vec', ws: 'geonode', layer: 'existing_lines_high_voltage', geom: 'line', note: '386' },
+  { g: 'Transmission', id: 'subs', icon: 'i-sub', name: 'Substations, installed', sw: '#1E4E79', dot: 1, kind: 'vec', ws: 'geonode', layer: 'substations_currently_installed', geom: 'pt', note: '458' },
   { g: 'Transmission', id: 'subsf', icon: 'i-subf', name: 'Substations, planned', sw: 'transparent', ring: '#6D28D9', dot: 1, kind: 'vec', ws: 'geonode', layer: 'substations_future', geom: 'pt', note: '156' },
   { g: 'Transmission', id: 'tl', name: 'Transmission lines, OpenStreetMap', sw: '#64748B', ln: 1, kind: 'wms', ws: 'geonode', layer: 'transmission_lines', note: '1,620' },
   { g: 'Transmission', id: 'pylons', name: 'HV pylons', sw: '#94A3B8', dot: 1, kind: 'wms', ws: 'geonode', layer: 'high_voltage_pylons', minzoom: 9, note: '78,966' },
-  { g: 'Generation', id: 'mg', icon: 'i-mg', name: 'Mini-grids', sw: '#043D2E', ring: '#A3D376', dot: 1, core: true, on: true, note: '66' },
-  { g: 'Generation', id: 'thermal', icon: 'i-thermal', name: 'Thermal power plants', sw: '#B45309', dot: 1, kind: 'vec', ws: 'geonode', layer: 'generation_thermal', geom: 'pt', on: true, note: '60' },
-  { g: 'Generation', id: 'hydro', icon: 'i-hydro', name: 'Hydro power plants', sw: '#0284C7', dot: 1, kind: 'vec', ws: 'geonode', layer: 'hydro_generation', geom: 'pt', on: true, note: '8' },
-  { g: 'Generation', id: 'wind', icon: 'i-wind', name: 'Wind farms', sw: '#0D9488', dot: 1, kind: 'vec', ws: 'geonode', layer: 'wind_existing', geom: 'pt', on: true, note: '2' },
+  { g: 'Generation', id: 'mg', icon: 'i-mg', name: 'Mini-grids', sw: '#043D2E', ring: '#A3D376', dot: 1, core: true, note: '66' },
+  { g: 'Generation', id: 'thermal', icon: 'i-thermal', name: 'Thermal power plants', sw: '#B45309', dot: 1, kind: 'vec', ws: 'geonode', layer: 'generation_thermal', geom: 'pt', note: '60' },
+  { g: 'Generation', id: 'hydro', icon: 'i-hydro', name: 'Hydro power plants', sw: '#0284C7', dot: 1, kind: 'vec', ws: 'geonode', layer: 'hydro_generation', geom: 'pt', note: '8' },
+  { g: 'Generation', id: 'wind', icon: 'i-wind', name: 'Wind farms', sw: '#0D9488', dot: 1, kind: 'vec', ws: 'geonode', layer: 'wind_existing', geom: 'pt', note: '2' },
   { g: 'Generation', id: 'thermalf', icon: 'i-thermalf', name: 'Thermal plants, planned', sw: 'transparent', ring: '#B45309', dot: 1, kind: 'vec', ws: 'geonode', layer: 'thermal_future', geom: 'pt', note: '4' },
   { g: 'Gas', id: 'gaspipe', name: 'Gas pipelines', sw: '#A16207', ln: 1, kind: 'vec', ws: 'geonode', layer: 'gas_pipelines', geom: 'line', note: '218' },
   { g: 'Gas', id: 'gasinf', icon: 'i-gas', name: 'Gas infrastructure', sw: '#78350F', dot: 1, kind: 'vec', ws: 'geonode', layer: 'gas_infrastructure', geom: 'pt', note: '112' },
@@ -847,7 +875,7 @@ function addIcons() { for (const [n, c] of Object.entries(ICON_CANVAS)) if (!map
 const SYM = img => ({ type: 'symbol', layout: { 'icon-image': img, 'icon-size': ['interpolate', ['linear'], ['zoom'], 4, .62, 8, .82, 12, 1.05], 'icon-allow-overlap': true, 'icon-ignore-placement': true }, paint: {} });
 const MG_ICON = () => S.mgColor === 'status' ? ['case', ['==', ['get', 'status'], 'Under Construction'], 'i-mg-uc', ['==', ['get', '_ok'], 1], 'i-mg', 'i-mg-no'] : ['case', ['==', ['get', '_ok'], 1], 'i-mg', 'i-mg-no'];
 const VEC_STYLE = {
-  hv: { type: 'line', paint: { 'line-color': ['match', ['get', 'volt'], '330 kV', '#6D28D9', '#1E4E79'], 'line-width': ['interpolate', ['linear'], ['zoom'], 5, ['match', ['get', 'volt'], '330 kV', 2, 1.4], 10, ['match', ['get', 'volt'], '330 kV', 4, 3]], 'line-opacity': .85 } },
+  hv: { type: 'line', paint: { 'line-color': ['match', ['get', 'volt'], '330 kV', '#6D28D9', '#475569'], 'line-width': ['interpolate', ['linear'], ['zoom'], 5, ['match', ['get', 'volt'], '330 kV', 2, 1.4], 10, ['match', ['get', 'volt'], '330 kV', 4, 3]], 'line-opacity': .85 } },
   subs: SYM(['case', ['>=', ['coalesce', ['get', 'voltage'], 0], 300], 'i-sub330', 'i-sub']),
   subsf: SYM('i-subf'),
   thermal: SYM('i-thermal'),
@@ -859,7 +887,8 @@ const VEC_STYLE = {
   gasfield: { type: 'fill', paint: { 'fill-color': '#EAB308', 'fill-opacity': .25, 'fill-outline-color': '#A16207' } },
   disco: { type: 'fill', paint: { 'fill-color': ['match', ['%', ['to-number', ['get', 'disco_id'], 0], 5], 0, '#1E4E79', 1, '#065F46', 2, '#8A5A0C', 3, '#475569', '#6D28D9'], 'fill-opacity': .09 } }
 };
-const CLICKABLE = ['subs', 'subsf', 'thermal', 'hydro', 'wind', 'thermalf', 'gasinf', 'mg', 'survey', 'clusters', 'hv', 'gaspipe', 'gasfield', 'disco', 'port-fill', 'states-fill'];
+const MV_VEC_Z = 12;
+const CLICKABLE = ['subs', 'subsf', 'thermal', 'hydro', 'wind', 'thermalf', 'gasinf', 'mg', 'survey', 'clusters', 'mv-v', 'hv', 'gaspipe', 'gasfield', 'disco', 'port-fill', 'states-fill'];
 
 /* ---------------- map ---------------- */
 map = new maplibregl.Map({
@@ -888,11 +917,21 @@ map.on('load', () => {
   // fade the basemap outside the chosen state (data outside is removed, not covered)
   map.addSource('mask', { type: 'geojson', data: EMPTY() });
   map.addLayer({ id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': '#FFFFFF', 'fill-opacity': .55 } });
+  // Nigeria stands out: neighbouring countries are covered with a light veil, and the national border is drawn
+  const NG_RINGS = [[[2.6685,7.8904],[2.6975,7.9403],[2.7531,8.2102],[2.6976,8.3122],[2.7068,8.4198],[2.7411,8.4458],[2.7616,8.5049],[2.75,8.5379],[2.758,8.5615],[2.7377,8.6574],[2.747,8.7374],[2.7296,8.7739],[2.7398,8.7979],[2.7622,8.8068],[2.758,8.8576],[2.7722,8.8921],[2.7588,8.9064],[2.7877,8.9697],[2.7733,9.0076],[2.7799,9.0651],[2.8777,9.0637],[2.8978,9.084],[2.9546,9.0913],[3.0,9.0732],[3.088,9.1034],[3.1244,9.1917],[3.1213,9.2391],[3.1583,9.2859],[3.1315,9.4516],[3.1585,9.4939],[3.1914,9.511],[3.2677,9.6577],[3.317,9.6599],[3.3479,9.6858],[3.3244,9.7596],[3.3317,9.8026],[3.4184,9.8499],[3.5129,9.8572],[3.5518,9.8809],[3.6068,9.9699],[3.6106,10.0646],[3.6258,10.0923],[3.6651,10.1101],[3.6757,10.1739],[3.601,10.2367],[3.5854,10.2811],[3.6364,10.4274],[3.6918,10.4576],[3.7869,10.4071],[3.8182,10.5373],[3.8519,10.5944],[3.8433,10.6986],[3.7914,10.7398],[3.7472,10.8359],[3.7706,10.9026],[3.7646,10.9741],[3.7506,11.0115],[3.7169,11.0281],[3.7215,11.121],[3.6536,11.1109],[3.5799,11.2195],[3.4973,11.2909],[3.5246,11.4273],[3.5139,11.663],[3.6337,11.7336],[3.6673,11.7855],[3.6648,11.8065],[3.6221,11.8507],[3.6174,11.917],[3.6687,11.98],[3.6299,12.1122],[3.6564,12.2847],[3.6439,12.5212],[3.9401,12.7624],[4.0814,12.9731],[4.1302,13.1536],[4.1294,13.4728],[4.2044,13.4772],[4.4784,13.7074],[4.8706,13.782],[4.9045,13.752],[4.9875,13.741],[5.0924,13.7557],[5.2402,13.7478],[5.2887,13.7705],[5.3517,13.8482],[5.5146,13.8944],[5.7488,13.7945],[6.0437,13.6972],[6.1463,13.6435],[6.2664,13.6797],[6.3367,13.6592],[6.4416,13.5968],[6.6767,13.3541],[6.7925,13.1611],[6.9281,12.9906],[7.0476,12.9991],[7.1288,13.0273],[7.228,13.1236],[7.3701,13.0908],[7.4211,13.0974],[7.8181,13.3304],[8.0936,13.3023],[8.2545,13.202],[8.4176,13.0544],[8.4815,13.0701],[8.5445,13.0533],[8.6327,12.9779],[8.6622,12.9312],[8.9666,12.833],[9.0452,12.8372],[9.3123,12.8112],[9.3899,12.8224],[9.6475,12.8036],[9.8121,12.8197],[9.6581,12.8091],[9.8002,12.9478],[9.8448,13.0264],[9.9086,13.067],[10.0,13.1675],[10.2012,13.2662],[10.4656,13.2821],[10.7042,13.3651],[11.4855,13.3658],[11.6789,13.2928],[11.8793,13.2487],[12.0854,13.108],[12.176,13.0986],[12.1785,13.1252],[12.23,13.1078],[12.257,13.1143],[12.2776,13.082],[12.2975,13.0962],[12.3359,13.0731],[12.3634,13.09],[12.3942,13.0771],[12.4785,13.0648],[12.48,13.0834],[12.4976,13.0855],[12.5002,13.1346],[12.5586,13.158],[12.5638,13.1908],[12.5423,13.1934],[12.536,13.2108],[12.5517,13.2031],[12.579,13.2691],[12.6263,13.2722],[12.6431,13.2999],[12.6739,13.2741],[12.6921,13.3123],[12.7168,13.3066],[12.7138,13.3161],[12.7403,13.3231],[12.7532,13.353],[12.783,13.3584],[12.8245,13.4066],[12.8161,13.4251],[12.8414,13.4435],[12.8609,13.4405],[12.8502,13.4701],[12.8774,13.4713],[12.8745,13.4949],[12.9249,13.4836],[12.9707,13.515],[13.0458,13.5247],[13.064,13.5474],[13.0813,13.5458],[13.0692,13.5298],[13.0904,13.515],[13.1054,13.535],[13.125,13.5215],[13.125,13.5394],[13.1495,13.545],[13.1466,13.5174],[13.1855,13.5312],[13.1991,13.5124],[13.2139,13.5501],[13.2418,13.566],[13.2378,13.5854],[13.2622,13.5909],[13.2492,13.6138],[13.2744,13.6484],[13.3589,13.7126],[13.6316,13.7117],[14.0828,13.0825],[14.1783,12.5514],[14.197,12.5098],[14.1756,12.4694],[14.1954,12.429],[14.1766,12.423],[14.1744,12.4044],[14.2258,12.3597],[14.2744,12.3688],[14.2912,12.3517],[14.2948,12.3672],[14.3042,12.3562],[14.3295,12.3699],[14.488,12.3484],[14.5229,12.3171],[14.5151,12.2949],[14.5606,12.2549],[14.5515,12.2349],[14.5978,12.22],[14.6049,12.1874],[14.6316,12.1779],[14.6585,12.1949],[14.6738,12.1748],[14.6787,12.1508],[14.6563,12.134],[14.6404,12.0893],[14.6516,12.0611],[14.6234,12.0355],[14.658,11.956],[14.6412,11.9051],[14.6075,11.8682],[14.6102,11.7798],[14.5539,11.7258],[14.5593,11.7049],[14.6396,11.6393],[14.6474,11.602],[14.6314,11.551],[14.5584,11.4919],[14.4541,11.4618],[14.4299,11.4151],[14.2026,11.2724],[14.1763,11.2324],[14.1014,11.2515],[14.0627,11.2868],[13.9912,11.3123],[13.9763,11.3053],[13.9101,11.17],[13.8805,11.1426],[13.8859,11.1242],[13.8254,11.0692],[13.7904,11.0058],[13.7668,11.0036],[13.6925,10.9457],[13.6892,10.8931],[13.611,10.7744],[13.5883,10.693],[13.5424,10.6455],[13.5307,10.5845],[13.5543,10.5],[13.5246,10.4549],[13.4859,10.2182],[13.4283,10.1235],[13.3286,10.1106],[13.2481,10.0143],[13.2846,9.9715],[13.2699,9.9281],[13.2307,9.9],[13.2269,9.8701],[13.2972,9.7967],[13.2648,9.751],[13.2351,9.5688],[13.2201,9.5425],[13.1774,9.5231],[13.0471,9.5096],[12.8557,9.3841],[12.8576,9.3633],[12.9029,9.3523],[12.9045,9.2335],[12.8823,9.1872],[12.8919,9.1174],[12.878,9.0301],[12.8331,8.9543],[12.7907,8.9171],[12.8016,8.8855],[12.7885,8.8521],[12.8087,8.7896],[12.7903,8.7588],[12.7227,8.7479],[12.7124,8.6894],[12.6771,8.6428],[12.6455,8.6426],[12.5851,8.5962],[12.4719,8.6152],[12.4334,8.5159],[12.3867,8.4506],[12.3123,8.4673],[12.2406,8.4345],[12.2259,8.378],[12.2586,8.1786],[12.2064,8.0902],[12.2206,7.9881],[12.1549,7.889],[12.0971,7.838],[12.0416,7.7297],[12.0193,7.6517],[12.0396,7.5228],[11.956,7.4928],[11.854,7.3787],[11.8145,7.3128],[11.8029,7.2481],[11.8171,7.1495],[11.8486,7.0846],[11.8193,7.058],[11.7188,7.058],[11.7158,7.0333],[11.6322,6.9824],[11.6143,6.9143],[11.5795,6.9031],[11.5597,6.8666],[11.5994,6.8012],[11.577,6.7776],[11.5904,6.7421],[11.5576,6.7151],[11.5546,6.6643],[11.5217,6.6093],[11.4345,6.5989],[11.4283,6.5315],[11.3642,6.5276],[11.3532,6.5022],[11.2844,6.5368],[11.247,6.5214],[11.1636,6.5627],[11.1307,6.5388],[11.102,6.5402],[11.106,6.6802],[11.088,6.7023],[11.0393,6.718],[11.0016,6.6853],[10.9485,6.6853],[10.9183,6.7082],[10.9135,6.7644],[10.8981,6.7604],[10.8742,6.7989],[10.824,6.83],[10.817,6.8631],[10.8387,6.9374],[10.7852,6.9669],[10.7681,6.9536],[10.6857,7.0186],[10.677,7.0451],[10.6216,7.0571],[10.6024,7.0736],[10.5995,7.1447],[10.5781,7.1584],[10.545,6.945],[10.4965,6.9021],[10.4336,6.914],[10.2142,6.8909],[10.176,6.9402],[10.1791,7.0163],[10.1539,7.0403],[9.8841,6.7732],[9.7853,6.7943],[9.7552,6.7045],[9.7571,6.6517],[9.7065,6.512],[9.6016,6.5303],[9.5862,6.4748],[9.5434,6.4434],[9.4645,6.4563],[9.4355,6.3357],[9.4068,6.3164],[9.3416,6.3327],[9.3461,6.2904],[9.2756,6.1577],[9.114,6.0749],[8.9716,5.9359],[8.9126,5.9031],[8.902,5.8618],[8.8449,5.828],[8.8586,5.7782],[8.8515,5.7416],[8.8144,5.7067],[8.8859,5.6207],[8.8963,5.5852],[8.8075,5.2975],[8.8012,5.1537],[8.727,5.0746],[8.7248,5.0432],[8.6859,5.0011],[8.6981,4.9872],[8.6497,4.9425],[8.6523,4.9157],[8.6094,4.8887],[8.6066,4.872],[8.6321,4.8438],[8.6217,4.8413],[8.6269,4.8229],[8.5922,4.8073],[8.5839,4.8122],[8.5868,4.8047],[8.5535,4.8051],[8.559,4.8145],[8.5478,4.8108],[8.5203,4.7461],[8.5305,4.7086],[8.5027,4.7129],[8.5089,4.6942],[8.4799,4.6894],[8.4555,4.6997],[8.464,4.7235],[8.4884,4.7295],[8.5062,4.7488],[8.474,4.7353],[8.4594,4.7569],[8.4487,4.7375],[8.421,4.7275],[8.4042,4.7426],[8.4017,4.7324],[8.3893,4.7565],[8.4125,4.7673],[8.4109,4.7765],[8.399,4.7726],[8.4113,4.8269],[8.3983,4.7835],[8.3687,4.7771],[8.3339,4.8044],[8.3394,4.8287],[8.3098,4.8376],[8.2797,4.831],[8.3013,4.8127],[8.3005,4.7924],[8.2835,4.8023],[8.2773,4.83],[8.2633,4.8309],[8.2532,4.813],[8.2688,4.79],[8.3175,4.7482],[8.3136,4.7231],[8.2982,4.7442],[8.311,4.7164],[8.2954,4.7098],[8.3234,4.7081],[8.3223,4.6625],[8.3076,4.6812],[8.2827,4.6895],[8.2702,4.6839],[8.2955,4.681],[8.3448,4.6114],[8.3397,4.5898],[8.3154,4.5875],[8.3074,4.6062],[8.2938,4.5769],[8.2617,4.602],[8.2528,4.586],[8.2779,4.5817],[8.2454,4.5684],[8.2975,4.5717],[8.2798,4.5334],[8.1761,4.5461],[7.9296,4.5365],[7.6966,4.5029],[7.5977,4.465],[7.5815,4.4519],[7.5086,4.4529],[7.4142,4.4292],[7.3264,4.4469],[7.327,4.4187],[7.1843,4.3791],[7.1327,4.3854],[7.1685,4.4502],[7.1159,4.4622],[7.1081,4.4475],[7.0737,4.4554],[7.0715,4.4418],[7.0164,4.4258],[7.0272,4.4016],[6.9944,4.3751],[6.8613,4.3955],[6.8757,4.3592],[6.76,4.3477],[6.723,4.3574],[6.6395,4.3171],[6.5814,4.3602],[6.6018,4.3348],[6.4692,4.3154],[6.4314,4.3291],[6.4136,4.3176],[6.4203,4.3061],[6.2361,4.3006],[6.2141,4.2808],[6.0996,4.273],[5.9765,4.3144],[5.9669,4.338],[5.8473,4.4019],[5.7079,4.5155],[5.573,4.6862],[5.5446,4.7374],[5.5613,4.7249],[5.5644,4.7373],[5.531,4.7603],[5.4639,4.8908],[5.4472,4.9784],[5.3802,5.1267],[5.3994,5.1342],[5.3904,5.1342],[5.3556,5.1796],[5.3248,5.4059],[5.224,5.4617],[5.1651,5.5377],[5.1925,5.5802],[5.1315,5.6377],[5.0823,5.7366],[5.0844,5.7686],[5.0456,5.7935],[4.9577,5.9428],[4.7611,6.1188],[4.4606,6.3432],[4.3507,6.3711],[3.8354,6.4379],[3.4202,6.4187],[3.4064,6.3902],[3.0726,6.3994],[2.704,6.3726],[2.7026,6.4524],[2.7138,6.4799],[2.7015,6.5123],[2.7429,6.563],[2.7282,6.6241],[2.7799,6.6951],[2.7867,6.7488],[2.724,6.7816],[2.7421,6.8461],[2.7399,6.917],[2.7118,6.9531],[2.724,7.0098],[2.7714,7.0457],[2.7501,7.0671],[2.7593,7.0887],[2.7373,7.121],[2.772,7.1887],[2.7468,7.2577],[2.7425,7.4215],[2.7912,7.4233],[2.7965,7.4684],[2.7838,7.5141],[2.7485,7.5356],[2.7295,7.5755],[2.7382,7.7789],[2.6931,7.8699],[2.6839,7.8678],[2.6685,7.8904]]];
+  map.addSource('ng-out', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]], ...NG_RINGS] } } });
+  map.addLayer({ id: 'ng-out', type: 'fill', source: 'ng-out', paint: { 'fill-color': '#E8EEEA', 'fill-opacity': .86 } });
+  map.addSource('ng-line', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: NG_RINGS } } });
+  map.addLayer({ id: 'ng-line', type: 'line', source: 'ng-line', paint: { 'line-color': '#043D2E', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1.4, 9, 2.4], 'line-opacity': .9 } });
+  setTimeout(() => { if (!stateFeat) stateLabels(true); }, 0);
   // states (choropleth + outline) at the bottom of the data stack
   map.addSource('states', { type: 'geojson', data: EMPTY(), promoteId: 'adm1_en' });
   map.addLayer({ id: 'states-fill', type: 'fill', source: 'states', paint: { 'fill-color': ['interpolate', ['linear'], ['coalesce', ['feature-state', 'v'], 0], 0, '#F4F7F5', .25, '#CFE9B8', .6, '#5FA77F', 1, '#065F46'], 'fill-opacity': ['case', ['boolean', ['feature-state', 'sel'], false], 0, ['boolean', ['feature-state', 'nat'], false], ['case', ['boolean', ['feature-state', 'hover'], false], .78, .62], ['boolean', ['feature-state', 'hover'], false], .08, .0] } });
   // raster layers (in catalogue order, under vectors)
-  LAYERS.filter(l => l.kind === 'wms').forEach(l => { map.addSource(l.id, { type: 'raster', tiles: [WMS(l.ws, l.layer)], tileSize: 256, minzoom: l.minzoom || 0 }); map.addLayer({ id: l.id, type: 'raster', source: l.id, minzoom: l.minzoom || 0, paint: { 'raster-opacity': l.opacity ?? .95 }, layout: { visibility: l.on ? 'visible' : 'none' } }); });
+  LAYERS.filter(l => l.kind === 'wms').forEach(l => { map.addSource(l.id, { type: 'raster', tiles: [WMSL(l)], tileSize: 256, minzoom: l.minzoom || 0 }); map.addLayer({ id: l.id, type: 'raster', source: l.id, minzoom: l.minzoom || 0, maxzoom: l.id === 'mv' ? MV_VEC_Z : 24, paint: Object.assign({ 'raster-opacity': l.opacity ?? .95 }, l.id === 'mv' ? { 'raster-hue-rotate': 120, 'raster-saturation': .2, 'raster-brightness-max': .73 } : {}), layout: { visibility: l.on ? 'visible' : 'none' } }); });
+  // MV grid as real lines once zoomed in (the image layer above stops at MV_VEC_Z), so lines stay thin and sharp
+  map.addSource('mv-v', { type: 'geojson', data: EMPTY() });
+  map.addLayer({ id: 'mv-v', type: 'line', source: 'mv-v', minzoom: MV_VEC_Z, layout: { visibility: LBYID.mv.on ? 'visible' : 'none', 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#B91008', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, .9, 15, 1.4, 18, 2.1], 'line-opacity': .95 } });
   map.addLayer({ id: 'states-line', type: 'line', source: 'states', paint: { 'line-color': '#065F46', 'line-width': ['case', ['boolean', ['feature-state', 'sel'], false], 2.6, .8], 'line-opacity': .75 } });
   // vector catalogue layers: polygons, then lines, then points
   ['poly', 'line', 'pt'].forEach(geom => LAYERS.filter(l => l.kind === 'vec' && l.geom === geom).forEach(l => {
@@ -926,6 +965,7 @@ map.on('load', () => {
   map.addLayer({ id: 'survey', type: 'circle', source: 'survey', filter: ['==', ['get', '_m'], 1], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 3.8, 10, 7.5], 'circle-color': ['match', ['get', '_g'], 'ok', '#1E4E79', 'never', '#9F2A2A', 'nc', '#E8A317', '#fff'], 'circle-stroke-color': '#065F46', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 5, 1.8, 10, 3] } });
   map.addSource('mg', { type: 'geojson', data: EMPTY() });
   map.addLayer(Object.assign({ id: 'mg', source: 'mg' }, SYM(MG_ICON())));
+  if (!LBYID.mg.on) map.setLayoutProperty('mg', 'visibility', 'none');
   map.addSource('pin', { type: 'geojson', data: EMPTY() });
   map.addLayer({ id: 'pin', type: 'circle', source: 'pin', paint: { 'circle-radius': 16, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#0F172A', 'circle-stroke-width': 2.5 } });
   colorClusters();
@@ -938,6 +978,7 @@ map.on('load', () => {
 const gridStatus = p => p.grid_presence === 'no' || !p.grid_presence ? 'no' : p.grid_presence === 'yes_not_connected_national_grid' ? 'nc' : p.grid_functionality === 'never_functional' ? 'never' : 'ok';
 async function init() {
   const done = busy('Loading states, survey, mini-grids and substations');
+  ['subs', 'thermal', 'hydro', 'wind'].forEach(id => getJSON(WFS(LBYID[id].ws, LBYID[id].layer)).catch(() => { }));   // start now; ensureVec below reuses these
   try {
     const [st, sv, mg] = await Promise.all([getJSON(WFS('se4allWS', 'nigeria_state_boundaries')), getJSON(WFS('se4allWS', 'cluster_offgrid_survey')), getJSON(WFS('se4allWS', 'minigrids'))]);
     D.states = withBoxes(st);
@@ -950,7 +991,6 @@ async function init() {
   map.getSource('mg').setData(D.mg);
   const sel = $('#state');
   D.states.features.map(f => f.properties.adm1_en).sort().forEach(n => sel.add(new Option(n === 'Federal Capital Territory' ? 'FCT (Abuja)' : n, n)));
-  DISCOS.forEach(d => $('#disco').add(new Option(d, d)));
   const crops = {}; D.survey.features.forEach(f => { const c = (f.properties.crop_cultivated_primary || '').toLowerCase().trim(); if (c && !/other|farming/.test(c)) crops[c] = (crops[c] || 0) + 1; });
   Object.entries(crops).sort((a, b) => b[1] - a[1]).filter(([, n]) => n >= 3).forEach(([c]) => $('#svCrop').add(new Option(nice(c), c)));
   await Promise.all(['subs', 'thermal', 'hydro', 'wind'].map(id => ensureVec(id)));
@@ -965,6 +1005,16 @@ async function init() {
   else if (S.openSite) openFromHash(S.openSite);
 }
 
+function stateURLs(name) {
+  const q = s => encodeURIComponent(s), nm = name.replace(/'/g, "''");
+  return [WFS('se4allWS', 'cluster_all_simple_new', `&propertyName=geom,cluster_all_id,fid,number_of_buildings,grid_dist_km,area_km2&cql_filter=${q(`state_name='${nm}' AND number_of_buildings>=20`)}`),
+    WFS('se4allWS', 'cluster_offgrid_simple', `&cql_filter=${q(`state_name='${nm}'`)}`),
+    WFS('se4allWS', 'grid3_market_edited', `&propertyName=geom,market_nam,market_typ,market_fre,total_mark&cql_filter=${q(`adm1_en='${nm}'`)}`)];
+}
+// start downloading a state's data before it is chosen (hovering it on the map or in the list)
+const PRE = new Set();
+document.addEventListener('mouseover', e => { const b = e.target.closest && e.target.closest('#rank [data-st]'); if (b) { clearTimeout(prefetchState.t); prefetchState.t = setTimeout(() => prefetchState(b.dataset.st), 300); } });
+function prefetchState(name) { if (!name || PRE.has(name) || STC.has(name) || name === S.state) return; PRE.add(name); stateURLs(name).forEach(u => fetchProgress(u).catch(() => PRE.delete(name))); }
 async function ensureVec(id) {
   if (D.vec[id]) return D.vec[id];
   const l = LBYID[id];
@@ -1029,10 +1079,11 @@ async function selectState(name, opt = {}) {
   else {
     const prog = progress(`Loading ${S.state}`, 3);
     try {
+      const U = stateURLs(S.state);
       const [cl, og, mk] = await Promise.all([
-        fetchProgress(WFS('se4allWS', 'cluster_all_simple_new', `&propertyName=geom,cluster_all_id,fid,number_of_buildings,grid_dist_km,area_km2&cql_filter=${q(`state_name='${nm}' AND number_of_buildings>=20`)}`), b => prog.bytes(0, b, 'settlements')).then(x => (prog.step(), x)),
-        fetchProgress(WFS('se4allWS', 'cluster_offgrid_simple', `&cql_filter=${q(`state_name='${nm}'`)}`), b => prog.bytes(1, b, 'service counts')).then(x => (prog.step(), x)),
-        fetchProgress(WFS('se4allWS', 'grid3_market_edited', `&propertyName=geom,market_nam,market_typ,market_fre,total_mark&cql_filter=${q(`adm1_en='${nm}'`)}`), b => prog.bytes(2, b, 'markets')).then(x => (prog.step(), x))
+        fetchProgress(U[0], b => prog.bytes(0, b, 'settlements')).then(x => (prog.step(), x)),
+        fetchProgress(U[1], b => prog.bytes(1, b, 'service counts')).then(x => (prog.step(), x)),
+        fetchProgress(U[2], b => prog.bytes(2, b, 'markets')).then(x => (prog.step(), x))
       ]);
       if (tok !== loadTok) return prog.done();
       prog.text(`Working out distances for ${fmt(cl.features.length)} settlements`);
@@ -1071,27 +1122,58 @@ function touches(f, sf) {
   return hit;
 }
 function tagVec(id) {
-  const l = LBYID[id], fc = D.vec[id]; if (!fc || !l || l.geom === 'pt' || id === 'hv' || id === 'gaspipe' || !map.getLayer(id)) return;
+  const l = LBYID[id], fc = D.vec[id]; if (!fc || !l || l.geom === 'pt' || !map.getLayer(id)) return;
   if (!stateFeat) { map.setFilter(id, null); if (id === 'disco') map.setFilter('disco-line', null); if (id === 'gasfield') map.setFilter('gasfield-line', null); return; }
   fc.features.forEach(f => f.properties._in = touches(f, stateFeat) ? 1 : 0);
   map.getSource(id).setData(fc);
   const flt = ['==', ['get', '_in'], 1]; map.setFilter(id, flt); if (id === 'disco') map.setFilter('disco-line', flt); if (id === 'gasfield') map.setFilter('gasfield-line', flt);
 }
-// in a state, lines draw as server-clipped images; the vector stays (invisible) so it can still be clicked
+// HV lines and pipelines stay real lines in a state too (filtered to the state), so they stay sharp at every zoom
 function syncLines() {
   ['hv', 'gaspipe'].forEach(id => {
-    const on = map.getLayoutProperty(id, 'visibility') !== 'none';
-    map.setLayoutProperty(id + '-r', 'visibility', on && stateFeat ? 'visible' : 'none');
-    map.setPaintProperty(id, 'line-opacity', stateFeat ? 0 : (id === 'hv' ? .85 : 1));
+    map.setLayoutProperty(id + '-r', 'visibility', 'none');
+    map.setPaintProperty(id, 'line-opacity', id === 'hv' ? .85 : 1);
   });
+}
+/* ---------- MV grid as vectors when zoomed in: fetched for the view, kept, filtered to the state ---------- */
+const MVV = { feats: new Map(), boxes: [], busy: false, again: false };
+function mvShow() { if (map.getSource('mv-v')) map.getSource('mv-v').setData({ type: 'FeatureCollection', features: [...MVV.feats.values()] }); }
+function mvRetag() {
+  if (!map.getLayer('mv-v')) return;
+  MVV.feats.forEach(f => f.properties._in = !stateFeat || touches(f, stateFeat) ? 1 : 0);
+  map.setFilter('mv-v', stateFeat ? ['==', ['get', '_in'], 1] : null); mvShow();
+}
+function mvVecSync() {
+  if (!mapReady || !map.getLayer('mv-v') || !isOn('mv') || map.getZoom() < MV_VEC_Z) return;
+  const b = map.getBounds(), w = b.getWest(), s = b.getSouth(), e = b.getEast(), n = b.getNorth(), dx = (e - w) * .3, dy = (n - s) * .3;
+  const bb = [w - dx, s - dy, e + dx, n + dy].map(v => +v.toFixed(5));
+  if (MVV.boxes.some(x => x[0] <= bb[0] && x[1] <= bb[1] && x[2] >= bb[2] && x[3] >= bb[3])) return;
+  if (MVV.busy) { MVV.again = true; return; }
+  MVV.busy = true;
+  getJSON(WFS('se4allWS', 'distribution_line_mv', `&maxFeatures=6000&propertyName=geom,pline_name,pline_type,pline_cond,voltage,voltage_kv,substation,source_dis&bbox=${bb.join(',')},EPSG:4326`)).then(fc => {
+    if (MVV.feats.size > 30000) { MVV.feats.clear(); MVV.boxes = []; }
+    fc.features.forEach(f => { if (!f.geometry) return; const k = f.id || JSON.stringify(f.geometry.coordinates).slice(0, 80); if (MVV.feats.has(k)) return; f.properties._in = !stateFeat || touches(f, stateFeat) ? 1 : 0; MVV.feats.set(k, f); });
+    if (fc.features.length < 6000) MVV.boxes.push(bb);
+    mvShow();
+  }).catch(() => { }).finally(() => { MVV.busy = false; if (MVV.again) { MVV.again = false; mvVecSync(); } });
+}
+map.on('moveend', mvVecSync);
+// state names on the map when no state is chosen (HTML labels: the basemap style has no font glyphs)
+const STATE_LABELS = [["Abia",7.597,5.666],["Adamawa",12.28,9.401],["Akwa Ibom",7.821,4.885],["Anambra",6.974,6.121],["Bauchi",9.771,10.368],["Bayelsa",6.044,4.726],["Benue",9.228,7.258],["Borno",13.265,11.998],["Cross River",8.39,5.56],["Delta",5.688,5.457],["Lagos",3.334,6.522],["Nasarawa",8.052,8.507],["Niger",5.542,9.848],["Ogun",3.124,7.018],["Ondo",4.894,6.915],["Ebonyi",8.043,6.273],["Edo",6.196,6.771],["Osun",4.501,7.551],["Oyo",3.541,8.201],["Plateau",9.65,8.961],["Ekiti",5.241,7.726],["Rivers",6.828,4.935],["Sokoto",5.274,13.176],["Taraba",10.575,8.03],["Yobe",11.508,12.532],["Zamfara",6.394,12.198],["Enugu",7.422,6.486],["FCT",7.113,8.794],["Gombe",11.098,10.747],["Imo",7.067,5.533],["Jigawa",9.624,12.341],["Kaduna",7.782,10.552],["Kano",8.626,11.683],["Katsina",7.522,12.63],["Kebbi",4.093,12.117],["Kogi",7.084,7.444],["Kwara",4.816,8.612]];
+let stLblMarkers = null;
+function stateLabels(on) {
+  if (!mapReady) return;
+  if (on && !stLblMarkers) stLblMarkers = STATE_LABELS.map(([n, x, y]) => { const el = document.createElement('div'); el.className = 'st-lbl'; el.textContent = n; return new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([x, y]); });
+  if (stLblMarkers) stLblMarkers.forEach(m => on ? m.addTo(map) : m.remove());
 }
 function focusState() {
   if (!mapReady) return;
+  stateLabels(!stateFeat);
   const name = stateFeat ? stateFeat.properties.adm1_en : '';
   const clip = stateFeat ? clipWKT(stateFeat.geometry) : null;
-  LAYERS.filter(l => l.kind === 'wms').forEach(l => map.getSource(l.id).setTiles([WMS(l.ws, l.layer) + (clip ? '&clip=' + encodeURIComponent(clip) : '')]));
+  LAYERS.filter(l => l.kind === 'wms').forEach(l => map.getSource(l.id).setTiles([WMSL(l) + (clip ? '&clip=' + encodeURIComponent(clip) : '')]));
   ['hv', 'gaspipe'].forEach(id => map.getSource(id + '-r').setTiles([WMS('geonode', LBYID[id].layer) + (clip ? '&clip=' + encodeURIComponent(clip) : '')]));
-  syncLines();
+  syncLines(); mvRetag(); ['hv', 'gaspipe'].forEach(tagVec);
   const ptLayers = LAYERS.filter(l => l.kind === 'vec' && l.geom === 'pt').map(l => l.id);
   if (!stateFeat) {
     map.getSource('mask').setData(EMPTY()); map.setFilter('state-edge', ['==', ['get', 'adm1_en'], '']); map.setFilter('mg', null);
@@ -1284,9 +1366,10 @@ function openDet(o) {
 }
 function showTab(i) { if (!DET) return; DET.cur = i; $$('#dTabs .tab').forEach(b => b.setAttribute('aria-selected', +b.dataset.t === i)); const body = $('#dBody'); body.innerHTML = DET.tabs[i].render(); body.scrollTop = 0; DET.tabs[i].after && DET.tabs[i].after(body); }
 function closeDet() { clearFoot(); if (mapReady && map.getSource('adm')) drawBoundary(S.bnd || null); det.classList.remove('open'); $('#mapWrap').classList.remove('det-open'); DET = null; if (!mapReady) return; map.setFilter('clusters-sel', ['==', ['get', 'cluster_all_id'], -1]); map.getSource('pin').setData(EMPTY()); S.sel = null; S.openSite = null; if (S.area) clearArea(); writeHash(); }
-$('#dClose').onclick = closeDet;
+const backToState = () => { if (!mapReady || !stateFeat || !stateFeat._bb) return; const b = stateFeat._bb; map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 30, duration: 800 }); };
+$('#dClose').onclick = () => { closeDet(); backToState(); };
 $('#dTabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) showTab(+b.dataset.t); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#sres').hidden) $('#sres').hidden = true; else if (S.measure) setMeasure(false); else if (S.drawMode) { setDraw(false); drawPlan(DR.line || [], true); } else if (S.areaMode) setAreaMode(false); else closeDet(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#sres').hidden) $('#sres').hidden = true; else if (S.measure) setMeasure(false); else if (S.drawMode) { setDraw(false); drawPlan(DR.line || [], true); } else if (S.areaMode) setAreaMode(false); else if (DET) { closeDet(); backToState(); } } });
 
 const kv = (rows, cls = '') => `<dl class="kv ${cls}">${rows.filter(Boolean).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd${v == null || v === '' ? ' class="muted"' : ''}>${v == null || v === '' ? 'Not recorded' : esc(v)}</dd></div>`).join('')}</dl>`;
 const tiles = arr => `<div class="tiles">${arr.map(([v, l, c]) => `<div><b${c ? ` style="color:${c}"` : ''}>${v}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
@@ -1295,7 +1378,17 @@ const JUNK = /^(fid|fid_\d+|ogc_fid|objectid(_\d)?|oid_\d?|folderpath|symbolid|a
 const rawTab = (p, src) => () => `${kv(Object.entries(p).filter(([k, v]) => !JUNK.test(k) && v !== null && v !== '').map(([k, v]) => [k, typeof v === 'number' ? (Number.isInteger(v) ? v : +v.toFixed(5)) : v]), 'raw')}<p class="src">Source layer: <b>${esc(src)}</b> on the Atlas data portal. Empty fields are hidden.</p>`;
 const gmaps = pt => `<a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&query=${pt[1].toFixed(5)},${pt[0].toFixed(5)}" target="_blank" rel="noopener">Directions</a>`;
 const printBtn = '<button class="btn btn-primary btn-sm" type="button" data-act="print">Print brief</button>';
-$('#dFoot').addEventListener('click', e => { const a = e.target.closest('[data-act]'); if (!a) return; if (a.dataset.act === 'print') window.print(); if (a.dataset.act === 'copy') { const t = a.dataset.v; navigator.clipboard?.writeText(t).then(() => toast('Copied ' + t), () => toast(t)); } if (a.dataset.act === 'zoom') map.flyTo({ center: JSON.parse(a.dataset.v), zoom: 13 }); });
+const zoomBtn = (pt, z) => `<button class="btn btn-outline btn-sm" type="button" data-act="zoom" data-z="${z || 14}" data-v="[${pt}]">Zoom to location</button>` + (stateFeat ? '<button class="btn btn-outline btn-sm" type="button" data-act="state">Back to state view</button>' : '');
+const csvBtn = '<button class="btn btn-outline btn-sm" type="button" data-act="csv">Export CSV</button>';
+const csvRec = (p, extra) => Object.assign({}, extra, Object.fromEntries(Object.entries(p).filter(([k, v]) => !JUNK.test(k) && v != null && v !== '' && typeof v !== 'object')));
+function exportDetCsv() {
+  const r = DET && DET.csv; if (!r) return;
+  const cell = (v, k) => { v = v == null ? '' : typeof v === 'number' && !Number.isInteger(v) ? String(+v.toFixed(/^(latitude|longitude)$/.test(k) ? 6 : Math.abs(v) < 1 ? 4 : 3)) : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const ks = Object.keys(r), txt = ks.map(k => cell(k)).join(',') + '\n' + ks.map(k => cell(r[k], k)).join(',') + '\n';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + txt], { type: 'text/csv' }));
+  a.download = (DET.csvName || DET.title || 'record').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '.csv'; document.body.appendChild(a); a.click(); a.remove(); toast('CSV downloaded');
+}
+$('#dFoot').addEventListener('click', e => { const a = e.target.closest('[data-act]'); if (!a) return; if (a.dataset.act === 'print') window.print(); if (a.dataset.act === 'copy') { const t = a.dataset.v; navigator.clipboard?.writeText(t).then(() => toast('Copied ' + t), () => toast(t)); } if (a.dataset.act === 'zoom') fly(JSON.parse(a.dataset.v), +a.dataset.z || 14); if (a.dataset.act === 'state') backToState(); if (a.dataset.act === 'csv') exportDetCsv(); });
 const fly = (c, z) => map.flyTo({ center: c, zoom: z ?? Math.max(map.getZoom(), 11), offset: innerWidth > 900 ? [-(det.offsetWidth / 2), 0] : [0, -innerHeight * .2] });
 
 /* ---------- nearby (any point) ---------- */
@@ -1315,7 +1408,7 @@ function nearbyTab(pt, skip = {}) {
       if (pp) out.push(nearItem('pp', LBYID[pp[2]].sw, pp[1].properties.name || 'Power plant', LBYID[pp[2]].name.replace(/s$/, '').replace('plants', 'plant'), km(pp[0]), `data-go="${pp[2]}" data-i="${D.vec[pp[2]].features.indexOf(pp[1])}"`));
       const el = () => $('#nb'); if (!el()) return; el().innerHTML = out.join('') + '<div id="nbHv"></div><div id="nbMk"></div><div id="nbTown"></div><div id="nbDc"></div>';
       const set = (id, h) => { const x = $('#' + id); if (x) x.outerHTML = h; };
-      ensureVec('hv').then(hv => { if (!hv) return; let m = Infinity, best = null; for (const f of hv.features) { const d = lineDist(pt, f.geometry); if (d < m) { m = d; best = f; } } set('nbHv', best ? nearItem('hv', best.properties.volt === '330 kV' ? '#6D28D9' : '#1E4E79', `${best.properties.volt || 'HV'} line`, best.properties.name || '', km(m)) : ''); });
+      ensureVec('hv').then(hv => { if (!hv) return; let m = Infinity, best = null; for (const f of hv.features) { const d = lineDist(pt, f.geometry); if (d < m) { m = d; best = f; } } set('nbHv', best ? nearItem('hv', best.properties.volt === '330 kV' ? '#6D28D9' : '#475569', `${best.properties.volt || 'HV'} line`, best.properties.name || '', km(m)) : ''); });
       const bb = boxAround(pt, 15);
       getJSON(WFS('se4allWS', 'grid3_market_edited', `&propertyName=geom,market_nam,market_typ,market_fre&bbox=${bb.join(',')},EPSG:4326`)).then(j => { const ms = j.features.filter(f => f.geometry).map(f => [dKm(pt, f.geometry.coordinates), f]).sort((a, b) => a[0] - b[0]); const w10 = ms.filter(m => m[0] <= 10).length; set('nbMk', ms.length ? nearItem('mk', '#7C3AED', ms[0][1].properties.market_nam || 'Market', `${nice(ms[0][1].properties.market_typ) || 'Market'}${ms[0][1].properties.market_fre ? ', ' + ms[0][1].properties.market_fre.toLowerCase() : ''} · ${w10} within 10 km`, km(ms[0][0])) : nearItem('mk', '#7C3AED', 'No market within 15 km', '', '')); }).catch(() => set('nbMk', ''));
       getJSON(WFS('geonode', 'towns_villages', `&propertyName=geom,name,state&bbox=${boxAround(pt, 20).join(',')},EPSG:4326`)).then(j => { const t = j.features.filter(f => f.geometry).map(f => [dKm(pt, f.geometry.coordinates), f]).sort((a, b) => a[0] - b[0]); set('nbTown', t.length ? nearItem('town', '#334155', t[0][1].properties.name, `Nearest named place${t[1] ? ' · then ' + t[1][1].properties.name + ' (' + km(t[1][0]) + ')' : ''}`, km(t[0][0])) : ''); }).catch(() => set('nbTown', ''));
@@ -1349,21 +1442,24 @@ function clearArea() { S.area = null; map.getSource('area').setData(EMPTY()); }
 async function areaHTML(pt, r) {
   const bb = boxAround(pt, r);
   let cl = [];
-  try { const j = await getJSON(WFS('se4allWS', 'cluster_all_simple_new', `&maxFeatures=40000&propertyName=geom,cluster_all_id,number_of_buildings,grid_dist_km,area_km2&cql_filter=${encodeURIComponent(`number_of_buildings>=20 AND BBOX(geom,${bb.join(',')},'EPSG:4326')`)}`)); cl = j.features.filter(f => dKm(pt, f.geometry.coordinates) <= r); } catch (e) { return '<p class="empty">Settlements could not be loaded for this area.</p>'; }
-  cl.forEach(f => { const p = f.properties; p._d = p.grid_dist_km; p._ap = approach(p); });
+  const local = stateFeat && D.clusters.length && [[bb[0], bb[1]], [bb[2], bb[1]], [bb[0], bb[3]], [bb[2], bb[3]]].every(c => inState(c));
+  const mkP = local ? null : getJSON(WFS('se4allWS', 'grid3_market_edited', `&propertyName=geom&bbox=${bb.join(',')},EPSG:4326`)).catch(() => null);
+  if (local) cl = D.clusters.filter(f => dKm(pt, f.geometry.coordinates) <= r);
+  else try { const j = await getJSON(WFS('se4allWS', 'cluster_all_simple_new', `&maxFeatures=40000&propertyName=geom,cluster_all_id,number_of_buildings,grid_dist_km,area_km2&cql_filter=${encodeURIComponent(`number_of_buildings>=20 AND BBOX(geom,${bb.join(',')},'EPSG:4326')`)}`)); cl = j.features.filter(f => dKm(pt, f.geometry.coordinates) <= r); } catch (e) { return '<p class="empty">Settlements could not be loaded for this area.</p>'; }
+  if (!local) cl.forEach(f => { const p = f.properties; p._d = p.grid_dist_km; p._ap = approach(p); });
   D.areaCl = cl;
   const by = { off: [0, 0], inter: [0, 0], shs: [0, 0] }; let tb = 0; cl.forEach(f => { const p = f.properties; by[p._ap][0]++; by[p._ap][1] += p.number_of_buildings; tb += p.number_of_buildings; });
   const within = fc => (fc?.features || []).filter(f => f.geometry && dKm(pt, f.geometry.coordinates) <= r);
   const subs = within(D.subs), mgs = within(D.mg), svs = within(D.survey), plants = ['thermal', 'hydro', 'wind'].flatMap(id => within(D.vec[id]));
-  let mk = 0; try { const j = await getJSON(WFS('se4allWS', 'grid3_market_edited', `&propertyName=geom&bbox=${bb.join(',')},EPSG:4326`)); mk = j.features.filter(f => f.geometry && dKm(pt, f.geometry.coordinates) <= r).length; } catch (e) { }
+  const mkj = local ? D.markets : await mkP; const mk = (mkj?.features || []).filter(f => f.geometry && dKm(pt, f.geometry.coordinates) <= r).length;
   const top = [...cl].sort((a, b) => b.properties.number_of_buildings - a.properties.number_of_buildings).slice(0, 6);
   const v330 = subs.filter(f => f.properties.voltage >= 300).length;
   return `${tiles([[fmt(cl.length), 'settlements of 20+ buildings'], [fmt(tb), 'buildings'], [fmt(by.off[0]), 'off-grid mini-grid sites', 'var(--off)'], [fmt(subs.length), `substations${v330 ? ` (${v330} at 330 kV)` : ''}`], [fmt(mgs.length), 'mini-grids'], [fmt(mk), 'markets']])}
-    <div><div class="sec-t">Buildings by indicative approach</div><div class="meter">${['off', 'inter', 'shs'].map(k => `<div><span>${AP[k]}</span><i style="--w:${tb ? by[k][1] / tb * 100 : 0}%;--c:var(--${k})"></i><b>${tb ? Math.round(by[k][1] / tb * 100) : 0}%</b></div>`).join('')}</div></div>
+    <div><div class="sec-t">Buildings by project category</div><div class="meter">${['off', 'inter', 'shs'].map(k => `<div><span>${AP[k]}</span><i style="--w:${tb ? by[k][1] / tb * 100 : 0}%;--c:var(--${k})"></i><b>${tb ? Math.round(by[k][1] / tb * 100) : 0}%</b></div>`).join('')}</div></div>
     ${top.length ? `<div><div class="sec-t">Largest settlements in the area</div><div class="near">${top.map(f => { const p = f.properties; return nearItem('set', `var(--${p._ap})`, `${fmt(p.number_of_buildings)} buildings`, `${AP[p._ap]} · ${p._d == null ? 'no mapped grid' : km(p._d) + ' to grid'}`, km(dKm(pt, f.geometry.coordinates)), `data-cl="${p.cluster_all_id}"`); }).join('')}</div></div>` : ''}
     ${svs.length ? `<div><div class="sec-t">Surveyed communities (${svs.length})</div><div class="tags">${svs.slice(0, 12).map(f => `<button type="button" class="tag on" style="border:0;cursor:pointer" data-go="survey" data-id="${f.properties.cluster_offgrid_id}">${esc(f.properties.community_name)}</button>`).join('')}</div></div>` : ''}
     ${plants.length ? `<div><div class="sec-t">Power plants</div><div class="tags">${plants.map(f => `<span class="tag">${esc(f.properties.name)}</span>`).join('')}</div></div>` : ''}
-    <p class="src">Circle of ${r} km around ${pt[1].toFixed(4)}, ${pt[0].toFixed(4)}. Settlements counted from building footprint clusters of 20+ buildings; approach uses the current thresholds (${S.near} km, ${S.size} buildings).</p>`;
+    <p class="src">Circle of ${r} km around ${pt[1].toFixed(4)}, ${pt[0].toFixed(4)}. Settlements counted from building footprint clusters of 20+ buildings; project category uses ${S.near} km and ${S.size} buildings.</p>`;
 }
 
 /* ---------- settlement ---------- */
@@ -1374,25 +1470,25 @@ function settlementDet(f, fromArea) {
   if (map.getLayer('clusters-sel')) map.setFilter('clusters-sel', ['==', ['get', 'cluster_all_id'], p.cluster_all_id]);
   $$('#tbl tbody tr').forEach(tr => tr.classList.toggle('sel', tr.dataset.id === String(p.cluster_all_id)));
   const a = p._ap, enriched = p._sub !== undefined;
-  const why = a === 'shs' ? `${fmt(p.number_of_buildings)} buildings is under the ${S.size}-building mini-grid threshold, so individual solar systems are the indicative fit.`
+  const why = a === 'shs' ? `${fmt(p.number_of_buildings)} buildings is under the ${S.size}-building mini-grid threshold, so individual solar systems are the fit.`
     : a === 'inter' ? `${fmt(p.number_of_buildings)} buildings, ${km(p._d)} from the mapped MV grid: near enough for a mini-grid that connects to the grid.`
-      : `${fmt(p.number_of_buildings)} buildings, ${p._d == null ? 'with no mapped grid nearby' : km(p._d) + ' from the mapped MV grid'}: a stand-alone mini-grid is the indicative fit.`;
+      : `${fmt(p.number_of_buildings)} buildings, ${p._d == null ? 'with no mapped grid nearby' : km(p._d) + ' from the mapped MV grid'}: a stand-alone mini-grid is the fit.`;
   const parts = enriched ? scoreParts(p) : null, sc = enriched ? score(p) : null;
   showFoot(p);
   const ns = nearestPt(D.survey, pt), nearSurvey = ns && ns[0] < 1.5 ? ns[1].properties : null;
   const overview = () => `
-    <div class="verdict ${a}"><small>Indicative approach</small><b>${AP[a]}</b><p>${why}</p></div>
+    <div class="verdict ${a}"><small>Project category</small><b>${AP[a]}</b><p>${why}</p></div>
     ${tiles([[fmt(p.number_of_buildings), 'buildings'], [p.area_km2 != null ? (p.area_km2 < 1 ? p.area_km2.toFixed(2) : p.area_km2.toFixed(1)) : '–', 'km² area'], [p._dens ? fmt(p._dens) : p.area_km2 ? fmt(p.number_of_buildings / p.area_km2) : '–', 'buildings per km²'], [p._d == null ? '–' : km(p._d), 'to mapped MV grid'], [enriched ? km(p._sub) : '…', 'to nearest substation'], [enriched ? (p._mkt === Infinity ? '15 km+' : km(p._mkt)) : '…', 'to nearest market']])}
     ${potentialHTML(p.number_of_buildings, a, nearSurvey)}
-    ${enriched ? `<div><div class="sec-t">Readiness score</div><div class="score"><div class="ring" style="--v:${sc}"><b>${sc}</b></div><p>Scheme: <b>${esc(S.wName)}</b>. Ranking for mini-grid candidates in ${esc(S.state)}. ${sc >= 70 ? 'Among the stronger candidates.' : sc >= 45 ? 'A mid-ranked candidate.' : 'Lower priority on these criteria.'}</p></div>
+    ${enriched ? `<div><div class="sec-t">Site potential score</div><div class="score"><div class="ring" style="--v:${sc}"><b>${sc}</b></div><p>Scheme: <b>${esc(S.wName)}</b>. Ranking for mini-grid candidates in ${esc(S.state)}. ${sc >= 70 ? 'Among the stronger candidates.' : sc >= 45 ? 'A mid-ranked candidate.' : 'Lower priority on these criteria.'}</p></div>
       <div class="meter" style="margin-top:12px">${FACTORS.map(([k, label]) => { const m = wNorm()[k]; return m ? `<div><span>${label}</span><i style="--w:${parts[k] / m * 100}%"></i><b>${Math.round(parts[k])}/${Math.round(m)}</b></div>` : ''; }).join('')}</div></div>` : ''}
     <div><div class="sec-t">Services counted in the settlement</div>${p._og ? `<div class="tags">${[['Schools', p._sch], ['Health facilities', p._hc], ['Markets', p._mk], ['Places of worship', p._rel]].map(([k, v]) => `<span class="tag ${v ? 'on' : ''}">${k}: ${v}</span>`).join('')}</div>` : `<p class="src">Service counts are recorded for off-grid settlements only${enriched ? '; this one is not in that layer' : ''}.</p>`}</div>
-    <p class="src">Settlement cluster ${p.cluster_all_id} from building footprints. Indicative screening using ${S.near} km and ${S.size} buildings; not a feasibility study.</p>`;
-  const link = a === 'inter' ? `${APPS}minigrid-interconnected?buildings_max=2000&buildings_min=100&grid_dist_max=5&grid_dist_min=0&state=${(S.state || '').toLowerCase()}` : a === 'off' ? `${APPS}minigrid-offgrid?buildings_max=2000&buildings_min=100&grid_dist_max=40&grid_dist_min=5&state=${(S.state || '').toLowerCase()}` : `${APPS}shs?market_dist=10&grid_dist_max=40&grid_dist_min=0&state=${(S.state || '').toLowerCase()}`;
+    <p class="src">Settlement cluster ${p.cluster_all_id} from building footprints. Project category uses ${S.near} km and ${S.size} buildings; a first screening, not a feasibility study.</p>`;
   openDet({ kind: 'Settlement', color: `var(--${a})`, title: `${fmt(p.number_of_buildings)}-building settlement`, sub: `${S.state ? S.state + ' · ' : ''}cluster #${p.cluster_all_id} · ${pt[1].toFixed(4)}, ${pt[0].toFixed(4)}`, pt,
     item: { key: 'c' + p.cluster_all_id, type: 'Settlement', name: `${fmt(p.number_of_buildings)}-building settlement`, state: S.state, pt, b: p.number_of_buildings, d: p._d, ap: a, s: sc, sub: p._sub, mkt: p._mkt, hc: p._hc, sch: p._sch },
     tabs: [{ label: 'Overview', render: overview }, nearbyTab(pt), areaTab(pt, 10), { label: 'Data', render: rawTab({ ...p, buildings_per_km2: p._dens && Math.round(p._dens), nearest_substation_km: p._sub, nearest_market_km: p._mkt === Infinity ? null : p._mkt, nearest_minigrid_km: p._mg, offgrid_cluster_id: p._ogid, offgrid_schools: p._sch, offgrid_health_facilities: p._hc, offgrid_markets: p._mk, offgrid_percent_large_buildings: p._large }, 'cluster_all_simple_new (+ cluster_offgrid_simple)') }],
-    foot: `${printBtn}<a class="btn btn-outline btn-sm" href="${link}" target="_blank" rel="noopener">Open in webmap</a>${gmaps(pt)}<button class="btn btn-ghost btn-sm" type="button" data-act="copy" data-v="${pt[1].toFixed(5)}, ${pt[0].toFixed(5)}">Copy coordinates</button>` });
+    csvName: 'settlement-' + p.cluster_all_id, csv: csvRec({ ...p, cluster_all_id: null, number_of_buildings: null, grid_dist_km: null, nearest_substation_km: p._sub, nearest_market_km: p._mkt === Infinity ? null : p._mkt, nearest_minigrid_km: p._mg, offgrid_cluster_id: p._ogid, schools: p._sch, health_facilities: p._hc, markets: p._mk, places_of_worship: p._rel }, { cluster_id: p.cluster_all_id, state: S.state || '', latitude: +pt[1].toFixed(6), longitude: +pt[0].toFixed(6), buildings: p.number_of_buildings, distance_to_mv_grid_km: p._d, project_category: AP[a], site_potential_score: sc, scoring_scheme: sc == null ? '' : S.wName }),
+    foot: `${printBtn}${zoomBtn(pt, 15)}${csvBtn}${gmaps(pt)}<button class="btn btn-ghost btn-sm" type="button" data-act="copy" data-v="${pt[1].toFixed(5)}, ${pt[0].toFixed(5)}">Copy coordinates</button>` });
 }
 
 /* ---------- surveyed community ---------- */
@@ -1412,7 +1508,7 @@ function surveyDet(f) {
   const access = [['Motorbike', p.accessibility_motorbike], ['Saloon car', p.accessibility_saloon_car], ['4x4', p.accessibility_4x4_car], ['Truck', p.accessibility_truck], ['Public transport', p.accessibility_public_transport]];
   const g = p._g, gb = genPct(p.businesses_with_genset_percentage), gh = genPct(p.households_with_genset_percentage);
   const vClass = g === 'ok' ? 'inter' : g === 'never' ? 'bad' : g === 'nc' ? 'warn' : 'off';
-  const vTitle = { ok: 'Connected, grid working', never: 'Grid built, never worked', nc: 'Grid nearby, not connected', no: 'No grid connection' }[g];
+  const vTitle = { ok: 'Operational grid', never: 'Grid not yet operational', nc: 'Grid nearby, ready to connect', no: 'Open for new supply' }[g];
   const allCrops = Object.keys(p).filter(k => /^crop_cultivated_(?!primary|secondary|third|fourth|other)/.test(k) && p[k] === true).map(k => nice(k.replace('crop_cultivated_', '')));
   const overview = () => `
     <div class="verdict ${vClass}"><small>Power today</small><b>${vTitle}</b><p>${[p.grid_voltage ? 'Voltage ' + p.grid_voltage.replace(/_and_/, ' and ').toUpperCase() : '', p.grid_year_built ? 'built ' + p.grid_year_built : '', p.mini_grid_presence ? 'mini-grid ' + (nice(p.mini_grid_status) || 'present').toLowerCase() : ''].filter(Boolean).join(' · ') || 'As recorded by the field team on the survey date.'}</p></div>
@@ -1438,12 +1534,13 @@ function surveyDet(f) {
   openDet({ kind: 'Field survey', color: '#fff', ring: '#065F46', title: p.community_name || 'Surveyed community', sub: [p.lga_name, p.state_name].filter(Boolean).join(', ') + (p.survey_date ? ' · surveyed ' + p.survey_date.slice(0, 10) : ''), pt,
     item: { key: 's' + p.cluster_offgrid_id, type: 'Surveyed community', name: p.community_name, state: p.state_name, pt, b: p.building_count, d: p.grid_dist_km, grid: vTitle, genB: p.businesses_with_genset_percentage, diesel: p.diesel_price_ngn_per_litre, mills: p.count_productive_use_grinding_mills, hc: p.count_health_facilities },
     tabs: [{ label: 'Overview', render: overview }, { label: 'Economy', render: economy }, { label: 'Services', render: services }, nearbyTab(pt, { sv: 1 }), { label: 'Data', render: rawTab(p, 'cluster_offgrid_survey') }],
-    foot: `${printBtn}<button class="btn btn-outline btn-sm" type="button" data-act="zoom" data-v="[${pt}]">Zoom to</button>${gmaps(pt)}` });
+    csvName: 'survey-' + (p.community_name || p.cluster_offgrid_id), csv: csvRec({ ...p, community_name: null, lga_name: null, state_name: null }, { community: p.community_name, lga: p.lga_name, state: p.state_name, latitude: +pt[1].toFixed(6), longitude: +pt[0].toFixed(6), power_today: vTitle }),
+    foot: `${printBtn}${zoomBtn(pt, 15)}${csvBtn}${gmaps(pt)}` });
 }
 
 /* ---------- other features ---------- */
 function featureDet(layer, f) {
-  const p = f.properties, g = f.geometry, pt = g.type === 'Point' ? g.coordinates : null, L = LBYID[layer] || {};
+  const p = f.properties, g = f.geometry, pt = g.type === 'Point' ? g.coordinates : null, L = LBYID[layer] || (layer === 'mv-v' ? LBYID.mv : {});
   let kind = L.name || layer, title = p.name || p.sub_name || p.community || 'Feature', sub = '', over = '', color = L.ring ? '#fff' : L.sw, ring = L.ring, extraTabs = [];
   if (layer === 'mg') {
     kind = 'Mini-grid'; color = p._ok ? '#043D2E' : '#9F2A2A'; ring = '#A3D376'; title = `${p.community || 'Mini-grid'} mini-grid`; sub = [p.lga_name && p.lga_name + ' LGA', p.status].filter(Boolean).join(' · ');
@@ -1461,18 +1558,20 @@ function featureDet(layer, f) {
     kind = L.name.replace(/s(,|$)/, '$1'); sub = { thermal: 'Thermal generation, existing', hydro: 'Hydro generation, existing', wind: 'Wind generation, existing', thermalf: 'Thermal generation, planned' }[layer];
     over = `<div class="verdict night" style="background:${layer === 'hydro' ? '#0369A1' : layer === 'wind' ? '#0F766E' : '#92400E'}"><small>${esc(sub)}</small><b>${esc(p.name || 'Power plant')}</b><p>Grid-connected generation from the power sector layers.</p></div>`;
   } else if (layer === 'gasinf') { kind = 'Gas infrastructure'; sub = [p.type, p.status].filter(Boolean).join(' · '); over = kv([['Type', p.type], ['Status', p.status], ['Company', p.company], ['Location', p.location], ['Design capacity', p.design_cap], ['Operating', p.operating], ['Commissioned', p.date_of_co]]); }
-  else if (layer === 'hv') { kind = 'HV transmission line'; color = p.volt === '330 kV' ? '#6D28D9' : '#1E4E79'; sub = p.volt; over = `${tiles([[esc(p.volt || '–'), 'voltage'], [p.km ? km(p.km) : '–', 'length']])}${kv([['Line', p.name], ['Note', p.note]])}`; }
+  else if (layer === 'hv') { kind = 'HV transmission line'; color = p.volt === '330 kV' ? '#6D28D9' : '#475569'; sub = p.volt; over = `${tiles([[esc(p.volt || '–'), 'voltage'], [p.km ? km(p.km) : '–', 'length']])}${kv([['Line', p.name], ['Note', p.note]])}`; }
   else if (layer === 'gaspipe') { kind = 'Gas pipeline'; sub = [p.diameter, (p.status || '').replace(/_/g, ' ')].filter(Boolean).join(' · '); over = `${tiles([[esc(p.diameter || '–'), 'diameter'], [p.shape_leng ? km(p.shape_leng / 1000) : '–', 'length']])}${kv([['Pipeline', p.name], ['Status', (p.status || '').replace(/_/g, ' ')]])}`; }
   else if (layer === 'gasfield') { kind = 'Oil and gas field'; sub = p.field_tpye; over = `${tiles([[p.shape_area ? fmt(p.shape_area / 1e6) : '–', 'km²']])}${kv([['Field', p.name], ['Type', p.field_tpye]])}`; }
+  else if (layer === 'mv-v') { const nn = x => x != null && x !== '' && x !== 'null' ? x : null, v = nn(p.voltage_kv) || nn(p.voltage); kind = 'MV line, field-mapped'; title = nn(p.pline_name) || 'MV distribution line'; sub = [v ? (/kv/i.test(v) ? v : v + ' kV') : null, nn(p.pline_type), nn(p.pline_cond)].filter(Boolean).join(' · '); over = `${kv([['Line', nn(p.pline_name)], ['Type', nn(p.pline_type)], ['Condition', nn(p.pline_cond)], ['Voltage', v], ['Feeds from', nn(p.substation)], ['Source', nn(p.source_dis)]].filter(([, x]) => x))}<p class="src">Medium-voltage line from the field-mapped distribution layer. Location shown is where you clicked on the line.</p>`; }
   else if (layer === 'disco') { kind = 'Distribution company'; title = p.disco_full; sub = p.disco_name + ' franchise area'; over = `<p class="src">Franchise area boundary from the power sector layers. Switch on the MV grid layers to see this company's network.</p>`; }
   const tabs = [{ label: 'Overview', render: () => over, after: extraTabs.after }];
   if (pt) { tabs.push(nearbyTab(pt, { mg: layer === 'mg', sub: layer === 'subs' })); tabs.push(areaTab(pt, layer.startsWith('subs') ? 25 : 10)); }
   tabs.push({ label: 'Data', render: rawTab(p, L.layer || (layer === 'mg' ? 'minigrids' : layer)) });
   const key = layer + ':' + (p.fid ?? p.objectid ?? p.community ?? title);
-  if (pt) S.openSite = 'f' + layer + '|' + (layer === 'mg' ? D.mg.features.indexOf(f) : D.vec[layer]?.features.indexOf(f)); writeHash();
+  if (pt && (layer === 'mg' || D.vec[layer])) S.openSite = 'f' + layer + '|' + (layer === 'mg' ? D.mg.features.indexOf(f) : D.vec[layer]?.features.indexOf(f)); writeHash();
   openDet({ kind, color, ring, title, sub, pt, tabs,
     item: pt ? { key, type: kind, name: title, state: (polyAt(D.states, pt) || { properties: {} }).properties.adm1_en, pt, kw: p.power_kw, volt: p.volt || p.voltage } : null,
-    foot: `${printBtn}${pt ? `<button class="btn btn-outline btn-sm" type="button" data-act="zoom" data-v="[${pt}]">Zoom to</button>${gmaps(pt)}` : ''}` });
+    csvName: kind + '-' + title, csv: csvRec(p, Object.assign({ type: kind, name: title, detail: sub }, pt ? { latitude: +pt[1].toFixed(6), longitude: +pt[0].toFixed(6) } : {})),
+    foot: `${printBtn}${pt ? zoomBtn(pt, 13) : ''}${csvBtn}${pt ? gmaps(pt) : ''}` });
 }
 function areaDet(pt, place) {
   S.area = { pt, r: place ? 5 : (S.area?.r || 10) };
@@ -1499,7 +1598,7 @@ function shortlistDet() {
   const body = () => !shortlist.length ? '<p class="empty">Nothing saved yet. Open any settlement, survey record, mini-grid or substation and press the bookmark button to add it here.</p>' : `
     ${sites.length ? `<div><div class="sec-t">Compare settlements <small style="font-weight:500;color:var(--ink-3)">best value in green</small></div><div class="cmp"><table>
       <thead><tr><th></th>${sites.map((s, i) => `<th>Site ${i + 1}</th>`).join('')}</tr></thead><tbody>
-      ${row('State', 'state', v => esc(v || '–'))}${row('Approach', 'ap', v => `<span class="tbl"><span class="d" style="background:var(--${v})"></span></span>${esc(AP[v] ? AP[v].replace(' mini-grid', '') : '–')}`)}
+      ${row('State', 'state', v => esc(v || '–'))}${row('Category', 'ap', v => `<span class="tbl"><span class="d" style="background:var(--${v})"></span></span>${esc(AP[v] ? AP[v].replace(' mini-grid', '') : '–')}`)}
       ${row('Buildings', 'b', v => fmt(v), 1)}${row('To grid', 'd', v => v == null ? '–' : km(v), 1)}${row('To substation', 'sub', v => km(v), -1)}${row('To market', 'mkt', v => v === Infinity ? '15 km+' : km(v), -1)}
       ${row('Health facilities', 'hc', v => v ?? '–', 1)}${row('Schools', 'sch', v => v ?? '–', 1)}${row('Score', 's', v => v ?? '–', 1)}
       <tr><td></td>${sites.map(s => `<td><button class="btn btn-ghost btn-sm" type="button" data-open="${s.key}">Open</button> <button class="btn btn-ghost btn-sm" type="button" data-rm="${s.key}" aria-label="Remove">×</button></td>`).join('')}</tr>
@@ -1621,9 +1720,9 @@ async function boundaryDet(r) {
     const el = $('#bo'); if (!el) return;
     el.innerHTML = `<div class="verdict night"><small>${esc(r.kind)} · ${esc(r.path || '')}</small><b>${tb ? Math.round(near / tb * 100) : 0}% of buildings within ${S.near} km of the MV grid</b><p>${fmt(s.cl.length)} settlements of 20+ buildings, ${fmt(tb)} buildings in all.</p></div>
       ${tiles([[fmt(by.off[0]), 'off-grid mini-grid sites', 'var(--off)'], [fmt(by.inter[0]), 'interconnected sites', 'var(--inter)'], [fmt(by.shs[0]), 'solar home system areas', 'var(--amber-ink)'], [fmt(s.sv.length), 'communities surveyed'], [fmt(s.mg.length), 'mini-grids'], [fmt(s.subs.length), 'substations']])}
-      <div><div class="sec-t">Buildings by indicative approach</div><div class="meter">${['off', 'inter', 'shs'].map(k => `<div><span>${AP[k]}</span><i style="--w:${tb ? by[k][1] / tb * 100 : 0}%;--c:var(--${k})"></i><b>${tb ? Math.round(by[k][1] / tb * 100) : 0}%</b></div>`).join('')}</div></div>
+      <div><div class="sec-t">Buildings by project category</div><div class="meter">${['off', 'inter', 'shs'].map(k => `<div><span>${AP[k]}</span><i style="--w:${tb ? by[k][1] / tb * 100 : 0}%;--c:var(--${k})"></i><b>${tb ? Math.round(by[k][1] / tb * 100) : 0}%</b></div>`).join('')}</div></div>
       ${kv([['Markets inside', fmt(s.mk)], ['State', st ? st.properties.adm1_en : null], ['Boundary source', 'OpenStreetMap']])}
-      <p class="src">Settlements counted from building-footprint clusters inside the ${r.kind === 'LGA' ? 'LGA' : esc(r.kind.toLowerCase())} boundary. Approach uses ${S.near} km and ${S.size} buildings.</p>`;
+      <p class="src">Settlements counted from building-footprint clusters inside the ${r.kind === 'LGA' ? 'LGA' : esc(r.kind.toLowerCase())} boundary. Project category uses ${S.near} km and ${S.size} buildings.</p>`;
   };
   const settlements = () => '<div id="bs"><div class="skel"></div></div>';
   const afterSettlements = async () => {
@@ -1633,7 +1732,7 @@ async function boundaryDet(r) {
     el.innerHTML = top.length ? `<div class="near">${top.map(f => { const p = f.properties; return nearItem('set', `var(--${p._ap})`, `${fmt(p.number_of_buildings)} buildings`, `${AP[p._ap]} · ${p._d == null ? 'no mapped grid' : km(p._d) + ' to grid'}`, '', `data-cl="${p.cluster_all_id}"`); }).join('')}</div>` : '<p class="empty">No settlements of 20+ buildings inside this boundary.</p>';
   };
   const surveyed = () => '<div id="bv"><div class="skel"></div></div>';
-  const afterSurveyed = async () => { const s = await load().catch(() => null); const el = $('#bv'); if (!el || !s) return; el.innerHTML = s.sv.length || s.mg.length ? `<div class="near">${s.sv.map(f => nearItem('sv', '#065F46', f.properties.community_name, `Surveyed ${(f.properties.survey_date || '').slice(0, 4)} · ${({ no: 'no grid', ok: 'grid working', never: 'grid never worked', nc: 'grid not connected' })[f.properties._g]}`, '', `data-go="survey" data-id="${f.properties.cluster_offgrid_id}"`)).join('')}${s.mg.map(f => nearItem('mg', '#043D2E', f.properties.community + ' mini-grid', `${f.properties.power_kw || '?'} kW · ${f.properties.condition || ''}`, '', `data-go="mg" data-i="${D.mg.features.indexOf(f)}"`)).join('')}</div>` : '<p class="empty">No surveyed communities or mini-grids recorded inside this boundary.</p>'; };
+  const afterSurveyed = async () => { const s = await load().catch(() => null); const el = $('#bv'); if (!el || !s) return; el.innerHTML = s.sv.length || s.mg.length ? `<div class="near">${s.sv.map(f => nearItem('sv', '#065F46', f.properties.community_name, `Surveyed ${(f.properties.survey_date || '').slice(0, 4)} · ${({ no: 'open for new supply', ok: 'operational grid', never: 'grid not yet operational', nc: 'grid nearby, ready to connect' })[f.properties._g]}`, '', `data-go="survey" data-id="${f.properties.cluster_offgrid_id}"`)).join('')}${s.mg.map(f => nearItem('mg', '#043D2E', f.properties.community + ' mini-grid', `${f.properties.power_kw || '?'} kW · ${f.properties.condition || ''}`, '', `data-go="mg" data-i="${D.mg.features.indexOf(f)}"`)).join('')}</div>` : '<p class="empty">No surveyed communities or mini-grids recorded inside this boundary.</p>'; };
   S.openSite = 'b' + r.id; writeHash();
   openDet({ kind: r.kind, color: 'transparent', ring: '#0F172A', title: r.kind === 'LGA' ? `${r.name} LGA` : r.kind === 'Ward' ? `${r.name} ward` : r.name, sub: r.path, pt: null,
     tabs: [{ label: 'Overview', render: overview, after: afterOverview }, { label: 'Largest settlements', render: settlements, after: afterSettlements }, { label: 'Field data', render: surveyed, after: afterSurveyed }],
@@ -1709,6 +1808,134 @@ function runAsk(q) {
 }
 $('#askForm').addEventListener('submit', e => { e.preventDefault(); runAsk($('#ask').value); });
 $('#eg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('#ask').value = b.textContent; runAsk(b.textContent); } });
+
+/* ---------- Ask the map: suggestions as you type ---------- */
+const ASK = { el: $('#ask'), box: $('#askSug'), items: [], i: -1, recentKey: 'ea.askRecent' };
+const askRecent = () => { let r = []; try { r = JSON.parse(localStorage.getItem(ASK.recentKey) || '[]'); } catch (e) { } const seen = new Set(); return r.map(q => askTidy(String(q))).filter(q => q.length >= 4 && !seen.has(q.toLowerCase()) && seen.add(q.toLowerCase())); };
+const askTidy = q => { q = q.replace(/\s+/g, ' ').trim().replace(/\b(in|of|with|near)( \1\b)+/gi, '$1'); return q ? q[0].toUpperCase() + q.slice(1) : q; };
+const askRemember = q => { q = askTidy(q); if (q.length < 4) return; try { localStorage.setItem(ASK.recentKey, JSON.stringify([q, ...askRecent().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 5))); } catch (e) { } };
+const askForget = q => { try { localStorage.setItem(ASK.recentKey, JSON.stringify(q == null ? [] : askRecent().filter(x => x !== q))); } catch (e) { } };
+const ASK_EX = [
+  'Off-grid sites over 500 buildings in Kano with a health facility',
+  'Off-grid sites more than 10 km from the grid in Sokoto with no mini-grid nearby',
+  'Settlements within 2 km of the grid in Niger near a substation',
+  'Off-grid sites with a school and a score above 70 in Bauchi',
+  'Solar home system areas near a market in Benue',
+  'Off-grid sites in Kumbotso LGA'
+];
+const ASK_IC = {
+  recent: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>',
+  ex: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>'
+};
+let ASK_LGA = null;
+const askLgas = () => { if (ASK_LGA) return ASK_LGA; const m = new Map(); ((D.survey && D.survey.features) || []).forEach(f => { const n = (f.properties.lga_name || '').trim(); if (n && !m.has(n.toLowerCase())) m.set(n.toLowerCase(), { n, st: f.properties.state_name }); }); return (ASK_LGA = [...m.values()]); };
+// what the question already says, as short labels
+function askRead(o) {
+  const r = [], SV = { hc: 'health facility', sch: 'school', mk: 'market' };
+  if (o.state) r.push(o.state); if (o.bndq) r.push(o.bndq.replace(/\b\w/g, c => c.toUpperCase()) + ' ' + (o.bndk === 'Ward' ? 'ward' : 'LGA')); if (o.aps) r.push(AP[o.aps[0]]);
+  if (o.bmin) r.push(fmt(o.bmin) + '+ buildings'); if (o.bmax) r.push('under ' + fmt(o.bmax) + ' buildings'); if (o.dmin) r.push('over ' + o.dmin + ' km from grid'); if (o.dmax) r.push('within ' + o.dmax + ' km of grid');
+  (o.svc || []).forEach(k => r.push('has a ' + SV[k])); if (o.subMax) r.push('substation within ' + o.subMax + ' km'); if (o.mktMax) r.push('market within ' + o.mktMax + ' km'); if (o.mgMin) r.push('no mini-grid nearby'); if (o.scoreMin) r.push('score ' + o.scoreMin + '+');
+  return r;
+}
+// the phrases the reader understands; f = the part of the question it fills
+function askPhrases(num) {
+  const n = (d, lo, hi) => num != null && num >= lo && num <= hi ? num : d, P = [];
+  P.push({ f: 'aps', t: 'off-grid sites', k: 'Type' }, { f: 'aps', t: 'solar home system areas', k: 'Type' }, { f: 'aps', t: 'interconnected mini-grid sites', k: 'Type' });
+  P.push({ f: 'bmin', t: `over ${fmt(n(500, 20, 100000))} buildings`, k: 'Size' }, { f: 'bmax', t: `under ${fmt(n(2000, 20, 100000))} buildings`, k: 'Size' });
+  P.push({ f: 'dmin', t: `more than ${n(5, 1, 40)} km from the grid`, k: 'Grid' }, { f: 'dmax', t: `within ${n(2, 1, 40)} km of the grid`, k: 'Grid' });
+  P.push({ f: 'svc:hc', t: 'with a health facility', k: 'Service' }, { f: 'svc:sch', t: 'with a school', k: 'Service' }, { f: 'svc:mk', t: 'with a market', k: 'Service' });
+  P.push({ f: 'subMax', t: 'near a substation', k: 'Grid' }, { f: 'subMax', t: `with a substation within ${n(10, 1, 100)} km`, k: 'Grid' }, { f: 'mktMax', t: 'near a market', k: 'Access' });
+  P.push({ f: 'mgMin', t: 'with no mini-grid nearby', k: 'Supply' }, { f: 'scoreMin', t: `with a score above ${n(70, 1, 100)}`, k: 'Score' });
+  (D.states ? D.states.features.map(f => f.properties.adm1_en) : []).sort().forEach(st => P.push({ f: 'state', t: 'in ' + st, k: 'State', name: st }));
+  askLgas().forEach(l => P.push({ f: 'bndq', t: `in ${l.n} LGA`, k: 'LGA', name: l.n, sub: l.st }));
+  return P;
+}
+const has = (o, f) => f.startsWith('svc:') ? (o.svc || []).includes(f.slice(4)) : f === 'bmin' || f === 'bmax' ? (o.bmin || o.bmax) : f === 'dmin' || f === 'dmax' ? (o.dmin || o.dmax) : !!o[f];
+function askSuggest() {
+  if (!D.states) return;
+  const v = ASK.el.value, low = v.toLowerCase(), out = [];
+  if (!v.trim()) {
+    askRecent().slice(0, 5).forEach(q => out.push({ k: 'Recent', run: q, html: esc(q) }));
+    ASK_EX.filter(q => !askRecent().some(r => r.toLowerCase() === q.toLowerCase())).forEach(q => out.push({ k: 'Example', run: q, html: esc(q) }));
+    return askRender(out, null);
+  }
+  const endsSpace = /\s$/.test(v), words = v.trimEnd().split(/\s+/);
+  const numM = v.match(/(\d[\d,]*)\s*$/), num = numM ? +numM[1].replace(/,/g, '') : null;
+  const seen = new Set(), add = x => { const key = x.html.replace(/<[^>]+>/g, '').toLowerCase(); if (!seen.has(key)) { seen.add(key); out.push(x); } };
+  // 1. complete the words being typed
+  if (!endsSpace) {
+    const P = askPhrases(num);
+    for (let w = Math.min(4, words.length); w >= 1 && out.length < 6; w--) {
+      const frag = words.slice(-w).join(' '), fl = frag.toLowerCase(), base = words.slice(0, -w).join(' ');
+      if (fl.replace(/[^a-z0-9]/g, '').length < 2) continue;
+      const before = parse(base);
+      for (const p of P) {
+        if (out.length >= 6) break;
+        if (has(before, p.f)) continue;
+        const tl = p.t.toLowerCase(); let ok = tl.startsWith(fl) && tl !== fl;
+        // a single word can also match the start of any word in the phrase ("heal" -> "with a health facility", "kan" -> "in Kano")
+        if (!ok && w === 1 && fl.length >= 3) ok = tl.split(/\s+/).some(x => x.startsWith(fl)) && !/^(in|of|a|the|with|from|near|km)$/.test(fl);
+        if (!ok) continue;
+        let ins = p.t; if ((p.k === 'State' || p.k === 'LGA') && /\b(in|of)$/i.test(base)) ins = ins.replace(/^in /, '');
+        const i = p.t.toLowerCase().indexOf(fl);
+        const html = i >= 0 ? esc(p.t.slice(0, i)) + '<b>' + esc(p.t.slice(i, i + fl.length)) + '</b>' + esc(p.t.slice(i + fl.length)) : esc(p.t);
+        add({ k: p.k, val: (base ? base + ' ' : '') + ins + ' ', html: html + (p.sub ? ` <s>· ${esc(p.sub)}</s>` : '') });
+      }
+    }
+  }
+  // 2. offer what the question does not say yet
+  const o = parse(v), miss = [];
+  if (!o.state && !o.bndq) miss.push({ f: 'state', t: 'in ' + (S.state || 'Kano'), k: 'State' });
+  if (!o.aps) miss.push({ f: 'aps', t: 'off-grid sites', k: 'Type' });
+  if (!o.bmin && !o.bmax) miss.push({ f: 'bmin', t: 'over 500 buildings', k: 'Size' });
+  if (!o.dmin && !o.dmax) miss.push({ f: 'dmin', t: 'more than 5 km from the grid', k: 'Grid' });
+  if (!(o.svc || []).includes('hc')) miss.push({ f: 'svc:hc', t: 'with a health facility', k: 'Service' });
+  if (!o.mgMin) miss.push({ f: 'mgMin', t: 'with no mini-grid nearby', k: 'Supply' });
+  if (!o.subMax) miss.push({ f: 'subMax', t: 'near a substation', k: 'Grid' });
+  const room = endsSpace || !out.length ? Math.max(2, 8 - out.length) : 0;   // mid-word: complete first, add later
+  const endsIn = /\b(in|of)\s*$/i.test(v);
+  miss.slice(0, room).forEach(p => { const t = endsIn && p.k === 'State' ? p.t.replace(/^in /, '') : p.t; add({ k: p.k, add: true, val: v.trimEnd() + ' ' + t + ' ', html: '<s>+</s> ' + esc(t) }); });
+  // 3. earlier questions that contain what is typed
+  if (v.trim().length >= 3) { const w = low.trim(); askRecent().concat(ASK_EX).filter(q => q.toLowerCase().includes(w) && q.toLowerCase() !== w).slice(0, 3).forEach(q => { const i = q.toLowerCase().indexOf(w); add({ k: askRecent().includes(q) ? 'Recent' : 'Example', run: q, html: esc(q.slice(0, i)) + '<b>' + esc(q.slice(i, i + w.length)) + '</b>' + esc(q.slice(i + w.length)) }); }); }
+  askRender(out, o);
+}
+function askRender(list, o) {
+  ASK.items = list; ASK.i = -1;
+  if (!list.length) return askClose();
+  const groups = [['Complete', x => !x.add && !x.run], ['Add to your question', x => x.add], ['Recent questions', x => x.k === 'Recent', 1], ['Try an example', x => x.k === 'Example']];
+  let h = '', n = 0;
+  groups.forEach(([g, fn, isRecent]) => { const xs = list.filter(fn); if (!xs.length) return;
+    h += `<div class="sg-h"><span>${g}</span>${isRecent ? '<button type="button" class="sg-clear" data-forget="*">Clear</button>' : ''}</div>`;
+    xs.forEach(x => { const idx = list.indexOf(x);
+      h += x.run
+        ? `<button type="button" role="option" class="sg-q" data-si="${idx}"><span class="ic">${x.k === 'Recent' ? ASK_IC.recent : ASK_IC.ex}</span><span class="t">${x.html}</span>${x.k === 'Recent' ? `<span class="rm" role="button" aria-label="Remove from recent questions" title="Remove" data-forget="${esc(x.run)}">×</span>` : ''}</button>`
+        : `<button type="button" role="option" data-si="${idx}"><span class="t">${x.html}</span><span class="k${x.add ? ' add' : ''}">${esc(x.k)}</span></button>`; n++; }); });
+  const r = o ? askRead(o) : [];
+  if (r.length) h += `<div class="sg-read">Reading as: ${r.map(x => `<i>${esc(x)}</i>`).join('')}</div>`;
+  h += '<div class="sg-keys">↑ ↓ to choose · Tab or Enter to use · Esc to close</div>';
+  ASK.box.innerHTML = h; ASK.box.hidden = false; ASK.el.setAttribute('aria-expanded', 'true');
+}
+function askClose() { ASK.box.hidden = true; ASK.el.setAttribute('aria-expanded', 'false'); ASK.i = -1; }
+function askUse(x) {
+  if (!x) return;
+  if (x.run) { ASK.el.value = x.run; askClose(); askRemember(x.run); runAsk(x.run); return; }
+  ASK.el.value = x.val; ASK.el.focus(); ASK.el.setSelectionRange(x.val.length, x.val.length); askSuggest();
+}
+ASK.el.addEventListener('input', askSuggest);
+ASK.el.addEventListener('focus', askSuggest);
+ASK.el.addEventListener('keydown', e => {
+  if (ASK.box.hidden) { if (e.key === 'ArrowDown') { askSuggest(); e.preventDefault(); } return; }
+  const btns = [...ASK.box.querySelectorAll('button[data-si]')];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!btns.length) return; ASK.i = (ASK.i + (e.key === 'ArrowDown' ? 1 : -1) + btns.length) % btns.length; btns.forEach((b, j) => b.classList.toggle('act', j === ASK.i)); btns[ASK.i].scrollIntoView({ block: 'nearest' }); }
+  else if (e.key === 'Tab' && btns.length && ASK.el.value.trim()) { e.preventDefault(); askUse(ASK.items[+btns[Math.max(0, ASK.i)].dataset.si]); }
+  else if (e.key === 'Enter' && ASK.i >= 0) { e.preventDefault(); askUse(ASK.items[+btns[ASK.i].dataset.si]); }
+  else if (e.key === 'Escape') { askClose(); }
+});
+ASK.box.addEventListener('mousedown', e => e.preventDefault());   // keep focus in the input
+ASK.box.addEventListener('click', e => { const f = e.target.closest('[data-forget]'); if (f) { e.stopPropagation(); askForget(f.dataset.forget === '*' ? null : f.dataset.forget); askSuggest(); return; } const b = e.target.closest('button[data-si]'); if (b) askUse(ASK.items[+b.dataset.si]); });
+document.addEventListener('click', e => { if (!e.target.closest('#askForm')) askClose(); });
+$('#askForm').addEventListener('submit', () => { askClose(); askRemember(ASK.el.value); });
+$('#eg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) askRemember(b.textContent); });
 $('#chips').addEventListener('click', e => {
   const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k;
   if (k === 'bnd') clearBoundary(); else if (k === 'state') selectState(''); else if (k.startsWith('svc:')) S.f.svc = S.f.svc.filter(s => s !== k.slice(4)); else S.f[k] = structuredClone(DEF[k]);
@@ -1731,28 +1958,26 @@ const syncers = [
 ];
 function single(id, get, key, label, cb) { const el = $('#' + id), o = () => typeof get === 'function' ? get() : get; const set = () => $('#' + id + 'V').textContent = label(o()[key]); el.addEventListener('input', () => { o()[key] = +el.value; set(); cb(); }); el.addEventListener('change', writeHash); syncers.push(() => { el.value = o()[key]; set(); }); }
 single('near', S, 'near', v => v + ' km', recompute); single('size', S, 'size', v => v + ' buildings', recompute);
-single('dens', () => S.f, 'dens', v => v ? fmt(v) + ' per km²' : 'Any', recompute);
-single('subMax', () => S.f, 'subMax', v => v >= ANY_SUB ? 'Any distance' : v + ' km', recompute);
-single('mktMax', () => S.f, 'mktMax', v => v >= ANY_MKT ? 'Any distance' : v + ' km', recompute);
-single('mgMin', () => S.f, 'mgMin', v => v ? v + ' km' : 'Off', recompute);
-single('scoreMin', () => S.f, 'scoreMin', v => v ? v + ' / 100' : 'Any', recompute);
+single('dens', () => S.f, 'dens', v => v ? fmt(v) + ' per km²' : 'No minimum', recompute);
+single('subMax', () => S.f, 'subMax', v => v >= ANY_SUB ? 'No limit' : 'Up to ' + v + ' km', recompute);
+single('mktMax', () => S.f, 'mktMax', v => v >= ANY_MKT ? 'No limit' : 'Up to ' + v + ' km', recompute);
+single('mgMin', () => S.f, 'mgMin', v => v ? 'At least ' + v + ' km' : 'No minimum', recompute);
+single('scoreMin', () => S.f, 'scoreMin', v => v ? v + ' / 100' : 'No minimum', recompute);
 single('svGenB', SV, 'genB', v => GEN[v], svRecompute); single('svGenH', SV, 'genH', v => GEN[v], svRecompute);
-single('svMill', SV, 'mill', v => v || 'Any', svRecompute); single('svPress', SV, 'press', v => v || 'Any', svRecompute);
-single('svBiz', SV, 'biz', v => v || 'Any', svRecompute); single('svDiesel', SV, 'diesel', v => v ? '₦' + fmt(v) : 'Any', svRecompute);
+single('svMill', SV, 'mill', v => v || 'No minimum', svRecompute); single('svPress', SV, 'press', v => v || 'No minimum', svRecompute);
+single('svBiz', SV, 'biz', v => v || 'No minimum', svRecompute); single('svDiesel', SV, 'diesel', v => v ? '₦' + fmt(v) : 'No minimum', svRecompute);
 function syncUI() {
   // re-bind range objects (S.f may have been replaced)
   syncers.forEach(s => s());
   $$('.ap').forEach(b => b.setAttribute('aria-pressed', S.f.aps.includes(b.dataset.ap)));
   $$('#svc input').forEach(i => i.checked = S.f.svc.includes(i.value));
-  $('#disco').value = S.f.disco;
   syncClear();
 }
 $$('.ap').forEach(b => b.addEventListener('click', () => { const k = b.dataset.ap; S.f.aps = S.f.aps.includes(k) ? S.f.aps.filter(x => x !== k) : [...S.f.aps, k]; b.setAttribute('aria-pressed', S.f.aps.includes(k)); recompute(); writeHash(); }));
 $('#svc').addEventListener('change', () => { S.f.svc = $$('#svc input:checked').map(i => i.value); recompute(); writeHash(); });
-$('#disco').addEventListener('change', async e => { S.f.disco = e.target.value; if (S.f.disco && stateFeat) { const d = busy('Matching settlements to DisCo areas'); await discoTag(); d(); } if (S.f.disco) setLayer('disco', true); recompute(); writeHash(); syncClear(); });
 $('#state').addEventListener('change', e => selectState(e.target.value));
-function syncClear() { [['state', $('#state').value], ['disco', $('#disco').value]].forEach(([k, v]) => { const w = $('#' + k + 'X'); w.classList.toggle('has', !!v); w.querySelector('.x-clear').hidden = !v; }); }
-$$('.x-clear').forEach(b => b.addEventListener('click', () => { if (b.dataset.clear === 'state') selectState(''); else { $('#disco').value = ''; S.f.disco = ''; recompute(); writeHash(); syncClear(); } }));
+function syncClear() { [['state', $('#state').value]].forEach(([k, v]) => { const w = $('#' + k + 'X'); w.classList.toggle('has', !!v); w.querySelector('.x-clear').hidden = !v; }); }
+$$('.x-clear').forEach(b => b.addEventListener('click', () => { if (b.dataset.clear === 'state') selectState(''); }));
 $('#metric').addEventListener('change', e => { S.metric = e.target.value; national(); });
 $('#rank').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) selectState(b.dataset.st); });
 $('#reset').onclick = () => { S.f = structuredClone(DEF); S.near = 5; S.size = 100; $('#chips').innerHTML = ''; syncUI(); recompute(); writeHash(); };
@@ -1788,7 +2013,8 @@ async function setLayer(id, on) {
   map.setLayoutProperty(id, 'visibility', v);
   if (id === 'disco') map.setLayoutProperty('disco-line', 'visibility', v);
   if (id === 'gasfield') map.setLayoutProperty('gasfield-line', 'visibility', v);
-  if (id === 'hv' || id === 'gaspipe') syncLines();
+  if (id === 'hv' || id === 'gaspipe') { syncLines(); if (on) tagVec(id); }
+  if (id === 'mv') { map.setLayoutProperty('mv-v', 'visibility', v); if (on) mvVecSync(); }
   if (id === 'clusters') { map.setLayoutProperty('clusters-sel', 'visibility', v); if (S.heat) map.setLayoutProperty('heat', 'visibility', v); }
   const cb = document.querySelector(`#layerList input[data-l="${id}"]`); if (cb) cb.checked = on;
   $('#ctLayers').textContent = LAYERS.filter(x => isOn(x.id)).length; legend(); writeHash();
@@ -1816,7 +2042,7 @@ function legend() {
     else if (S.colorBy === 'dist') rows.push('<div class="ramp" style="background:linear-gradient(90deg,#1E4E79,#5FA77F,#E8A317,#9F2A2A)"></div><div class="rl"><span>0 km</span><span>5</span><span>15</span><span>40 km to grid</span></div>');
     else rows.push('<div class="ramp" style="background:linear-gradient(90deg,#E2E8F0,#CFE9B8,#5FA77F,#043D2E)"></div><div class="rl"><span>0</span><span>Readiness score</span><span>100</span></div>');
   } else if (!stateFeat) rows.push(`<h5>${esc($('#metric').selectedOptions[0].text)}</h5><div class="ramp" style="background:linear-gradient(90deg,#F4F7F5,#CFE9B8,#5FA77F,#065F46)"></div><div class="rl"><span>Fewer</span><span>More</span></div>`);
-  if (isOn('survey')) rows.push(S.svColor === 'round' ? '<h5>Surveyed communities</h5><div><i style="background:#0EA5E9;box-shadow:inset 0 0 0 2px #065F46"></i>Surveyed 2019–2022</div><div><i style="background:#DB2777;box-shadow:inset 0 0 0 2px #065F46"></i>Surveyed 2026</div>' : '<h5>Surveyed communities</h5><div><i style="background:#fff;box-shadow:inset 0 0 0 2.5px #065F46"></i>No grid</div><div><i style="background:#1E4E79;box-shadow:inset 0 0 0 2px #065F46"></i>Grid working</div><div><i style="background:#9F2A2A;box-shadow:inset 0 0 0 2px #065F46"></i>Grid never worked</div>');
+  if (isOn('survey')) rows.push(S.svColor === 'round' ? '<h5>Surveyed communities</h5><div><i style="background:#0EA5E9;box-shadow:inset 0 0 0 2px #065F46"></i>Surveyed 2019–2022</div><div><i style="background:#DB2777;box-shadow:inset 0 0 0 2px #065F46"></i>Surveyed 2026</div>' : '<h5>Surveyed settlements</h5><div><i style="background:#fff;box-shadow:inset 0 0 0 2.5px #065F46"></i>Open for new supply</div><div><i style="background:#1E4E79;box-shadow:inset 0 0 0 2px #065F46"></i>Operational grid</div><div><i style="background:#9F2A2A;box-shadow:inset 0 0 0 2px #065F46"></i>Grid not yet operational</div><div><i style="background:#E8A317;box-shadow:inset 0 0 0 2px #065F46"></i>Grid nearby, ready to connect</div>');
   const pts = LAYERS.filter(l => !l.core && isOn(l.id) && l.id !== 'clusters' && l.id !== 'survey');
   if (isOn('mg') || pts.length) rows.push('<h5>Infrastructure</h5>');
   if (isOn('mg')) rows.push(S.mgColor === 'status' ? `<div>${iconImg('i-mg')}Mini-grid, operating</div><div>${iconImg('i-mg-no')}Mini-grid, not operating</div><div>${iconImg('i-mg-uc')}Mini-grid, under construction</div>` : `<div>${iconImg('i-mg')}Mini-grid, operating</div><div>${iconImg('i-mg-no')}Mini-grid, not operating</div>`);
@@ -1909,10 +2135,10 @@ async function scenario(line) {
     </tbody></table><p class="note">"Newly in reach" means the settlement is further than that distance from the mapped MV grid today. Clinic and school counts come from the off-grid settlement layer only.</p></div>
     ${tiles([[km(len), 'line length'], [subA ? km(subA[0]) : '–', 'start to nearest substation'], [subB ? km(subB[0]) : '–', 'end to nearest substation']])}
     ${cost ? `<div><div class="sec-t">Cost check (your figure: ${money(cost)} per km)</div>${kv([['Line cost', money(cost * len)], ['Per building newly within 1 km', B[0].newB ? money(cost * len / B[0].newB) : '–'], ['Per building newly within 3 km', B[1].newB ? money(cost * len / B[1].newB) : '–']])}</div>` : '<p class="src">Add a cost per km in the Plan tab to see the line cost per newly reached building.</p>'}
-    ${sv.length ? `<div><div class="sec-t">Surveyed communities within 5 km (${sv.length})</div><div class="near">${sv.slice(0, 8).map(([d, f]) => nearItem('sv', '#065F46', f.properties.community_name, `${({ no: 'No grid', ok: 'Grid working', never: 'Grid never worked', nc: 'Grid not connected' })[f.properties._g]} · business generators ${f.properties.businesses_with_genset_percentage || '–'}`, km(d), `data-go="survey" data-id="${f.properties.cluster_offgrid_id}"`)).join('')}</div></div>` : ''}
+    ${sv.length ? `<div><div class="sec-t">Surveyed communities within 5 km (${sv.length})</div><div class="near">${sv.slice(0, 8).map(([d, f]) => nearItem('sv', '#065F46', f.properties.community_name, `${({ no: 'Open for new supply', ok: 'Operational grid', never: 'Grid not yet operational', nc: 'Grid nearby, ready to connect' })[f.properties._g]} · business generators ${f.properties.businesses_with_genset_percentage || '–'}`, km(d), `data-go="survey" data-id="${f.properties.cluster_offgrid_id}"`)).join('')}</div></div>` : ''}
     ${mgs.length ? `<p class="src">${mgs.length} existing mini-grid${mgs.length > 1 ? 's are' : ' is'} within 5 km of the line and may need an interconnection plan.</p>` : ''}
     <div class="row-btns"><button class="btn btn-outline btn-sm" type="button" id="scCsv">Download reached settlements</button><button class="btn btn-ghost btn-sm" type="button" id="scLink">Copy link</button></div>
-    <p class="src">Straight-line distances to the drawn line. Indicative screening for planning discussions, not a design.</p>`;
+    <p class="src">Straight-line distances to the drawn line. A first screening for planning discussions, not a design.</p>`;
   const el = $('#sc'); if (!el) return; el.innerHTML = html;
   $('#scCsv').onclick = () => downloadCSV('atlas-grid-extension.csv', [['cluster_id', 'lat', 'lon', 'buildings', 'grid_dist_km_today', 'dist_to_new_line_km'], ...cl.filter(f => lineDist(f.geometry.coordinates, g) <= 5).map(f => { const p = f.properties, c = f.geometry.coordinates; return [p.cluster_all_id, c[1].toFixed(5), c[0].toFixed(5), p.number_of_buildings, p._d == null ? '' : (+p._d).toFixed(2), lineDist(c, g).toFixed(2)]; })]);
   $('#scLink').onclick = async () => { writeHash(); try { await navigator.clipboard.writeText(location.href); toast('Link copied'); } catch (e) { toast('Copy the address bar to share'); } };
@@ -1922,7 +2148,7 @@ async function scenario(line) {
 let schemes = store.get('atlas-schemes', []);
 function fillSchemes() {
   const sel = $('#scheme'); sel.innerHTML = '';
-  sel.add(new Option('Prototype default', 'Prototype default'));
+  sel.add(new Option('Default', 'Default'));
   schemes.forEach(s => sel.add(new Option(s.name, s.name)));
   if (![...sel.options].some(o => o.value === S.wName)) sel.add(new Option(S.wName + ' (from link)', S.wName));
   sel.value = S.wName;
@@ -1935,14 +2161,14 @@ function schemeDet() {
   const body = () => `
     <p class="src" style="font-size:13px;color:var(--ink-2)">Set how much each factor counts. Weights are scaled to a total of 100, and the map, table and briefs update as you move them.</p>
     <div style="display:grid;gap:10px" id="wBox">${FACTORS.map(([k, l]) => `<div><div class="wrow"><label for="w-${k}">${l}</label><b id="wv-${k}">${S.w[k]}</b><small id="wn-${k}"></small></div><input type="range" id="w-${k}" min="0" max="50" step="1" value="${S.w[k]}"></div>`).join('')}</div>
-    <div><label class="lbl" for="wName">Scheme name</label><input class="txt" id="wName" value="${esc(S.wName === 'Prototype default' ? '' : S.wName)}" placeholder="e.g. REA 2026 criteria"></div>
+    <div><label class="lbl" for="wName">Scheme name</label><input class="txt" id="wName" value="${esc(S.wName === 'Default' ? '' : S.wName)}" placeholder="e.g. REA 2026 criteria"></div>
     <div><div class="sec-t">Top sites in ${esc(S.state || 'the selected state')} under these weights</div><div class="near" id="wTop"></div></div>
     <p class="src">Schemes are saved in this browser and travel with shared links, so anyone opening the link sees the same ranking.</p>`;
-  openDet({ kind: 'Scoring scheme', title: S.wName, sub: 'Readiness score weights', tabs: [{ label: 'Weights', render: body, after: () => { paintW(); FACTORS.forEach(([k]) => $('#w-' + k).addEventListener('input', e => { S.w[k] = +e.target.value; WN = null; paintW(); recompute(); })); } }],
+  openDet({ kind: 'Scoring scheme', title: S.wName, sub: 'Site potential score weights', tabs: [{ label: 'Weights', render: body, after: () => { paintW(); FACTORS.forEach(([k]) => $('#w-' + k).addEventListener('input', e => { S.w[k] = +e.target.value; WN = null; paintW(); recompute(); })); } }],
     foot: `<button class="btn btn-primary btn-sm" type="button" id="wSave">Save scheme</button><button class="btn btn-outline btn-sm" type="button" id="wReset">Reset to default</button>${schemes.some(s => s.name === S.wName) ? '<button class="btn btn-ghost btn-sm" type="button" id="wDel">Delete</button>' : ''}` });
   $('#wSave').onclick = () => { const name = ($('#wName').value || '').trim(); if (!name) { toast('Give the scheme a name'); $('#wName').focus(); return; } schemes = schemes.filter(s => s.name !== name); schemes.push({ name, w: { ...S.w } }); store.set('atlas-schemes', schemes); applyWeights(S.w, name); $('#dTitle').textContent = name; toast(`Saved "${name}"`); };
-  $('#wReset').onclick = () => { applyWeights(W_DEFAULT, 'Prototype default'); schemeDet(); };
-  const del = $('#wDel'); if (del) del.onclick = () => { schemes = schemes.filter(s => s.name !== S.wName); store.set('atlas-schemes', schemes); applyWeights(W_DEFAULT, 'Prototype default'); closeDet(); toast('Scheme deleted'); };
+  $('#wReset').onclick = () => { applyWeights(W_DEFAULT, 'Default'); schemeDet(); };
+  const del = $('#wDel'); if (del) del.onclick = () => { schemes = schemes.filter(s => s.name !== S.wName); store.set('atlas-schemes', schemes); applyWeights(W_DEFAULT, 'Default'); closeDet(); toast('Scheme deleted'); };
 }
 function paintW() {
   const n = wNorm(); FACTORS.forEach(([k]) => { const a = $('#wv-' + k), b = $('#wn-' + k); if (a) a.textContent = S.w[k]; if (b) b.textContent = Math.round(n[k]) + '%'; });
@@ -2021,7 +2247,7 @@ function timeView() {
   const scope = S.state && both.includes(S.state) ? S.state : '';
   const pick = r => F.filter(f => round(f.properties) === r && (!scope || f.properties.state_name === scope));
   const a = roundStats(pick('old')), b = roundStats(pick('new'));
-  const rows = [['Communities', 'n'], ['No grid connection', 'noGrid'], ['Half or more of businesses run generators', 'gen'], ['Median diesel price, per litre', 'diesel'], ['Median petrol price, per litre', 'petrol'], ['Mobile money available', 'mm'], ['3G or better on any network', 'net'], ['Has a health facility', 'hc']];
+  const rows = [['Communities', 'n'], ['Open for new supply', 'noGrid'], ['Half or more of businesses run generators', 'gen'], ['Median diesel price, per litre', 'diesel'], ['Median petrol price, per litre', 'petrol'], ['Mobile money available', 'mm'], ['3G or better on any network', 'net'], ['Has a health facility', 'hc']];
   const mg = D.mg.features.map(f => f.properties), st = { op: mg.filter(p => p.status === 'Existing' && p._ok).length, no: mg.filter(p => p.status === 'Existing' && !p._ok).length, uc: mg.filter(p => p.status === 'Under Construction').length, un: mg.filter(p => !p.status).length };
   $('#timeBox').innerHTML = `
     <div class="sec-t">Survey rounds compared <select class="sel sm" id="tScope" aria-label="Area to compare"><option value="">Nigeria</option>${both.map(s => `<option ${s === scope ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div>
@@ -2092,7 +2318,7 @@ function potentialHTML(b, ap, sv) {
   const kLo = Math.round(cLo * w.lo / 1000 + mills * 3), kHi = Math.round(cHi * w.hi / 1000 + mills * 7);
   const shs = ap === 'shs';
   const r10 = v => v >= 100 ? Math.round(v / 10) * 10 : v;
-  return `<div><div class="sec-t">${shs ? 'Solar home system market' : 'Mini-grid potential'} <span class="pill warn">Indicative</span></div><div class="pot">
+  return `<div><div class="sec-t">${shs ? 'Solar home system market' : 'Mini-grid potential'}</div><div class="pot">
     <div class="row"><div><b>${fmt(r10(cLo))}–${fmt(r10(cHi))}</b><span>${shs ? 'likely customers' : 'likely connections'}</span></div><div><b>${shs ? fmt(Math.round(cLo * .05)) + '–' + fmt(Math.round(cHi * .1)) + ' kWp' : fmt(kLo) + '–' + fmt(kHi) + ' kW'}</b><span>${shs ? 'total panel capacity' : 'generation capacity'}</span></div></div>
     <details><summary>How this is worked out</summary><ul>
       <li>${fmt(b)} buildings × ${why}.</li>
@@ -2117,7 +2343,7 @@ async function stateReport() {
   const mg = D.mg.features.filter(f => f.properties._st === st).map(f => f.properties);
   const subs = D.subs.features.filter(f => inState(f.geometry.coordinates)).map(f => f.properties).sort((a, b) => (b.voltage || 0) - (a.voltage || 0));
   const nd = C.filter(p => p.grid_dist_km == null).length;
-  const G = { no: 'No grid', ok: 'Grid working', never: 'Grid never worked', nc: 'Grid, not connected' };
+  const G = { no: 'Open for new supply', ok: 'Operational grid', never: 'Grid not yet operational', nc: 'Grid nearby, ready to connect' };
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
   const tbl = (head, rows) => `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(st)}: electrification report</title>
@@ -2142,13 +2368,13 @@ footer{margin-top:22px;border-top:1px solid #E5E7EB;padding-top:10px;color:#6474
 <div class="bar-top"><button onclick="window.print()">Print or save as PDF</button></div>
 <div class="page">
 <header><img src="${document.querySelector('.brand .mark img').src}" alt=""><div class="t"><h1>${esc(st)} State</h1><p>Electrification snapshot · Nigeria Electrification Atlas · Rural Electrification Agency · ${date}</p></div></header>
-${img ? `<img class="map" src="${img}" alt="Map of ${esc(st)} with settlements coloured by indicative approach">` : ''}
+${img ? `<img class="map" src="${img}" alt="Map of ${esc(st)} with settlements coloured by project category">` : ''}
 <h2>Headline figures</h2>
 <div class="kpi">
 <div><b>${fmt(C.length)}</b><span>settlements of 20+ buildings</span></div><div><b>${fmt(tb)}</b><span>buildings in them</span></div><div><b>${pct(near, tb)}</b><span>of buildings within ${S.near} km of the MV grid</span></div><div><b>${fmt(by.off[0])}</b><span>off-grid mini-grid sites</span></div>
 <div><b>${fmt(by.inter[0])}</b><span>interconnected mini-grid sites</span></div><div><b>${fmt(by.shs[0])}</b><span>solar home system areas</span></div><div><b>${fmt(mg.length)}</b><span>mini-grids recorded (${mg.filter(p => p._ok).length} operating)</span></div><div><b>${fmt(subs.length)}</b><span>installed substations</span></div>
 </div>
-<h2>Buildings by indicative approach</h2>
+<h2>Buildings by project category</h2>
 <div class="split">${['off', 'inter', 'shs'].map(k => `<i style="width:${tb ? by[k][1] / tb * 100 : 0}%;background:${{ off: '#065F46', inter: '#1E4E79', shs: '#E8A317' }[k]}"></i>`).join('')}</div>
 <div class="leg">${['off', 'inter', 'shs'].map(k => `<span style="--c:${{ off: '#065F46', inter: '#1E4E79', shs: '#E8A317' }[k]}">${AP[k]}: ${pct(by[k][1], tb)} (${fmt(by[k][1])} buildings)</span>`).join('')}</div>
 <div class="cols"><div><h2>Distance to the mapped MV grid</h2>${tbl(['Distance', '<span class="r">Settlements</span>', '<span class="r">Buildings</span>'], bins.map(r => `<tr><td>${r[0]}</td><td class="r">${fmt(r[1])}</td><td class="r">${fmt(r[2])}</td></tr>`))}</div>
@@ -2159,7 +2385,7 @@ ${sv.length ? `<h2>Communities surveyed on site (${sv.length})</h2>${tbl(['Commu
 ${mg.length ? `<h2>Mini-grids recorded (${mg.length})</h2>${tbl(['Community', 'LGA', '<span class="r">kW</span>', 'System', '<span class="r">Connections</span>', 'Status', 'Developer'], mg.map(p => `<tr><td>${esc(p.community)}</td><td>${esc(p.lga_name || '')}</td><td class="r">${p.power_kw ?? '–'}</td><td>${esc(p.power_system || '')}</td><td class="r">${p.number_of_connections != null ? fmt(p.number_of_connections) : '–'}</td><td>${esc([p.status, p.condition].filter(Boolean).join(', '))}</td><td>${esc(p.owner || '')}</td></tr>`))}` : ''}
 ${subs.length ? `<h2>Installed substations (${subs.length})</h2>${tbl(['Substation', '<span class="r">Voltage</span>'], subs.map(p => `<tr><td>${esc(p.sub_name || '')}</td><td class="r">${esc(p.volt || (p.voltage ? p.voltage + ' kV' : '–'))}</td></tr>`))}` : ''}
 <h2>Method and notes</h2>
-<p>Settlements are clusters of building footprints with 20 or more buildings. The indicative approach uses ${S.near} km from the mapped MV grid and ${S.size} buildings as thresholds. Scores use the "${esc(S.wName)}" scheme (${FACTORS.map(([k, l]) => `${l.split(' (')[0].toLowerCase()} ${Math.round(wNorm()[k])}`).join(', ')}). Distances are straight-line. ${nd ? fmt(nd) + ' settlements have no recorded grid distance and are treated as far from the grid. ' : ''}This is a screening summary for planning, not a feasibility study.</p>
+<p>Settlements are clusters of building footprints with 20 or more buildings. The project category uses ${S.near} km from the mapped MV grid and ${S.size} buildings as thresholds. Scores use the "${esc(S.wName)}" scheme (${FACTORS.map(([k, l]) => `${l.split(' (')[0].toLowerCase()} ${Math.round(wNorm()[k])}`).join(', ')}). Distances are straight-line. ${nd ? fmt(nd) + ' settlements have no recorded grid distance and are treated as far from the grid. ' : ''}This is a screening summary for planning, not a feasibility study.</p>
 <footer>Data: Nigeria Electrification Atlas data portal (settlement clusters, field survey, mini-grids, substations, markets, MV grid). Basemap © OpenStreetMap contributors. Generated ${date}.</footer>
 </div></body></html>`;
   done();
@@ -2230,6 +2456,7 @@ function tipHTML(f) {
   if (id === 'mg') return `<b>${esc(p.community)} mini-grid</b><br>${p.power_kw ? esc(p.power_kw) + ' kW · ' : ''}${esc(p.condition || '')}`;
   if (id === 'subs' || id === 'subsf') return `<b>${esc(p.sub_name || p.name)}</b><br>Substation${id === 'subsf' ? ', planned' : ''}`;
   if (id === 'hv') return `<b>${esc(p.volt)} line</b><br>${esc(p.name || '')}`;
+  if (id === 'mv-v') return `<b>MV line, field-mapped</b>${p.pline_name && p.pline_name !== 'null' ? '<br>' + esc(p.pline_name) : ''}`;
   if (id === 'gaspipe') return `<b>${esc(p.name || 'Gas pipeline')}</b><br>Gas pipeline ${esc(p.diameter || '')}`;
   if (id === 'gasfield') return `<b>${esc(p.name)}</b><br>${esc(p.field_tpye || 'Oil and gas field')}`;
   if (id === 'gasinf') return `<b>${esc(p.name)}</b><br>${esc(p.type || '')}`;
@@ -2239,14 +2466,14 @@ function tipHTML(f) {
   if (id === 'states-fill') { const v = D.natCounts[S.metric]; return `<b>${esc(p.adm1_en)}</b>${!S.state && v ? `<br>${fmt(v[p.adm1_en])} · ${esc($('#metric').selectedOptions[0].text.toLowerCase())}` : ''}`; }
   return `<b>${esc(p.name || '')}</b><br>${esc(LBYID[id]?.name || '')}`;
 }
-let hov = null;
+let hov = null, hovPre = 0;
 map.on('mousemove', e => {
   if (!mapReady || S.areaMode || S.measure || S.drawMode) { tip.remove(); return; }
   const out = !inState([e.lngLat.lng, e.lngLat.lat]);
   const hits = map.queryRenderedFeatures(e.point, { layers: out ? ['states-fill'] : visible() });
   const h = hits.find(x => x.layer.id !== 'states-fill' && x.layer.id !== 'disco' && x.layer.id !== 'gasfield') || hits[0];
   const sid = hits.find(x => x.layer.id === 'states-fill')?.properties.adm1_en || null;
-  if (sid !== hov) { if (hov) map.setFeatureState({ source: 'states', id: hov }, { hover: false }); hov = sid; if (hov) map.setFeatureState({ source: 'states', id: hov }, { hover: true }); }
+  if (sid !== hov) { if (hov) map.setFeatureState({ source: 'states', id: hov }, { hover: false }); hov = sid; if (hov) map.setFeatureState({ source: 'states', id: hov }, { hover: true }); clearTimeout(hovPre); if (hov && hov !== S.state) { const n = hov; hovPre = setTimeout(() => prefetchState(n), 400); } }
   map.getCanvas().style.cursor = h && (h.layer.id !== 'states-fill' || h.properties.adm1_en !== S.state) ? 'pointer' : '';
   if (!h || (h.layer.id === 'states-fill' && h.properties.adm1_en === S.state)) { tip.remove(); return; }
   tip.setLngLat(e.lngLat).setHTML(tipHTML(h)).addTo(map);
@@ -2265,6 +2492,7 @@ map.on('click', e => {
   if (id === 'port-fill') { portfolioDet(p.i); return; }
   if (id === 'clusters') { const f = D.clusters.find(c => c.properties.cluster_all_id === p.cluster_all_id); if (f) settlementDet(f); return; }
   if (id === 'survey') { const f = D.survey.features.find(x => x.properties.cluster_offgrid_id === p.cluster_offgrid_id); if (f) surveyDet(f); return; }
+  if (id === 'mv-v') { featureDet('mv-v', { type: 'Feature', properties: p, geometry: { type: 'Point', coordinates: [e.lngLat.lng, e.lngLat.lat] } }); return; }
   const fc = id === 'mg' ? D.mg : D.vec[id]; if (!fc) return;
   let f;
   if (h.geometry.type === 'Point') f = fc.features.find(x => x.geometry && Math.abs(x.geometry.coordinates[0] - h.geometry.coordinates[0]) < 1e-6 && Math.abs(x.geometry.coordinates[1] - h.geometry.coordinates[1]) < 1e-6);
@@ -2287,7 +2515,7 @@ function writeHash() {
   if (S.openSite) h.set('open', S.openSite);
   if (S.bnd) h.set('bnd', S.bnd.id);
   if (S.line) h.set('line', S.line.map(c => c[0].toFixed(4) + ',' + c[1].toFixed(4)).join(';'));
-  if (S.wName !== 'Prototype default' || JSON.stringify(S.w) !== JSON.stringify(W_DEFAULT)) { h.set('w', FACTORS.map(([k]) => S.w[k]).join('.')); h.set('wn', S.wName); }
+  if (S.wName !== 'Default' || JSON.stringify(S.w) !== JSON.stringify(W_DEFAULT)) { h.set('w', FACTORS.map(([k]) => S.w[k]).join('.')); h.set('wn', S.wName); }
   history.replaceState(null, '', '#' + h.toString());
 }
 function readHash() {
@@ -2295,6 +2523,7 @@ function readHash() {
   if (h.get('state') && D.states.features.some(f => f.properties.adm1_en === h.get('state'))) S.state = h.get('state');
   if (h.has('near')) S.near = +h.get('near') || 5; if (h.has('size')) S.size = +h.get('size') || 100;
   try { if (h.has('f')) S.f = Object.assign(structuredClone(DEF), JSON.parse(h.get('f'))); } catch (e) { }
+  S.f.disco = '';   // the DisCo filter was removed
   if (h.get('color')) { S.colorBy = h.get('color'); $$('#colorBy button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === S.colorBy)); colorClusters(); }
   if (h.get('base')) { S.base = h.get('base'); $$('#base button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === S.base)); applyBase(); }
   if (h.get('heat')) { S.heat = true; $('#heat').checked = true; map.setLayoutProperty('heat', 'visibility', 'visible'); }

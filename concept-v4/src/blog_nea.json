@@ -1,0 +1,158 @@
+[
+ {
+  "n": "01",
+  "slug": "mapping-nigerias-settlements",
+  "cats": "mg shs",
+  "eyebrow": "NIGERIA ELECTRIFICATION ATLAS / ARTICLE 01",
+  "title": "Mapping Nigeria’s Settlements: A Stronger Evidence Base for Rural Electrification",
+  "lead": "Knowing where settlements are located, how large they are and how far they are from electricity infrastructure is essential to identifying communities that could benefit from electrification. Successive phases of the Nigerian Energy Support Programme (NESP) have expanded the spatial evidence available for planning, while improving the accuracy and practical relevance of the resulting datasets.",
+  "body": [
+   [
+    "chart",
+    "Historical launch figure versus current Atlas dataset; not a phase-end comparison."
+   ],
+   [
+    "h2",
+    "Building on the earlier work"
+   ],
+   [
+    "p",
+    "By November 2020, Nigeria SE4ALL reported satellite mapping of approximately 350,000 settlement clusters. Remote mapping of buildings and settlements established a spatial basis for estimating the concentration of potential electricity users and identifying areas for further investigation. The programme also supported collaborative mapping activities, contributing to the national geospatial evidence base."
+   ],
+   [
+    "p",
+    "The underlying approach combines satellite-derived settlement information with the location of mapped electricity networks. Building counts provide an indication of settlement size, while proximity to infrastructure helps differentiate potential electrification approaches. These are screening indicators rather than direct measurements of electricity access or demand."
+   ],
+   [
+    "h2",
+    "Expanding and strengthening the evidence base"
+   ],
+   [
+    "p",
+    "Under NESP III, existing grid and settlement datasets were revalidated against satellite imagery and other available sources. The work included reviewing completeness, checking inconsistent or outdated records and documenting data sources. A complementary exercise targeted 200 additional villages in Plateau, Kano, Niger, Ogun and Gombe for potential electrification. Candidate settlements were assessed using criteria such as minimum building counts (150 or 250) and distances from the mapped grid (3, 5 or 10 km). The resulting geospatial identification is distinct from the subsequent field-survey process."
+   ],
+   [
+    "p",
+    "The updated Atlas contains 454,267 settlement clusters comprising approximately 23.1 million buildings. All clusters are assessed against the expanded medium-voltage network. Updated grid-distance calculations moved 20,550 clusters from one side of the 5 km threshold to the other. This materially changes the pool of potential sites for different electrification options, without necessarily indicating a change in actual electricity supply."
+   ],
+   [
+    "h2",
+    "From mapping to electrification planning"
+   ],
+   [
+    "p",
+    "The strengthened datasets now support national and state-level analysis through the Nigeria Electrification Atlas. Users can screen locations by settlement size, building density, grid distance and proximity to markets, substations or recorded mini-grids. Candidate lists can be downloaded for more detailed spatial analysis and verification. The Atlas also provides indicative screening for standalone solar, off-grid and interconnected mini-grid opportunities."
+   ],
+   [
+    "p",
+    "With the platform under the Rural Electrification Agency (REA), these outputs offer public institutions and developers a shared basis for prioritising areas for investigation, planning surveys and identifying possible project portfolios. Detailed assessments of local demand, existing supply and technical feasibility remain necessary before investment or implementation."
+   ]
+  ],
+  "cta": "<a href=\"../../for/developers/index.html\">Explore the Site Finder and state profiles</a>",
+  "sources": "Sources: <a href=\"../../index.html\">Atlas homepage</a> | <a href=\"https://nairametrics.com/2020/11/10/fg-launches-cdms-to-monitor-power-networks-across-nigeria/\" target=\"_blank\" rel=\"noopener\">2020 launch figures</a> | <a href=\"https://deepaccrete.github.io/NESP-III-Village-Settlement-Identification-Map/\" target=\"_blank\" rel=\"noopener\">NESP III village identification map</a> | <a href=\"../the-nigeria-se4all-off-grid-settlements-survey/index.html\">Original 2022 survey blog</a> | <a href=\"../../for/developers/index.html\">Site Finder</a>"
+ },
+ {
+  "n": "02",
+  "slug": "mapping-nigerias-electricity-distribution-network",
+  "cats": "ps",
+  "eyebrow": "NIGERIA ELECTRIFICATION ATLAS / ARTICLE 02",
+  "title": "Mapping Nigeria’s Electricity Distribution Network: From 22 States to Nationwide Coverage",
+  "lead": "Reliable information on the location and extent of electricity distribution infrastructure is fundamental to planning grid extensions, decentralised generation and interconnected mini-grids. Through successive phases of the Nigerian Energy Support Programme (NESP), the mapping of Nigeria’s medium-voltage (MV) network has progressed from partial coverage to a nationwide dataset for electrification planning.",
+  "body": [
+   [
+    "chart",
+    "Phase-wise coverage reported in the Atlas platform history."
+   ],
+   [
+    "h2",
+    "From regional mapping to national coverage"
+   ],
+   [
+    "p",
+    "In November 2020, approximately 50,000 km of 11 kV and 33 kV distribution lines were reported as mapped or tracked through the Nigeria SE4ALL initiative. By the end of NESP II (2018–2023), MV mapping had covered 22 states. The earlier work established the methodology and geospatial datasets necessary to represent electricity distribution lines and their relationship to settlements."
+   ],
+   [
+    "p",
+    "Field data collection, including vehicle-based mobile mapping, provided geographical information on network infrastructure. Rather than relying solely on existing maps, the work brought field observations together with other network information. These records were made accessible through the Nigeria SE4ALL platform and provided a foundation for subsequent coverage expansion."
+   ],
+   [
+    "h2",
+    "Completing the national distribution network map"
+   ],
+   [
+    "p",
+    "NESP III extended the mapping to the remaining 14 states and the Federal Capital Territory (FCT). The Nigeria Electrification Atlas now reports 98,517 km of 11 kV and 33 kV infrastructure across all 36 states and the FCT. The consolidated network draws on field surveys, mobile mapping, distribution company (DisCo) data and work orders from 2025. The additional coverage allows the same spatial analysis to be applied across the country."
+   ],
+   [
+    "p",
+    "The expanded MV network is analysed in relation to the national settlement dataset, substations and recorded mini-grids. Distances between settlements and the mapped grid can now be recalculated using the updated network. This provides a more consistent basis for comparing infrastructure proximity and assessing locations that warrant further investigation for grid extension or decentralised supply."
+   ],
+   [
+    "h2",
+    "Using the results for electricity sector planning"
+   ],
+   [
+    "p",
+    "The Atlas makes this evidence available through national network maps, state profiles and downloadable spatial layers. The power sector webmap places distribution infrastructure in the wider context of transmission lines, generation facilities and DisCo service areas. The Electrification Explorer additionally allows users to sketch a proposed MV extension and assess settlements, schools and health facilities that would fall within selected distances of it."
+   ],
+   [
+    "p",
+    "For REA, state authorities, DisCos and developers, the national dataset supports better coordination of project identification and infrastructure planning. Network proximity alone does not establish whether a line is energised, whether nearby households are connected or whether spare capacity is available. These factors require confirmation with the relevant utility and field investigations before detailed engineering or investment decisions."
+   ]
+  ],
+  "cta": "<a href=\"../../states/index.html\">Explore the power sector webmap and state profiles</a>",
+  "sources": "Sources: <a href=\"../../about/index.html\">Atlas platform history</a> | <a href=\"../../index.html\">Atlas homepage</a> | <a href=\"../innovative-geospatial-data-collection-on-electrical/index.html\">Original 2022 mobile mapping blog</a> | <a href=\"../power-sector-analytics-explorer/index.html\">Original 2022 Power Sector Analytics blog</a> | <a href=\"https://nairametrics.com/2020/11/10/fg-launches-cdms-to-monitor-power-networks-across-nigeria/\" target=\"_blank\" rel=\"noopener\">2020 launch figures</a> | <a href=\"../../for/developers/index.html\">Electrification Explorer</a>"
+ },
+ {
+  "n": "03",
+  "slug": "understanding-community-energy-demand",
+  "cats": "mg shs",
+  "eyebrow": "NIGERIA ELECTRIFICATION ATLAS / ARTICLE 03",
+  "title": "Understanding Community Energy Demand: Insights from 769 Surveyed Communities",
+  "lead": "Electrification planning requires a clear understanding of the communities that electricity infrastructure is intended to serve. Information about livelihoods, existing energy use, businesses and essential services helps identify where improved electricity supply could support local economic activity. Through successive phases of the Nigerian Energy Support Programme (NESP), community field surveys have built an increasingly detailed evidence base for such decisions.",
+  "body": [
+   [
+    "chart",
+    "60 additional communities surveyed in 2026 (Gombe, Kano and Ogun)."
+   ],
+   [
+    "h2",
+    "Expanding the community-level evidence base"
+   ],
+   [
+    "p",
+    "The earlier survey rounds generated 709 community records between 2019 and 2022: three in 2019, four in 2020 and 702 in 2022. Under NESP III, 60 additional communities were surveyed in Gombe, Kano and Ogun in 2026. This brings the published dataset to 769 field-surveyed communities."
+   ],
+   [
+    "p",
+    "The established approach captures around 100 attributes per community. These include the presence and condition of electricity infrastructure, generator use and fuel costs, local businesses, agricultural processing, schools, health services, telecommunications and seasonal road accessibility. The combination of energy, economic and service indicators helps characterise potential demand rather than relying on settlement size alone."
+   ],
+   [
+    "h2",
+    "What the expanded dataset tells us"
+   ],
+   [
+    "p",
+    "Among communities recorded as lacking grid access, the Atlas reports 5,948 grinding mills, 1,082 oil presses and 523 health facilities across 326 communities. In 26% of communities without grid access, at least half of businesses use generators. These indicators help identify productive-use and service-delivery needs, and provide a basis for investigating demand for more reliable power."
+   ],
+   [
+    "p",
+    "The survey rounds also illustrate changing energy costs: median petrol prices reported by communities surveyed in 2026 were ₦2,000 per litre, compared with ₦300 in the 2022 survey round. These are different survey cohorts and should not be treated as a like-for-like national price series. They nevertheless demonstrate the value of recording survey dates and comparing energy expenditure within the appropriate context."
+   ],
+   [
+    "h2",
+    "From survey records to project identification"
+   ],
+   [
+    "p",
+    "The Nigeria Electrification Atlas combines community records with updated spatial information. For example, the August 2022 survey of Chito in Benue recorded 2,753 buildings, no grid supply and generator use by 75% of businesses. The nearest MV line was recalculated as 11.06 km away using the November 2026 network data. The example illustrates how earlier field observations can be used with updated infrastructure mapping without implying that the community has been resurveyed."
+   ],
+   [
+    "p",
+    "Through the Field Survey explorer, users can compare community characteristics, filter by survey year, generator use, essential services and access conditions, and retrieve individual profiles or download selected records. For REA and project developers, the improved outputs support site shortlisting, preliminary demand assessment and targeted follow-up investigations. Actual loads, willingness to pay, supply status and other investment parameters must still be assessed locally before project design."
+   ]
+  ],
+  "cta": "<a href=\"../../for/developers/index.html\">Explore the Field Survey explorer</a>",
+  "sources": "Sources: <a href=\"../../for/developers/index.html\">Field Survey explorer</a> | <a href=\"../../index.html\">Atlas homepage</a> | <a href=\"../the-nigeria-se4all-off-grid-settlements-survey/index.html\">Original 2022 off-grid settlements survey blog</a> | Chito community profile"
+ }
+]
