@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Data page (concept-v4/site/data/index.html): five layers to download as Shapefile, GeoJSON or CSV, for all of
 Nigeria or one state. Files are fetched in the page and saved under our own file names; visitors never leave the site.
+Every download is a .zip that also holds copyright.txt: the layer's licence and attribution (licence_data.py), packed in the browser with JSZip.
 Run: python3 concept-v4/src/make_data_page.py"""
 import os, re, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.join(os.path.dirname(HERE), 'site')
-sys.path.insert(0, HERE); from clean_footer import fix; from state_wkt import state_wkt
+sys.path.insert(0, HERE); from clean_footer import fix; from state_wkt import state_wkt; from licence_data import LIC, DISCLAIMER, LICENCE_URL
 tpl = open(os.path.join(SITE, 'about', 'index.html'), encoding='utf-8').read()     # a concept-v4 page one folder deep
 R = '../'
 head = tpl[:tpl.index('</head>')]
@@ -44,7 +45,7 @@ GLYPH = {
  'point': lambda c: f'<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="{c}" fill-opacity=".09"/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" fill-opacity="{o}" stroke="#fff" stroke-width="1.5"/>' for x, y, r, o in [(18, 20, 5, .9), (40, 16, 3.5, .7), (30, 34, 7, .95), (48, 40, 4.5, .8), (16, 46, 3.5, .7), (38, 52, 3, .6), (52, 22, 2.8, .6)]) + '</svg>',
 }
 DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
-FMT = [('shp', 'Shapefile', '.zip', 'For QGIS and ArcGIS'), ('geojson', 'GeoJSON', '.geojson', 'For web maps and code'), ('csv', 'CSV', '.csv', 'For Excel and spreadsheets')]
+FMT = [('shp', 'Shapefile', '.zip', 'For QGIS and ArcGIS'), ('geojson', 'GeoJSON', '.zip', 'For web maps and code'), ('csv', 'CSV', '.zip', 'For Excel and spreadsheets')]
 
 def card(L):
     k, c, g, t, n, unit, desc, fields, note, cfg = L
@@ -82,20 +83,28 @@ body = f'''<section class="phero dp-hero"><div class="wrap"><nav class="crumbs" 
 <section class="sec field dp-info" id="formats"><div class="wrap">
 <h2>Using the files</h2><p class="sub">All files use WGS 84 longitude and latitude (EPSG:4326), so they line up with web maps, GPS readings and most GIS projects.</p>
 <div class="dp-info-grid">
-<div class="dp-i">{ic('shp')}<h3>Shapefile</h3><p>A .zip with the .shp, .shx, .dbf and .prj files. Open it in QGIS or ArcGIS; QGIS can read the .zip without unpacking it.</p></div>
-<div class="dp-i">{ic('geo')}<h3>GeoJSON</h3><p>One text file with the shapes and their attributes. Works in web maps such as Leaflet and MapLibre, in geojson.io, and in Python or R.</p></div>
-<div class="dp-i">{ic('csv')}<h3>CSV</h3><p>One row per feature, with every attribute as a column and the shape as well-known text (WKT). Opens in Excel, Google Sheets and LibreOffice.</p></div>
+<div class="dp-i">{ic('shp')}<h3>Shapefile</h3><p>A .zip with the .shp, .shx, .dbf and .prj files and copyright.txt. Open it in QGIS or ArcGIS; QGIS can read the .zip without unpacking it.</p></div>
+<div class="dp-i">{ic('geo')}<h3>GeoJSON</h3><p>One text file with the shapes and their attributes, in a .zip with copyright.txt. Works in web maps such as Leaflet and MapLibre, in geojson.io, and in Python or R.</p></div>
+<div class="dp-i">{ic('csv')}<h3>CSV</h3><p>One row per feature, with every attribute as a column and the shape as well-known text (WKT), in a .zip with copyright.txt. Opens in Excel, Google Sheets and LibreOffice.</p></div>
 <div class="dp-i">{ic('crs')}<h3>State downloads</h3><p>For lines, a state file holds every line that crosses the state boundary, so lines at the edge may also appear in the next state’s file.</p></div>
 </div>
 <div class="dp-src" id="sources"><h3>Data sources</h3><p><b>Medium-voltage (11 kV and 33 kV) grid line dataset.</b> Data for Jigawa, Kano and Katsina states are from the ESMAP-funded World Bank Nigeria Electricity Access Project (NEAP), collected by the Earth Institute, Sustainable Engineering Lab, in close collaboration with KEDCO (2016). Data for Kaduna, Kebbi, Sokoto and Zamfara states are provided by Kaduna Electricity Distribution Plc (Kaduna Electric). Data for all other states was collected by the Nigerian Energy Support Programme (NESP).</p></div>
-<div class="dp-cta"><div><h3>Using the data in your work</h3><p>Please credit <b>Nigeria Electrification Atlas, Rural Electrification Agency (REA)</b> and the date you downloaded it. The layers are updated as new surveys are completed.</p></div>
+<div class="dp-cta"><div><h3>Using the data in your work</h3><p>Each layer has its own licence and attribution: see the <a href="{R}licence/index.html">data licence</a>. Every download includes them in a copyright.txt file. Please also credit <b>Nigeria Electrification Atlas, Rural Electrification Agency (REA)</b> and the date you downloaded it.</p></div>
 <div><h3>Need something that is not here?</h3><p>Ask REA for other layers, a live data connection, or to report an error. Name the layer and the place it concerns.</p><a class="btn btn-primary" href="{R}contact/index.html">Contact REA about data</a></div></div>
 </div></section>'''
 
 JS = r'''<script>
 (function(){
 var GS='https://data.nigeriase4all.gov.ng/geoserver/';
-var L=__LAYERS__, W=__WKT__;
+var L=__LAYERS__, W=__WKT__, LIC=__LIC__, DISC=__DISC__, LIC_URL=__LICURL__;
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var JZ=null;
+function jszip(){if(window.JSZip)return Promise.resolve(window.JSZip);if(JZ)return JZ;JZ=new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=function(){ok(window.JSZip)};s.onerror=function(){JZ=null;no(new Error('jszip'))};document.head.appendChild(s)});return JZ}
+function licTxt(k,st){var c=LIC[k],d=new Date(),line='_______________________________________________________________________________________',
+ t=['Nigeria Electrification Atlas: data licence and attribution','','Layer: '+c.title,'Area: '+(st||'All of Nigeria'),'Downloaded: '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear(),'',
+ 'Updated copyright information can be found at: '+LIC_URL,'',line,''];
+ var dt=d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();if(c.pending)t.push(c.pending,'');else{if(c.intro)t.push(c.intro,'');c.parts.forEach(function(p){t.push(p.text,'','Licensed under: '+p.lic[0]+' ('+p.lic[1]+')','Attribution: '+p.attr.replace('{ACCESSED}',dt),'')})}
+ t.push(line,'','Disclaimer','',DISC);return t.join('\r\n')+'\r\n'}
 var sel=document.getElementById('dp-state'), note=document.getElementById('dp-bar-note');
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function merc(w){return w.replace(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g,function(_,x,y){x=+x;y=+y;return (x*20037508.34/180).toFixed(0)+' '+(Math.log(Math.tan((90+y)*Math.PI/360))*6378137).toFixed(0)})}
@@ -122,7 +131,7 @@ sel.addEventListener('change',apply);
 var h=decodeURIComponent((location.hash.match(/state=([^&]+)/)||[])[1]||''); if(h&&W[h]){sel.value=h;apply()}
 document.addEventListener('click',function(e){var b=e.target.closest('.dp-btn');if(!b)return;var el=b.closest('.dp-card'),k=el.dataset.layer;if(busy[k])return;go(k,b.dataset.f,b)});
 function go(k,fmt,btn){var c=L[k],st=sel.value,el=cards[k],out=el.querySelector('[data-status]'),ac=new AbortController(),t0=Date.now();
- var name='nea-'+c.file+(st?'-'+slug(st):'')+'.'+(fmt==='shp'?'zip':fmt);
+ var base='nea-'+c.file+(st?'-'+slug(st):''),name=base+'.zip';
  busy[k]=1; el.classList.add('dp-busy'); btn.classList.add('on');
  out.innerHTML='<div class="dp-prog"><i></i></div><span class="dp-msg">Preparing '+name+'…</span><button type="button" class="dp-x">Cancel</button>';
  out.querySelector('.dp-x').onclick=function(){ac.abort()};
@@ -136,6 +145,11 @@ function go(k,fmt,btn){var c=L[k],st=sel.value,el=cards[k],out=el.querySelector(
  }).then(function(blob){
   if(fmt!=='shp'&&blob.size<600){return blob.text().then(function(t){if(/ExceptionReport|ServiceException/.test(t))throw new Error('server');return blob})}
   return blob}).then(function(blob){
+  msg.textContent='Adding the licence file (copyright.txt)…';
+  return jszip().then(function(Z){return (fmt==='shp'?Z.loadAsync(blob):Promise.resolve(new Z())).then(function(z){
+   if(fmt!=='shp')z.file(base+'.'+fmt,blob); z.file('copyright.txt',licTxt(k,st));
+   return z.generateAsync({type:'blob',mimeType:'application/zip',compression:'DEFLATE',compressionOptions:{level:6}},function(m){msg.textContent='Adding the licence file · '+Math.round(m.percent)+'%'})})})
+  .catch(function(){name=base+'.'+(fmt==='shp'?'zip':fmt);return blob})}).then(function(blob){
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
   out.innerHTML='<span class="dp-ok">Saved '+name+' · '+mb(blob.size)+' · '+Math.max(1,Math.round((Date.now()-t0)/1000))+' s</span>';
@@ -145,7 +159,7 @@ function go(k,fmt,btn){var c=L[k],st=sel.value,el=cards[k],out=el.querySelector(
 })();
 </script>'''
 cfg = {k: dict(cfg, n=n, unit=unit) for k, c, g, t, n, unit, desc, f, note, cfg in LAYERS}
-JS = JS.replace('__LAYERS__', json.dumps(cfg)).replace('__WKT__', json.dumps(WKT, separators=(',', ':')))
+JS = JS.replace('__LICURL__', json.dumps(LICENCE_URL)).replace('__LIC__', json.dumps(LIC, ensure_ascii=False)).replace('__DISC__', json.dumps(DISCLAIMER, ensure_ascii=False)).replace('__LAYERS__', json.dumps(cfg)).replace('__WKT__', json.dumps(WKT, separators=(',', ':')))
 page = (head.rstrip() + '\n</head>\n' + top + '<main id="main">\n' + body + '\n</main>\n' + footer + '\n'
         f'<script>window.PAGE={{"root": "{R}", "kind": "data"}};</script>\n<script src="{R}assets/js/v9.js"></script>\n' + JS + '\n</body>\n</html>\n')
 page = fix(page)

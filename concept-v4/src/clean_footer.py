@@ -162,6 +162,12 @@ def fix(s):
         if _fm:
             s = s[:_fm.start()] + '<div class="fright"><div class="fcols">' + _fm.group(1) + '</div>' + _fm.group(3) + '</div>' + _fm.group(2) + s[_fm.end():]
     s = s.replace('Live from the <a href="https://data.nigeriase4all.gov.ng/" target="_blank" rel="noopener">Nigeria Electrification Atlas data portal</a>.', f'Live from the Nigeria Electrification Atlas <a href="{R}data/index.html">open data</a> (<a href="{R}data/index.html#sources">data sources</a>).') if m else s
+    # Dec 2026: the funders line reads "Supported by"; the logo strip is redrawn at its true proportions
+    s = s.replace('<span>With the financial assistance of</span>', '<span>Supported by</span>')
+    s = s.replace('assets/img/partners-banner.png" width="941" height="115"', 'assets/img/partners-banner-2026.png" width="618" height="99"')
+    # Data licence page, linked under Resources
+    if 'licence/index.html">Data licence</a>' not in s:
+        s = re.sub(r'(<a href="([./]*)data/index.html#formats">Using the data files</a>)', r'\1<a href="\2licence/index.html">Data licence</a>', s, count=1)
     # cache-busting: browsers fetch the new v9 stylesheet and script whenever either changes
     _h = __import__('hashlib').md5(b''.join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', x), 'rb').read() for x in ('css/v9.css', 'js/v9.js'))).hexdigest()[:8]
     s = re.sub(r'(assets/(?:css/v9\.css|js/v9\.js))(?:\?v=[0-9a-f]+)?"', lambda x: x.group(1) + '?v=' + _h + '"', s)

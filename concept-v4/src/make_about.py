@@ -39,7 +39,7 @@ TL_OLD = re.search(r'<li><span class="when">NESP Phase III</span>.*?</li>', body
 assert TL_OLD, 'timeline item not found'
 body = body.replace(TL_OLD.group(0),
     '<li><span class="when">October 2025</span><div><b>NESP Phase III: grid coverage completed</b><p>The medium-voltage grid data survey is completed in the remaining 14 states and the FCT, covering all 36 states and the FCT.</p></div></li>'
-    '<li><span class="when">December 2026</span><div><b>Socio-economic survey of 100 settlements</b><p>Field teams survey 100 settlements in Kano, Plateau, Gombe, Ogun, Akwa Ibom and Cross River states.</p></div></li>')
+    '<li><span class="when">December 2026</span><div><b>Socio-economic survey of 60 settlements</b><p>Field teams survey 60 settlements in Gombe, Kano and Ogun states.</p></div></li>')
 # Dec 2026 (client review): NESP text, and the NESP logo beside the heading
 m = re.search(r'(<section class="sec field" id="nesp">.*?<div class="prose">)(.*?)(<div class="funders">)', body, re.S)
 assert m, 'NESP section not found'
@@ -70,6 +70,10 @@ body = body.replace(lead.group(0), '<p class="lead">The Nigeria Electrification 
 re_old = re.search(r'(Specifically, Nigeria’s renewable energy targets are:</p><ul>).*?(</ul>)', body, re.S)
 assert re_old, 'renewable targets not found'
 body = body.replace(re_old.group(0), re_old.group(1) + '<li>By 2030, renewable energy is expected to contribute about 30% of the available electricity mix.</li><li>A 19% contribution of hydroelectricity (large and small hydro) to the generation mix by 2030.</li><li>A 2% contribution of wind energy to the generation mix by 2030.</li><li>A 19% contribution of solar energy (PV and solar thermal) to the generation mix by 2030.</li><li>A 3% power generation capacity from biomass by 2030.</li>' + re_old.group(2))
+# energy efficiency targets without the past 2015/2016/2020 milestones (Dec 2026)
+ee_old = re.search(r'(<h3>Energy efficiency</h3>.*?<div class="tg-b"><ul>).*?(</ul>)', body, re.S)
+assert ee_old, 'energy efficiency targets not found'
+body = body[:ee_old.start()] + ee_old.group(1) + '<li>Efficient lighting (at least five times more efficient than incandescent lamps) will be used by almost 100% of households by 2030.</li><li>For high-energy-consuming sectors (transport, power and industry), efficient energy technologies will be progressively introduced, along with demand-side management measures such as peak load management where possible. Compared with the 2015 level, energy efficiency will increase by 50% by 2030.</li><li>Energy audits will be compulsory for all high-energy-consuming sectors and public buildings.</li>' + ee_old.group(2) + body[ee_old.end():]
 # 6: the funding logos now live in the footer, so no strip at the bottom of this page
 band = ''
 page = (head.rstrip() + '\n</head>\n' + chrome_top + '<main id="main">\n' + body + '</main>\n' + band.replace('src="assets/', f'src="{R}assets/') + footer + '\n'

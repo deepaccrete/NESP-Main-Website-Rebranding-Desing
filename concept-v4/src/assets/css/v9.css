@@ -806,3 +806,41 @@ footer .fright .ffund img{width:520px}
 .bp-hero .eyebrow{margin-bottom:10px}
 .bp-body .bp-cta a.btn.btn-primary,.bp-body .bp-cta a.btn.btn-primary:hover{color:#fff;text-decoration:none}
 .bp-body .bp-cta a.btn.btn-primary svg{stroke:#fff}
+
+/* review Dec 2026: card headings may run to three lines; keep the big figures aligned */
+@media (min-width:1100px){.sv-cards .sv-k{min-height:62px;align-items:flex-start}}
+#why .sec-head .sub{max-width:940px}
+
+/* Data licence page (make_licence_page.py) */
+.lic-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+@media (max-width:980px){.lic-wrap{grid-template-columns:1fr}}
+.lic-main>h2{margin:0 0 6px}.lic-main>.sub{margin:0 0 24px}
+.lic-card{background:#fff;border:1px solid var(--line,#E2E8E4);border-radius:16px;padding:24px 26px;margin-bottom:18px}
+.lic-card h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:19px}
+.lic-card h3 i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.lic-intro{margin:0 0 14px;color:var(--ink-2,#3B4A43)}
+.lic-src{border-top:1px solid var(--line,#E2E8E4);padding:16px 0 4px}
+.lic-src:first-of-type{border-top:0;padding-top:4px}
+.lic-t{margin:0 0 10px;font-weight:600;color:var(--ink,#0F1A15)}
+.lic-src dl{margin:0;display:grid;gap:8px}
+.lic-src dl>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px}
+@media (max-width:640px){.lic-src dl>div{grid-template-columns:1fr;gap:2px}}
+.lic-src dt{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink-2,#3B4A43)}
+.lic-src dd{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink,#0F1A15)}
+.lic-src dd a{color:var(--green,#065F46);font-weight:600}
+.lic-ic{display:inline-flex;width:28px;height:28px;border-radius:8px;align-items:center;justify-content:center;background:#EEF4F0;color:var(--green,#065F46);flex:none}
+.lic-pending{display:flex;gap:12px;align-items:flex-start;padding:4px 0 0}
+.lic-pending p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-2,#3B4A43)}
+.lic-pending .lic-ic{background:#FEF3E2;color:#B45309}
+.lic-more{margin:14px 0 0;font-size:14px;color:var(--ink-2,#3B4A43)}.lic-more a{color:var(--green,#065F46);font-weight:600}
+.lic-side{position:sticky;top:96px;display:grid;gap:16px}
+.lic-box{background:#F4F7F5;border:1px solid var(--line,#E2E8E4);border-radius:16px;padding:20px 22px}
+.lic-box h3{margin:0 0 8px;font-size:16px}.lic-box p{margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--ink-2,#3B4A43)}
+.lic-box p:last-child{margin-bottom:0}.lic-box a:not(.btn){color:var(--green,#065F46);font-weight:600}
+.lic-cite{background:#fff;border-left:3px solid var(--green,#065F46);padding:10px 12px;border-radius:8px;font-size:13.5px!important;color:var(--ink,#0F1A15)!important}
+.lic-dgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+@media (max-width:900px){.lic-dgrid{grid-template-columns:1fr}}
+.lic-dgrid h2{font-size:22px;margin:0 0 10px}.lic-dgrid p{font-size:14.5px;line-height:1.7;color:var(--ink-2,#3B4A43);margin:0}
+/* footer partner logos: corrected proportions (Dec 2026) */
+.ffund img{width:auto!important;height:auto;max-width:100%;max-height:none}
+@media (min-width:700px){.ffund img{width:560px!important}}
