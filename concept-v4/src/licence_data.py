@@ -1,6 +1,6 @@
 """Licence and attribution for each downloadable layer: shared by the Data licence page (make_licence_page.py) and the
-copyright.txt file packed into every download (make_data_page.py). Settlement terms are from the earlier platform's 'About this map'
-page; the national MV grid, survey, mini-grid and HV layers follow its field-data licence (ODbL, GIZ and FMP).
+copyright.txt file packed into every download (make_data_page.py). Confirmed with the programme team (Dec 2026): MV grid keeps its three sources and attributions; the survey and settlement
+layers are ODbL; HV lines are ODbL with FMP and TCN credited. Mini-grids follow the field-data licence (ODbL, GIZ and FMP).
 {ACCESSED} is filled with the download date in copyright.txt and shown as [date of download] on the page."""
 LICENCE_URL = 'https://deepaccrete.github.io/NESP-Main-Website-Rebranding-Desing/concept-v3/site/index.html'   # 'Updated copyright information' link in copyright.txt
 CCBY = ('Creative Commons Attribution 4.0 International License (CC BY 4.0)', 'https://creativecommons.org/licenses/by/4.0/')
@@ -9,8 +9,12 @@ PENDING = ('The licence and attribution for this layer are being confirmed by th
            'Until they are published here, credit "Nigeria Electrification Atlas, Rural Electrification Agency (REA)" with the date of download, '
            'and contact REA before redistributing the data.')
 LIC = {
- 'mv': {'title': 'MV distribution lines', 'intro': '', 'parts': [
-   {'text': 'The medium voltage (11 kV and 33 kV) grid covers all 36 states and the FCT. It was mapped by the Nigeria SE4ALL project under the Nigerian Energy Support Programme (NESP).',
+ 'mv': {'title': 'MV distribution lines', 'intro': 'The medium voltage grid is made up of 3 data sources.', 'parts': [
+   {'text': 'Data for Katsina, Kano and Jigawa is available from energydata.info. The license the dataset is published under and attribution is given below.',
+    'lic': CCBY, 'attr': '© Columbia University Earth Institute. Accessed from energydata.info'},
+   {'text': 'Data for Sokoto, Kebbi, Zamfara and Kaduna was gathered from Kaduna electric DISCO.',
+    'lic': CCBY, 'attr': 'Kaduna Electricity Distribution Plc (Kaduna Electric), © Columbia University Earth Institute. Modified by fixing errors in North East Sokoto by © Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH and the Federal Ministry of Power (FMP).'},
+   {'text': 'All other grid data was collected in the field by the Nigeria SE4ALL project.',
     'lic': ODBL, 'attr': '© Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH and the Federal Ministry of Power (FMP)'},
  ]},
  'survey': {'title': 'Surveyed settlements', 'intro': '', 'parts': [
@@ -29,7 +33,7 @@ LIC = {
  ]},
  'hv': {'title': 'HV transmission lines', 'intro': '', 'parts': [
    {'text': 'High voltage transmission lines were digitised from satellite imagery by the Nigeria SE4ALL project.',
-    'lic': ODBL, 'attr': '© Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH and the Federal Ministry of Power (FMP)'},
+    'lic': ODBL, 'attr': '© Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH, the Federal Ministry of Power (FMP) and the Transmission Company of Nigeria (TCN)'},
  ]},
 }
 ABOUT = ('The Nigeria Electrification Atlas was created through the Nigerian Energy Support Programme (NESP), a technical assistance programme '

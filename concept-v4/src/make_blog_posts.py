@@ -96,7 +96,7 @@ def clean(h):
     h = re.sub(r'<(p|li)>\s*</\1>', '', h); h = re.sub(r'\n\s*\n+', '\n', h)
     h = re.sub(r'^\s*<h[1-4]>\s*(?:Privacy Policy|Terms and Conditions of Service)\s*</h[1-4]>', '', h, flags=re.I)
     return h.strip()
-for key, path, title in (('terms', 'terms/index.html', 'Terms of service'), ('privacy', 'privacy/index.html', 'Privacy policy')):
+for key, path, title in ():   # Terms of service and Privacy policy now come from make_legal.py (Dec 2026)
     body = (f'<section class="phero simple compact"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span>/</span> <span>{title}</span></nav><div class="eyebrow">Legal</div><h1>{title}</h1></div></section>'
             f'<section class="sec"><div class="wrap"><article class="bp-body legal">{clean(LEGAL[key]["html"])}</article></div></section>')
     page('../', path, title, f'{title} of the Nigeria Electrification Atlas.', body, 'legal')
