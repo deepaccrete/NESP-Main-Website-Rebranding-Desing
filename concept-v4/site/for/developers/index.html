@@ -2421,14 +2421,17 @@ const syncers = [
 ];
 function single(id, get, key, label, cb) { const el = $('#' + id), o = () => typeof get === 'function' ? get() : get; const set = () => $('#' + id + 'V').textContent = label(o()[key]); el.addEventListener('input', () => { o()[key] = +el.value; set(); cb(); }); el.addEventListener('change', writeHash); syncers.push(() => { el.value = o()[key]; set(); }); }
 single('near', S, 'near', v => v + ' km', recompute); single('size', S, 'size', v => v + ' buildings', recompute);
-single('dens', () => S.f, 'dens', v => v ? fmt(v) + ' per km²' : 'No minimum', recompute);
-single('subMax', () => S.f, 'subMax', v => v >= ANY_SUB ? 'No limit' : 'Up to ' + v + ' km', recompute);
-single('mktMax', () => S.f, 'mktMax', v => v >= ANY_MKT ? 'No limit' : 'Up to ' + v + ' km', recompute);
-single('mgMin', () => S.f, 'mgMin', v => v ? 'At least ' + v + ' km' : 'No minimum', recompute);
-single('scoreMin', () => S.f, 'scoreMin', v => v ? v + ' / 100' : 'No minimum', recompute);
-single('svGenB', SV, 'genB', v => GEN[v], svRecompute); single('svGenH', SV, 'genH', v => GEN[v], svRecompute);
-single('svMill', SV, 'mill', v => v || 'No minimum', svRecompute); single('svPress', SV, 'press', v => v || 'No minimum', svRecompute);
-single('svBiz', SV, 'biz', v => v || 'No minimum', svRecompute); single('svDiesel', SV, 'diesel', v => v ? '₦' + fmt(v) : 'No minimum', svRecompute);
+/* every slider shows its full range: the chosen value up to the slider's maximum ('+' = and above) */
+const MX = id => fmt(+$('#' + id).max);
+const GENP = [0, 25, 50, 75, 90];
+single('dens', () => S.f, 'dens', v => `${fmt(v)} – ${MX('dens')}+ per km²`, recompute);
+single('subMax', () => S.f, 'subMax', v => `0 – ${v >= ANY_SUB ? (+$('#subMax').max - 1) + '+' : v} km`, recompute);
+single('mktMax', () => S.f, 'mktMax', v => `0 – ${v >= ANY_MKT ? (+$('#mktMax').max - 1) + '+' : v} km`, recompute);
+single('mgMin', () => S.f, 'mgMin', v => `${v} – ${MX('mgMin')}+ km`, recompute);
+single('scoreMin', () => S.f, 'scoreMin', v => `${v} – ${MX('scoreMin')}`, recompute);
+single('svGenB', SV, 'genB', v => `${GENP[v]}% – 100%`, svRecompute); single('svGenH', SV, 'genH', v => `${GENP[v]}% – 100%`, svRecompute);
+single('svMill', SV, 'mill', v => `${v} – ${MX('svMill')}+`, svRecompute); single('svPress', SV, 'press', v => `${v} – ${MX('svPress')}+`, svRecompute);
+single('svBiz', SV, 'biz', v => `${v} – ${MX('svBiz')}+`, svRecompute); single('svDiesel', SV, 'diesel', v => `₦${fmt(v)} – ₦${MX('svDiesel')}+`, svRecompute);
 function syncUI() {
   // re-bind range objects (S.f may have been replaced)
   syncers.forEach(s => s());
